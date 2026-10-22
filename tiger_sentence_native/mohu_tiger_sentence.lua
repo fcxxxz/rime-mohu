@@ -1557,6 +1557,16 @@ function M.native_ready()
   return engine_handle ~= nil and tigerengine ~= nil and engine_error == nil
 end
 
+-- 供虎码方案的提前上屏处理器消费：含 early 提案行（text/segmented/
+-- score/confidence/max_rank/pathmap）与截断标志的解码视图。引擎未就绪
+-- 或解码失败返回 nil；热路径直连引擎，不走翻译器缓存。
+function M.decode_with_early(raw)
+  if tigerengine == nil or engine_handle == nil or engine_error then
+    return nil
+  end
+  return decode(normalize_raw(raw), true)
+end
+
 function M.translator.fini(env)
   fini_personal_lexicon(env)
   fini_user_model(env)

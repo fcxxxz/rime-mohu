@@ -394,7 +394,9 @@ local function configure(env)
 
     env.manager_override_name = config:get_string("mohu/candidate_override/db_name") or "mohu_candidate_override"
     env.manager_override_store = override.acquire_store(env.manager_override_name)
-    local pin_ok, pin_acquired = pcall(pin.pin_store.acquire)
+    -- acquire(env) 同时把 pin 库绑定到本方案（mohu/pin/db_name 隔离），
+    -- 管理器后续查询走最近绑定名；func 入口再 bind 一次防跨方案串扰。
+    local pin_ok, pin_acquired = pcall(pin.pin_store.acquire, env)
     if pin_ok and pin_acquired then
         env.manager_pin_store = pin.pin_store
     end
@@ -575,6 +577,10 @@ local function emit(cand_type, seg, text, comment, index, preedit)
 end
 
 local function read_sources(env)
+    if env.manager_pin_store ~= nil and env.manager_pin_store.bind ~= nil then
+        -- 读取前重绑本方案的 pin 库（mohu/pin/db_name 隔离）。
+        pcall(env.manager_pin_store.bind, env)
+    end
     local overrides = env.manager_override_store and env.manager_override_store:list_all() or {}
     local pins = {}
     if env.manager_pin_store ~= nil then

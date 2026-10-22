@@ -212,6 +212,8 @@ mohu:
     db_name: tiger_candidate_override
   pin:
     __include: mohu:/pin
+    # 独立置顶库：虎码码空间与双拼不同（mohu 的 b=不 置顶会串进虎码 b=如）。
+    db_name: tiger_pin
 
 smart_candidate_selection:
   enabled: true  # 次选键跳过符号联想

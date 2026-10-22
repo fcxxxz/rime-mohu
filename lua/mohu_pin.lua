@@ -70,57 +70,96 @@ local user_db = {}
 local sep_t = " \t"
 -- epoch : 2024/11/11 00:00 in min
 local epoch = 28854240
-local ref_count = 0
-local pin_db = nil
-function user_db.release()
-    if ref_count <= 0 then
+-- 按方案隔离的 pin 库：默认共享 mohu_pin（魔虎历史行为不变）；码空间
+-- 不同的方案（如虎码）用 mohu/pin/db_name 指定独立库——否则双拼方案
+-- 的置顶记录会按同形字母码注入该方案（mohu 的 b=不 置顶串进虎码 b=如）。
+-- 引擎单线程：组件 func 入口先 bind(env) 设当前库名，user_db 各函数经
+-- active_db() 取库；无 env 的调用（候选管理器、单测）走最近绑定的名字。
+local default_pin_db_name = "mohu_pin"
+local pin_dbs = {}
+local pin_ref_counts = {}
+local bound_pin_db_name = default_pin_db_name
+
+local function pin_db_name_for(env)
+    if env._mohu_pin_db_name ~= nil then
+        return env._mohu_pin_db_name
+    end
+    local name = default_pin_db_name
+    local cfg = env and env.engine and env.engine.schema and env.engine.schema.config
+    if cfg then
+        local ok, value = pcall(cfg.get_string, cfg, "mohu/pin/db_name")
+        if ok and type(value) == "string" and value:match("^[A-Za-z0-9_]+$") then
+            name = value
+        end
+    end
+    env._mohu_pin_db_name = name
+    return name
+end
+
+local function active_db()
+    return pin_dbs[bound_pin_db_name]
+end
+
+function user_db.bind(env)
+    if env == nil then return end
+    bound_pin_db_name = pin_db_name_for(env)
+end
+
+function user_db.release(env)
+    local name = env and pin_db_name_for(env) or bound_pin_db_name
+    local ref = pin_ref_counts[name] or 0
+    if ref <= 0 then
         return
     end
-    ref_count = ref_count - 1
-    if ref_count == 0 and pin_db ~= nil then
+    pin_ref_counts[name] = ref - 1
+    if pin_ref_counts[name] == 0 and pin_dbs[name] ~= nil then
         collectgarbage()
-        if pin_db ~= nil then
+        local db = pin_dbs[name]
+        if db ~= nil then
             pcall(function()
-                if pin_db:loaded() then
-                    pin_db:close()
+                if db:loaded() then
+                    db:close()
                 end
             end)
         end
-        pin_db = nil
+        pin_dbs[name] = nil
     end
 end
 
-function user_db.acquire()
-    if ref_count == 0 then
-        local create_ok, db = pcall(LevelDb, "mohu_pin")
+function user_db.acquire(env)
+    local name = env and pin_db_name_for(env) or bound_pin_db_name
+    bound_pin_db_name = name
+    if (pin_ref_counts[name] or 0) == 0 then
+        local create_ok, db = pcall(LevelDb, name)
         if not create_ok or db == nil then
-            pin_db = nil
+            pin_dbs[name] = nil
             return false
         end
-        pin_db = db
+        pin_dbs[name] = db
         local open_ok, loaded = pcall(function()
-            if not pin_db:loaded() then
-                pin_db:open()
+            if not db:loaded() then
+                db:open()
             end
-            return pin_db:loaded()
+            return db:loaded()
         end)
         if not open_ok or not loaded then
             pcall(function()
-                if pin_db:loaded() then
-                    pin_db:close()
+                if db:loaded() then
+                    db:close()
                 end
             end)
-            pin_db = nil
+            pin_dbs[name] = nil
             return false
         end
     end
-    ref_count = ref_count + 1
+    pin_ref_counts[name] = (pin_ref_counts[name] or 0) + 1
     return true
 end
 
 ---@param input string
 ---@return function iterator
 function user_db.query_and_unpack(input)
+    local pin_db = active_db()
     local res = pin_db:query(input .. sep_t)
     local function iter()
         if not res then return nil end
@@ -232,6 +271,7 @@ end
 ---@param cand_text string
 function user_db.toggle_pin_status(input, cand_text, source)
     source = source or "pin"
+    local pin_db = active_db()
     local pinned_res = pin_db:query(input .. sep_t)
     if pinned_res ~= nil then
         local key = input .. sep_t .. cand_text
@@ -271,6 +311,7 @@ end
 ---@return boolean inserted
 function user_db.ensure_pin(input, cand_text, source)
     source = source or "panacea"
+    local pin_db = active_db()
     if pin_db == nil then
         return false, false
     end
@@ -315,6 +356,7 @@ end
 
 function user_db.rearrange(input, cand_text, source)
     source = source or "pin"
+    local pin_db = active_db()
     local pinned_res = pin_db:query(input .. sep_t)
     local key = input .. sep_t .. cand_text
     local entries = {}
@@ -377,6 +419,7 @@ function user_db.rearrange(input, cand_text, source)
 end
 
 function user_db.dump_raw()
+    local pin_db = active_db()
     local res = pin_db:query("")
     local function iter()
         local next_func, self = res:iter()
@@ -418,6 +461,7 @@ function user_db.list_all()
 end
 
 function user_db.upsert(key, output_commits, source)
+    local pin_db = active_db()
     local encoded_commit = user_db.encode(output_commits, user_db.timestamp_now())
     local source_field = source and (" s=" .. source) or ""
     local ok, result = pcall(function()
@@ -427,6 +471,7 @@ function user_db.upsert(key, output_commits, source)
 end
 
 function user_db.apply_updates(updates, original_values)
+    local pin_db = active_db()
     local applied = {}
     for _, update in ipairs(updates) do
         if not user_db.upsert(update.key, update.commits, update.source) then
@@ -913,7 +958,7 @@ function pin_processor.init(env)
     env.infix = env.engine.schema.config:get_string("mohu/pin/panacea/infix") or "//"
     env.freestyle = env.engine.schema.config:get_bool("mohu/pin/panacea/freestyle") or false
     env.select_keys = env.engine.schema.config:get_string("menu/alternative_select_keys") or "1234567890"
-    env.pin_acquired = user_db.acquire()
+    env.pin_acquired = user_db.acquire(env)
     if not env.pin_acquired then
         env.pin_enable = false
     end
@@ -925,7 +970,7 @@ function pin_processor.fini(env)
     end
     clear_capture(env.engine)
     if env.pin_acquired then
-        user_db.release()
+        user_db.release(env)
     end
 end
 
@@ -939,6 +984,7 @@ function pin_processor.func(key_event, env)
     if not env.pin_enable then
         return kNoop
     end
+    user_db.bind(env)
 
     local keycode = key_event.keycode
     local capture = get_capture(env.engine)
@@ -1105,7 +1151,7 @@ function pin_filter.init(env)
     end
     env.indicator = env.engine.schema.config:get_string("mohu/pin/indicator") or "📌"
     env.prompt = env.engine.schema.config:get_string("mohu/pin/panacea/prompt") or "〔加词〕"
-    env.pin_acquired = user_db.acquire()
+    env.pin_acquired = user_db.acquire(env)
     if not env.pin_acquired then
         env.pin_enable = false
     end
@@ -1116,12 +1162,13 @@ function pin_filter.fini(env)
         return
     end
     if env.pin_acquired then
-        user_db.release()
+        user_db.release(env)
     end
 end
 
 function pin_filter.func(t_input, env)
     if env.pin_enable then
+        user_db.bind(env)
         local context = env.engine.context
         local composition = context.composition
         local segment = composition:back()
@@ -1178,7 +1225,7 @@ function panacea_translator.init(env)
     env.escaped_infix = string.gsub(env.infix, "([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")
     env.prompt = env.engine.schema.config:get_string("mohu/pin/panacea/prompt") or "〔加词〕"
     env.indicator = env.engine.schema.config:get_string("mohu/pin/indicator") or "📌"
-    env.pin_acquired = user_db.acquire()
+    env.pin_acquired = user_db.acquire(env)
     if not env.pin_acquired then
         env.pin_enable = false
         return
@@ -1222,7 +1269,7 @@ function panacea_translator.fini(env)
     end
     env.commit_notifier:disconnect()
     if env.pin_acquired then
-        user_db.release()
+        user_db.release(env)
     end
 end
 
@@ -1230,6 +1277,7 @@ function panacea_translator.func(input, seg, env)
     if not env.pin_enable then
         return
     end
+    user_db.bind(env)
 
     -- 普通置顶候选由 pin_filter 单独拥有；这里仅提供 // 加词入口。
     -- 两个组件同时查询同一 pin 库会在 uniquifier 之前各发射一份。

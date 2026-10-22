@@ -228,6 +228,27 @@ local function configure(env)
     env._tiger_scheme = scheme
     env._tiger_candidate_type = candidate_type
   end
+  -- tiger/when_option 与 tiger/native_short_codes 是能力位（非引擎签名
+  -- 项）：前者让翻译器随方案开关整体让位，后者让短码/单字也走引擎。
+  local when_option
+  local when_option_ok, when_option_value =
+    pcall(cfg and cfg.get_string or function() return nil end,
+          cfg, "tiger/when_option")
+  if when_option_ok and type(when_option_value) == "string"
+      and when_option_value:match("^[a-z_][a-z0-9_]*$") then
+    when_option = when_option_value
+  end
+  local native_short_codes = false
+  local short_ok, short_value =
+    pcall(cfg and cfg.get_string or function() return nil end,
+          cfg, "tiger/native_short_codes")
+  if short_ok and (short_value == "true" or short_value == "1") then
+    native_short_codes = true
+  end
+  if env then
+    env._tiger_when_option = when_option
+    env._tiger_native_short_codes = native_short_codes
+  end
   if cfg then
     local quality
     local ok, value = pcall(cfg.get_int, cfg, "tiger/initial_quality")
@@ -1530,6 +1551,12 @@ function M.translator.init(env)
   end
 end
 
+-- 引擎是否已就绪（虎码方案的 mode 处理器用）：未就绪＝整句模式降级为
+-- 纯 table 行为。与 ensure_engine 的惰性加载无关——translator init 即装载。
+function M.native_ready()
+  return engine_handle ~= nil and tigerengine ~= nil and engine_error == nil
+end
+
 function M.translator.fini(env)
   fini_personal_lexicon(env)
   fini_user_model(env)
@@ -1684,6 +1711,13 @@ function M.translator.func(input, seg, env)
   if not seg:has_tag("abc") then return end
   if env and env._tiger_engine_ready == false then return end
   local context = env.engine.context
+  -- tiger/when_option（虎码方案用）：指定开关名，关闭时本翻译器整体
+  -- 让位（整句关＝单字顶屏模式，table 独占）。未配置＝恒开（mohu 主方案
+  -- 的既有行为）。
+  local gate_option = env._tiger_when_option
+  if gate_option and context.get_option and not context:get_option(gate_option) then
+    return
+  end
   local context_input_raw = context.input
   if type(context_input_raw) ~= "string" then
     context_input_raw = type(input) == "string" and input or ""
@@ -1699,7 +1733,11 @@ function M.translator.func(input, seg, env)
   -- tiger/decode_context_takeover is enabled: P(首字|上文) outranks learned
   -- frequency.  Default off — the char-level model ranks bare 4-key codes
   -- below the dictionary's learned frequencies.
-  if #context_input <= 4 and not context_input:find("'") and
+  -- tiger/native_short_codes（虎码方案开）：短码不再让位 smart——虎码
+  -- 词表与 Rime 表同源同序，≤4 键也要出引擎候选（含一简与其余档位）。
+  local native_short_codes = env._tiger_native_short_codes
+  if not native_short_codes and
+      #context_input <= 4 and not context_input:find("'") and
       not (has_history_context and decode_context_takeover(env)) then
     return
   end
@@ -1736,7 +1774,10 @@ function M.translator.func(input, seg, env)
   local sentence_items = {}
   for index = 1, #decoded.items do
     local item = decoded.items[index]
-    if type(item.text) == "string" and #utf_chars(item.text) > 1 then
+    -- mohu 模式只出多字候选（单字是 smart/table 的地盘）；虎码方案
+    -- native_short_codes 开时单字也由引擎出（一简/全码单字即主候选）。
+    if type(item.text) == "string" and
+        (native_short_codes or #utf_chars(item.text) > 1) then
       sentence_items[#sentence_items + 1] = item
     end
   end

@@ -111,6 +111,13 @@ def build_flat(
     data_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(lexicon, data_dir / lexicon.name)
 
+    # 虎码方案（tiger）随双拼包一起分发：词表名不带 mohu_ 前缀（虎码原生
+    # 码表，非双拼派生），mohu_runtime 的 lexicons 表按 scheme=tiger 寻址。
+    tiger_lexicon = ROOT / "tiger_sentence_native" / "data" / "tiger" / "tiger.lexicon.txt"
+    tiger_data_dir = destination / "mohu" / "data" / "tiger"
+    tiger_data_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(tiger_lexicon, tiger_data_dir / tiger_lexicon.name)
+
     clear_quarantine = destination / "解除隔离.command"
     shutil.copy2(ROOT / "解除隔离.command", clear_quarantine)
     clear_quarantine.chmod(0o755)

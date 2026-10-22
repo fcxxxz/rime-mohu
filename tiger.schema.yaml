@@ -1,33 +1,40 @@
 # Rime schema: tiger
 # encoding: utf-8
 #
-# 【虎码单字】自 fcxxxz/rime-tiger 移植（https://github.com/fcxxxz/rime-tiger）。
-# 与上游的差异：码表数据层合并——常用字/全字集不再拆成 common/extended 两层
-# 词典文件，本就合并在 tiger 主码表里（与魔虎主表同口径）：常用字带一/二/三
-# 简与字频权重，生僻字只挂四码全码；编码补全关闭，不打满编码不出现。
-# 字集切换沿用魔虎的 extended_charset 开关（菜单或 Ctrl+X）：常用字模式隐藏
-# mohu_charset 之外的生僻字，全字集放开；不移植上游的 core2022_filter。
-# 用户层沿用上游 tiger_user_words 全套（\ 引导加词、Shift+Delete 删词、
-# Ctrl+方向键调序），写入 tiger.user 词典层。
+# 【虎码·整句】单方案（自 fcxxxz/rime-tiger 移植后并入魔虎框架）。
+# 整句（sentence 开关，默认开）：连续虎码经原生引擎（libtigerengine +
+# v5 字元三元模型，data/tiger/tiger.lexicon.txt）出整句候选，字母键由
+# tiger_mode_proc 接管追加，不受 4 码顶功限制；引擎不可用时自动退化为
+# 纯单字模式。整句关：虎码单字顶屏（max_code_length 4 / auto_clear /
+# 唯一候选自动上屏，与上游手感一致）。
+# 提前上屏（early_commit 开关，默认开）：整句模式下按置信度自动提交
+# 稳定前缀（tiger_mode_proc 消费引擎 n_early 提案）。
+# 用户词管理用魔虎套件：`编码// + 空格` 或 `编码 + Ctrl+;` 加词
+# （mohu_pin）、Shift+Delete 删词（两段式含引擎反学习）、Ctrl+方向键
+# 调序置顶（mohu_candidate_override）、`==` 打开管理器
+# （mohu_candidate_manager）。
+# 码表数据层合并：常用字与全字集在 tiger 主码表（常用字带简码，生僻字
+# 挂四码全码）；字集切换沿用魔虎 extended_charset 开关（Ctrl+X）。
 # 敲 ` 键进入全拼反查。
 
 schema:
   author:
-    - fcxxxz <https://github.com/fcxxxz/rime-tiger>
+    - fcxxxz <https://github.com/fcxxxz/rime-tiger>（虎码单字上游）
     - 荒 <space_proc3 / symbol_proc>
   dependencies:
     - mohu_pinyin
     - mohu_charset
   description: |
-    虎码官方单字（全字集合并版）
-    常用字与全字集合并为一张码表：常用字带简码与字频权重，
+    虎码整句（魔虎框架）
+    连续虎码出整句；Ctrl+T 关整句即单字顶屏模式。
+    常用字与全字集合并为一张码表：常用字带简码，
     生僻字挂四码全码；不打满编码不出现。
     Ctrl+X 切换 常用字/全字集。
-    敲 ` 键进入全拼反查；\g 打开候选管理。
-  name: "虎码单字"
+    敲 ` 键进入全拼反查；== 打开候选管理。
+  name: "虎码·整句"
   schema_id: tiger
   # 显式版本号须高于小狼毫自带副本（0.9），否则部署时用户副本会被清进 trash/。
-  version: "1.0"
+  version: "2.0"
 
 switches:
   - name: ascii_mode
@@ -45,14 +52,24 @@ switches:
     states: [ 拆隐, 拆显 ]
   - name: pinyinhint
     states: [ 拼隐, 拼显 ]
+  # 整句模式：开＝连续虎码整句；关＝单字顶屏（4 码/空码/符号顶字）。
+  - name: sentence
+    reset: 1
+    states: [ 单字, 整句 ]
+  # 提前上屏：整句模式下按置信度自动提交稳定前缀（虎整句同款规则）。
+  - name: early_commit
+    reset: 1
+    states: [ 不提前, 提前上屏 ]
 
 engine:
   processors:
-    - lua_processor@*tiger_user_words_manager*processor  # 候选管理入口
-    - lua_processor@*tiger_user_words*processor          # 用户加词、删除、调序
+    - lua_processor@*mohu_pin*pin_processor              # 加词（//万灵药）
     - ascii_composer
-    - recognizer
+    - lua_processor@*mohu_candidate_manager*manager_processor  # == 管理器入口
+    - lua_processor@*mohu_candidate_override*override_processor  # 删词/调序/置顶
     - lua_processor@*option_sync                         # 跨窗口同步功能开关
+    - recognizer
+    - lua_processor@*tiger_mode_proc*processor        # 整句模式字母接管+提前上屏
     - lua_processor@*space_proc3                         # 标顶空码不上屏
     - lua_processor@*symbol_proc                         # 候选唯一时符号顶字
     - key_binder
@@ -69,12 +86,16 @@ engine:
     - fallback_segmentor
   translators:
     - punct_translator
-    - lua_translator@*tiger_user_words_manager*translator  # 候选管理菜单
+    - lua_translator@*mohu_candidate_manager*manager_translator  # 候选管理菜单
     - reverse_lookup_translator
+    - lua_translator@*mohu_sentence*translator          # 原生整句（sentence 开关门控）
     - table_translator
+    - lua_translator@*mohu_pin*panacea_translator       # 加词万灵药
   filters:
     - lua_filter@*mohu_charset_filter                    # 常用字/全字集（extended_charset 开关，与魔虎同机制）
-    - lua_filter@*tiger_user_words*filter                # 用户加词、删除、调序
+    - lua_filter@*mohu_pin*pin_filter                    # 置顶词注入
+    - lua_filter@*mohu_candidate_override*override_order_filter  # 调序
+    - lua_filter@*mohu_candidate_override*override_filter        # 隐藏/恢复
     - simplifier@chaifen                                 # 虎码拆分注释
     - simplifier@pinyinhint                              # 拼音注释
     - simplifier@emoji                                   # emoji 联想
@@ -82,11 +103,13 @@ engine:
     - uniquifier
 
 speller:
+  # 整句开时字母由 tiger_mode_proc 接管，以下顶功配置只在单字模式生效：
   # 达到最长码时后码顶上清屏；候选唯一自动上屏。
   auto_clear: max_length
   auto_select: true
   max_code_length: 4
-  alphabet: ";'zyxwvutsrqponmlkjihgfedcba"
+  # / 与 = 不入码表，供 == 管理器与 / 符号命令前缀（recognizer 接管）。
+  alphabet: ";'=zyxwvutsrqponmlkjihgfedcba/"
   # 分号引导的快符（;q ：“ 等，住在 tiger.user 层）自动上屏。
   auto_select_pattern: ^;\w+
 
@@ -103,12 +126,32 @@ translator:
   comment_format:
     - "xform/~/ /"
 
+# 原生整句引擎（与魔虎双拼方案共用 libtigerengine、v5 模型与用户学习层；
+# 词表独立：mohu/data/tiger/tiger.lexicon.txt，由 tiger.dict.yaml 生成）。
+tiger:
+  scheme: tiger
+  # 整句开关关时翻译器整体让位（单字模式 table 独占）。
+  when_option: sentence
+  # 短码（≤4 键）与单字也由引擎出候选：一简/其余档位与 Rime 表同源同序，
+  # uniquifier 去重后引擎排序（含词序先验）主导；引擎缺席时 table 兜底。
+  native_short_codes: true
+
 # 全拼反查
 reverse_lookup:
   dictionary: mohu_pinyin
   prefix: "`"
   suffix: "'"
   tips: "〔全拼反查〕"
+
+# 魔虎用户词套件配置（共享 mohu.yaml；调序库独立——虎码码空间与双拼不同）
+mohu:
+  candidate_manager:
+    __include: mohu:/candidate_manager
+  candidate_override:
+    __include: mohu:/candidate_override
+    db_name: tiger_candidate_override
+  pin:
+    __include: mohu:/pin
 
 smart_candidate_selection:
   enabled: true  # 次选键跳过符号联想
@@ -121,6 +164,8 @@ key_binder:
     - { when: composing, accept: Tab, send: Escape }    # tab 清屏
     - { when: has_menu, accept: minus, send: Page_Up }  # - 向后翻页
     - { when: has_menu, accept: equal, send: Page_Down } # = 向前翻页
+    - { when: composing, accept: "Control+t", toggle: sentence }        # 整句/单字切换
+    - { when: composing, accept: "Control+y", toggle: early_commit }    # 提前上屏开关
     - { when: composing, accept: "Control+x", toggle: extended_charset }  # 常用字/全字集切换（与魔虎同键）
     - { accept: "Control+j", toggle: chaifen, when: composing }
     - { accept: "Control+p", toggle: pinyinhint, when: composing }
@@ -131,10 +176,7 @@ key_binder:
 recognizer:
   import_preset: default
   patterns:
-    # 上游写作 "^\\gl[hou]?[a-z;']*$"（YAML 展开成 ^\g...），boost regex 把
-    # \g 当非法反向引用、模式编译失败，\g 管理菜单因此打不开；这里转义为
-    # 字面反斜杠（regex ^\\gl...）修正。
-    user_words_manager: "^\\\\gl[hou]?[a-z;']*$"
+    candidate_manager: "^==[hopwlu]?[a-z]*$"
     punct: '^/([0-9]0?|[A-Za-z]*)$'
     reverse_lookup: "^`[a-z]*'?$"
 

@@ -1,5 +1,10 @@
 schema: tiger
-source_dir: ../dist
+# 指向构建产物 dist-zrm（make dist-zrm）：根目录 dist/ 是历史遗留的陈旧
+# 快照，会让集成测试跑在旧代码上（同 mohu_candidate_override.test.yaml
+# 的 2026-10-13 教训）。mira 宿主（Lua 5.5）装载不了 5.4 的 dylib，整句
+# 引擎在 mira 下优雅降级——本文件只断言 table 路径与魔虎套件行为；
+# 引擎整句行为由 lua 5.4 冒烟（tigerengine-* 目标）覆盖。
+source_dir: ../dist-zrm
 script: |
   function has_text(candidates, text)
     for _, candidate in ipairs(candidates) do
@@ -10,9 +15,16 @@ script: |
   function has_not_text(candidates, text)
     return not has_text(candidates, text)
   end
+  function has_comment(candidates, pattern)
+    for _, candidate in ipairs(candidates) do
+      if candidate.comment:find(pattern, 1, true) then return true end
+    end
+    return false
+  end
 
 deploy:
-  # 默认（常用字）：常用字简码正常，生僻字隐藏
+  # 默认（常用字 + 整句开，mira 下引擎降级＝table 路径）：常用字简码正常，
+  # 生僻字隐藏
   default:
     tests:
       - send: fi
@@ -40,9 +52,20 @@ deploy:
     tests:
       - send: nrfa
         assert: has_text(cand, '𩢆')
+  # 整句关（switches/@7 = sentence）：单字顶屏模式配置生效，table 照常出字
+  sentence_off:
+    patch:
+      "switches/@7/reset": 0
+    tests:
+      - send: u
+        assert: cand[1].text == '的' and cand[2].text == '工作'
+      - send: a
+        assert: cand[1].text == '来' and cand[2].text == '那个'
 
-  # 调序与魔虎同键位：Ctrl+减号上移、Ctrl+等号下移，落 tiger.user 层
+  # 魔虎套件·调序（Ctrl+减号上移 / Ctrl+等号下移，独立 LevelDb）
   reorder_ctrl_minus_equal:
+    patch:
+      mohu/candidate_override/db_name: tiger_candidate_override_mira_reorder
     tests:
       - send: u
         assert: cand[1].text == '的' and cand[2].text == '工作'
@@ -52,5 +75,27 @@ deploy:
         assert: cand[1].text == '工作' and cand[2].text == '的'
       - send: 'u{Control+equal}'
         assert: cand[1].text == '的' and cand[2].text == '工作'
+
+  # 魔虎套件·删词（两段式 Shift+Delete：两秒内第二按才写隐藏记录）
+  override_delete:
+    patch:
+      mohu/candidate_override/db_name: tiger_candidate_override_mira_delete
+    tests:
+      - send: u
+        assert: cand[1].text == '的'
+      - send: 'u{Shift+Delete}{Shift+Delete}'
+        assert: has_not_text(cand, '的')
+      - send: 'u{Control+Shift+M}'
+        assert: has_comment(cand, '恢复')
+      - send: 'u{Control+Shift+M}{Down}{Shift+Delete}'
+        assert: has_text(cand, '的')
+
+  # 魔虎套件·== 候选管理器
+  manager:
+    patch:
+      mohu/candidate_override/db_name: tiger_candidate_override_mira_manager
+    tests:
+      - send: '=='
+        assert: has_text(cand, '隐藏的内置词') and has_text(cand, '手动调序')
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rimeinn/mira/refs/heads/master/spec/mira.schema.json

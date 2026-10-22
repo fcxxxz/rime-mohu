@@ -59,6 +59,17 @@ V5 的跨候选上下文重排由运行时引擎、Lua filter/桥接和 schema �
 
 运行时固定读取 `mohu-sentence-ngram-v5.bin`；没有模型文件时会记录一次错误并回退到普通候选。模型资源由发布/部署步骤单独校验，不在输入热路径扫描目录。
 
+## 虎码·整句方案（tiger）
+
+虎码用户的整句方案：连续敲虎码直接出整句，与魔虎双拼方案共用 `libtigerengine` 引擎、V5 模型与用户学习层；整句词表独立（`mohu/data/tiger/tiger.lexicon.txt`，由 `tiger.dict.yaml` 生成）。
+
+- **整句/单字双模式**：`sentence` 开关（默认开，Ctrl+T 切换）。整句开＝连续虎码出整句候选，字母键不受 4 码顶功限制；整句关＝虎码单字顶屏（4 码顶功、空码/唯一候选顶字，与 fcxxxz/rime-tiger 手感一致）。引擎不可用（宿主 Lua 失配、缺 dylib/模型）时整句模式自动退化为单字。
+- **提前上屏**：`early_commit` 开关（默认开，Ctrl+Y 切换）。整句模式下按置信度自动提交稳定前缀（0.995 前缀质量 + 3 连续提案一致边界，移植自 TigerClaw 虎整句），退格清提案史、翻页浏览挂起本句。
+- **反查**：`` ` `` 前缀进入魔虎反查，Ctrl+R 循环 自然码双拼 → 小鹤双拼 → 全拼（按已安装词典自动跳过缺席码式）；双拼模式复用魔虎 prism，辅码与句中辅打法可用，候选注释给出虎码。
+- **用户词**：魔虎套件——`编码// + 空格`（或编码 + Ctrl+;）加词，两段式 Shift+Delete 删词，Ctrl+减号/等号 调序，`==` 打开管理器；调序库独立（`tiger_candidate_override`）。
+
+首次使用：把 `tiger.schema.yaml`、`tiger.dict.yaml`、`tiger.extended.dict.yaml`、`tiger.user.dict.yaml`、`lua/` 与 `mohu/data/tiger/` 放入用户目录，`default.yaml` 的 `schema_list` 加 `- schema: tiger`，重新部署即可（已装魔虎的用户引擎与模型直接复用）。
+
 ## 零门槛：用自己的码表生成专属方案
 
 手里有别的输入方案的单字码表，就能把它变成一个**带整句引擎、可与魔虎共存**的专属方案。不用装任何软件，不用命令行，也不用 fork 仓库——**开一个 Issue 就行**。
@@ -104,6 +115,9 @@ bk	报
 | 腾讯、万象、经典等外部词库 | `tools/data/lexicon_sources/zrm/` 对应来源文件 | 按来源脚本同步或生成 |
 | 运行时整句词库 | `mohu_zrm.words.dict.yaml`、`mohu_flypy.words.dict.yaml` | 是，合并来源，不直接编辑 |
 | 自然码/小鹤方案配置 | `mohu_zrm.schema.yaml`、`mohu_flypy.schema.yaml` | 两主方案直接维护；编译垫片派生 |
+| 虎码·整句方案（连续虎码整句/单字顶屏双模式） | `tiger.schema.yaml` | 否，直接维护 |
+| 虎码码表（单字+简词，兼虎码反查与整句词表来源） | `tiger.dict.yaml` | 否，用户自备码表；`tiger.user.dict.yaml` 为用户层（`;` 快符等） |
+| 虎码原生整句词表 | `tiger_sentence_native/data/tiger/tiger.lexicon.txt` | 是，`make mohu_lexicons` 由虎码码表生成 |
 | 全局 Rime 配置 | `default.yaml` | 否 |
 | 常用字/全字集过滤名单 | `mohu_charset.dict.yaml` | 来源于虎码数据；字后的 `t` 是分类标记 |
 | 虎码反查与拼音反查 | `tiger.dict.yaml`、`mohu_pinyin.dict.yaml` | `mohu_pinyin.dict.yaml` 自动生成 |

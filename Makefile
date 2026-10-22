@@ -35,13 +35,17 @@ flykey-check: tools/data/mohu_fly_keys.tsv tools/fly_keys.py tools/sync_flykey_c
 mohu_flypy_custom_phrases.txt: mohu_zrm_custom_phrases.txt tools/build_flypy_assets.py
 	uv run tools/build_flypy_assets.py --custom-phrases-only
 
-mohu_lexicons: tiger_sentence_native/mohu_tiger.lexicon.txt tools/build_mohu_lexicons.py tools/flypyify.py tools/zrmify.py tools/gen_word2_codes.py tools/build_tiger_lexicon.py tiger.dict.yaml tiger.user.dict.yaml
+mohu_lexicons: tiger_sentence_native/mohu_tiger.lexicon.txt tools/build_mohu_lexicons.py tools/flypyify.py tools/zrmify.py tools/gen_word2_codes.py tools/build_tiger_lexicon.py tools/build_shenghu_dict.py tools/build_shenghu_lexicon.py tiger.dict.yaml tiger.user.dict.yaml shenghu.user.dict.yaml mohu_zrm.dict.yaml
 	test -f tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml
 	uv run tools/build_mohu_lexicons.py
 	test -f tiger_sentence_native/data/zrm/mohu_zrm.lexicon.txt
 	test -f tiger_sentence_native/data/flypy/mohu_flypy.lexicon.txt
 	uv run tools/build_tiger_lexicon.py
 	test -f tiger_sentence_native/data/tiger/tiger.lexicon.txt
+	uv run tools/build_shenghu_dict.py
+	test -f shenghu.dict.yaml
+	uv run tools/build_shenghu_lexicon.py
+	test -f tiger_sentence_native/data/shenghu/shenghu.lexicon.txt
 	uv run tools/gen_word2_codes.py
 
 check-code-table:
@@ -319,6 +323,7 @@ test: check-code-table check-rootlex-aux dist-zrm dist-flypy mohu_lexicons
 	uv run python -m unittest tests.test_build_custom_scheme -v
 	uv run python -m unittest tests.test_sentence_dictionary tests.test_long_word_completion -v
 	uv run python -m unittest tests.test_tiger_lexicon_fly -v
+	uv run python -m unittest tests.test_shenghu_lexicon -v
 	uv run python -m unittest tests.test_reading_coverage -v
 	uv run python -m unittest tests.test_mohu_lexicons -v
 	uv run python -m unittest tests.test_flat_distribution -v

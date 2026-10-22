@@ -102,13 +102,15 @@ function M.paths(options)
       zrm = join(data, "zrm/mohu_zrm.lexicon.txt"),
       flypy = join(data, "flypy/mohu_flypy.lexicon.txt"),
       tiger = join(data, "tiger/tiger.lexicon.txt"),
+      shenghu = join(data, "shenghu/shenghu.lexicon.txt"),
     },
   }
 end
 
 function M.lexicon(scheme, options)
   local paths = M.paths(options)
-  local key = (scheme == "flypy" or scheme == "tiger") and scheme or "zrm"
+  local key = (scheme == "flypy" or scheme == "tiger" or scheme == "shenghu")
+      and scheme or "zrm"
   return paths.lexicons[key]
 end
 

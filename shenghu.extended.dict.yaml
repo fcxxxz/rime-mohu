@@ -1,0 +1,32 @@
+# Rime dictionary: shenghu.extended
+# encoding: utf-8
+#
+# 【声虎单字入口词典】声母+虎码123位四码定长（schema_id: shenghu）。
+# 主码表 shenghu 由构建脚本从 tiger.dict.yaml 派生并并入魔虎简词；
+# shenghu.user 为用户自定层（`;` 快符、多重简码等）。
+
+---
+name: shenghu.extended
+version: "2026.10.22"
+sort: by_weight
+use_preset_vocabulary: false
+import_tables:
+  - shenghu
+  - shenghu.user
+
+columns:
+  - text
+  - code
+  - weight
+  - stem
+encoder:
+  rules:
+    - length_equal: 2
+      formula: "AaAbBaBb"
+    - length_equal: 3
+      formula: "AaBaCaCb"
+    - length_in_range: [4, 99]
+      formula: "AaBaCaZa"
+...
+
+# User entries are stored in the imported shenghu.user dictionary.

@@ -70,6 +70,17 @@ V5 的跨候选上下文重排由运行时引擎、Lua filter/桥接和 schema �
 
 首次使用：把 `tiger.schema.yaml`、`tiger.dict.yaml`、`tiger.extended.dict.yaml`、`tiger.user.dict.yaml`、`lua/` 与 `mohu/data/tiger/` 放入用户目录，`default.yaml` 的 `schema_list` 加 `- schema: tiger`，重新部署即可（已装魔虎的用户引擎与模型直接复用）。
 
+## 声虎·整句方案（shenghu）
+
+虎整框架的兄弟方案：**声母＋虎码前三位，四码定长**。码表由虎码码表机械派生（`shenghu.dict.yaml`，`make mohu_lexicons` 自动重建），并把魔虎简词（声母串：那个=ng、进去=jq、机难轻失=jnqu）原码并入，整句词表独立（`mohu/data/shenghu/shenghu.lexicon.txt`）。
+
+- **编码规则**（虎码每行按其码长派生，同码字序＝虎码表行序）：一码字占 **1简**（声母）＋**2简**（声母+虎码）；二码字全部退 **3简**（声母+虎码全码）——2简层只留一码字与简词；三码字出 3简（声母+虎12）＋全码（声母+虎123）；四码字仅全码（弃虎码第 4 位）。声母取自然码双拼声母位（zh→v、ch→i、sh→u，零声母取音节首字母），多音字按全部相异声母各出码，无读音生僻字丢弃。
+- **双模式与提前上屏**：与虎码·整句完全一致（`sentence` Ctrl+T、`early_commit` Ctrl+Y），共用 `libtigerengine`、V5 模型与用户学习层。
+- **反查**：`` ` `` 前缀魔虎反查同虎码方案，候选注释给出声虎码。
+- **用户词**：魔虎套件同款；置顶/调序库独立（`shenghu_pin`、`shenghu_candidate_override`）。
+
+首次使用：把 `shenghu.schema.yaml`、`shenghu.dict.yaml`、`shenghu.extended.dict.yaml`、`shenghu.user.dict.yaml`、`lua/` 与 `mohu/data/shenghu/` 放入用户目录，`default.yaml` 的 `schema_list` 加 `- schema: shenghu`，重新部署即可。
+
 ## 零门槛：用自己的码表生成专属方案
 
 手里有别的输入方案的单字码表，就能把它变成一个**带整句引擎、可与魔虎共存**的专属方案。不用装任何软件，不用命令行，也不用 fork 仓库——**开一个 Issue 就行**。
@@ -118,6 +129,9 @@ bk	报
 | 虎码·整句方案（连续虎码整句/单字顶屏双模式） | `tiger.schema.yaml` | 否，直接维护 |
 | 虎码码表（单字+简词，兼虎码反查与整句词表来源） | `tiger.dict.yaml` | 否，用户自备码表；`tiger.user.dict.yaml` 为用户层（`;` 快符等） |
 | 虎码原生整句词表 | `tiger_sentence_native/data/tiger/tiger.lexicon.txt` | 是，`make mohu_lexicons` 由虎码码表生成 |
+| 声虎·整句方案（声母+虎码123位四码定长） | `shenghu.schema.yaml` | 否，直接维护 |
+| 声虎码表（虎码派生＋魔虎简词并入） | `shenghu.dict.yaml` | 是，`make mohu_lexicons` 由虎码码表+chars 读音+魔虎简词生成；`shenghu.user.dict.yaml` 为用户层（`;` 快符等） |
+| 声虎原生整句词表 | `tiger_sentence_native/data/shenghu/shenghu.lexicon.txt` | 是，`make mohu_lexicons` 由声虎码表生成 |
 | 全局 Rime 配置 | `default.yaml` | 否 |
 | 常用字/全字集过滤名单 | `mohu_charset.dict.yaml` | 来源于虎码数据；字后的 `t` 是分类标记 |
 | 虎码反查与拼音反查 | `tiger.dict.yaml`、`mohu_pinyin.dict.yaml` | `mohu_pinyin.dict.yaml` 自动生成 |

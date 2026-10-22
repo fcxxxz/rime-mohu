@@ -18,48 +18,57 @@ def write_file(path: Path, rows: list[str], header: str | None = None) -> None:
     path.write_text(header + "\n".join(rows) + "\n", encoding="utf-8")
 
 
+# 字频名次（权重降序）：的 > 来 > 或 > 好 > 甲 > 行 > 书 ｜ 熭、𨷾 在 top 之外。
 CHARS = [
-    "啊\taa;dt\t100",   # 零声母 a
-    "来\tll;ah\t900",
-    "书\tuu;aa\t500",   # sh→u
-    "行\txy;px\t10",    # 多音字 x/h，主读音 h（权重 20）
-    "行\thh;px\t20",
-    "大\tda;md\t700",
-    "的\tde;ue\t800",
-    "而\ter;le\t50",    # 零声母 e
-    "慧\thu;xx\t400",
-    "熭\tww;yy\t300",
-    "甲\tjj;qq\t200",
+    "的\tde;ue\t9000",   # 声母 d；拆分全码 unid 与表行矛盾 → 回退表内最长行 ue
+    "来\tll;ah\t5000",
+    "或\tho;pq\t4000",   # 声母 h
+    "好\thk;mz\t3000",   # 声母 h
+    "甲\tjj;qe\t3500",   # 虎1=q：2简 jq 与词「进去」同槽
+    "行\txy;pe\t2000",   # 多音字 x/h，主读音 x
+    "行\thh;pe\t100",
+    "书\tuu;aa\t1000",   # sh→u；夹具中是 u 声母冠军 → 1简+2简
+    "熭\tww;yy\t90",
+    "𨷾\tyy;qq\t80",     # 无拆分 → 回退表内最长行
     "那\tna;au\t600",
     "个\tge;df\t650",
     "进\tjy;dn\t450",
     "去\tqu;kl\t440",
 ]
 
+CHAIFEN = [
+    "的\t〔白勹丶&nbsp;·&nbsp;unid〕",   # 异常：表行 u/ue 非其前缀 → 回退
+    "来\t〔未丷&nbsp;·&nbsp;ahb〕",
+    "或\t〔某根&nbsp;·&nbsp;pqs〕",
+    "好\t〔女子&nbsp;·&nbsp;mzb〕",
+    "行\t〔彳亍&nbsp;·&nbsp;pe〕",
+    "书\t〔ヿヿ丨丶&nbsp;·&nbsp;aagi〕",
+    "熭\t〔火慧&nbsp;·&nbsp;aabc〕",
+    "甲\t〔田十&nbsp;·&nbsp;qe〕",
+]
+
 TIGER = [
-    "来\ta",       # 一码字：1简 l + 2简 la
-    "来\tah",      # 二码行：3简 lah
-    "书\tuu",      # 二码字：仅 3简 uuu（退让，无 2简）
-    "大\tm",       # 一码字：d + dm
-    "的\tue",      # 二码字：仅 3简 due
-    "而\tl",       # 一码字：e + el
-    "行\tp",       # 一码字（多声母）：h/x + hp/xp
-    "行\tpx",      # 二码行：hpx/xpx
-    "慧\taab",     # 三码字：3简 haa + 全码 haab
-    "熭\taabc",    # 四码字：仅全码 waab（弃虎4）
-    "甲\tq",       # 一码字：j + jq
-    "𨷾\taaaa",    # 无读音：丢弃
+    "的\tu",       # 一简行 + 二简行（整句打法：简码截断，全码不上表）
+    "的\tue",
+    "来\ta",
+    "来\tah",
+    "或\tpq",
+    "好\tmzb",
+    "行\tpe",
+    "书\taa",
+    "熭\taabc",    # 全码行
+    "𨷾\taaaa",    # 无拆分字：表内最长行即全码
+    "甲\tqe",
     "那个\ta",     # 虎码简词：转声母串 ng
 ]
 
 MOHU = [
     "哪里\tnal",    # 3 < 4：并入
-    "那个\tng",     # 2 < 4：并入（与虎码转码重合，去重）
-    "那个\tnage",   # 4 == 4：全码，不并入
+    "那个\tng",     # 与虎码转码去重
+    "那个\tnage",   # 全码：不并入
     "进去\tjq",     # 2 < 4：并入
-    "感觉\tg",      # 1 < 4：一简位词并入
+    "感觉\tg",      # 一简位词并入
     "阿\t\taa",     # 单字：不并入
-    "# 中性注释",
     "# 开始飞键 wz -> wk",
     "无微\twk",     # 飞键区：跳过
     "# 结束飞键",
@@ -69,7 +78,7 @@ MOHU = [
 
 
 class ShenghuDictRulesTest(unittest.TestCase):
-    """合成小表验证编码规则。"""
+    """合成小表（top_ranks=7）验证「前 N 只有简码、其余全码」规则。"""
 
     @classmethod
     def setUpClass(cls):
@@ -80,47 +89,55 @@ class ShenghuDictRulesTest(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             chars = root / "chars.dict.yaml"
+            chaifen = root / "tiger_chaifen.txt"
             tiger = root / "tiger.dict.yaml"
             mohu = root / "mohu_zrm.dict.yaml"
             write_file(chars, CHARS)
+            chaifen.write_text("\n".join(CHAIFEN) + "\n", encoding="utf-8")
             write_file(tiger, TIGER)
             write_file(mohu, MOHU)
-            shengmus, primary = dict_tool.load_char_shengmus(chars)
+            shengmus, primary, ranks = dict_tool.load_char_shengmus(chars)
             tiger_rows = dict_tool.load_dict_rows(tiger)
+            full_codes = dict_tool.resolve_full_codes(
+                tiger_rows, dict_tool.load_chaifen_full_codes(chaifen))
             mohu_words = dict_tool.load_mohu_short_words(mohu)
-        return dict_tool.build_rows(tiger_rows, shengmus, primary, mohu_words)
+        return dict_tool.build_rows(tiger_rows, shengmus, primary, ranks,
+                                    full_codes, mohu_words, top_ranks=7)
 
     def codes_of(self, text: str) -> list[str]:
         return [code for word, code in self.rows if word == text]
 
-    def test_one_code_char_takes_1jian_and_2jian(self):
-        self.assertEqual(self.codes_of("来"), ["l", "la", "lah"])
-        self.assertEqual(self.codes_of("大"), ["d", "dm"])
-        self.assertEqual(self.codes_of("而"), ["e", "el"])
+    def test_1jian_champion_and_dual_2jian(self):
+        # 字频冠军占 1简并双占 2简（声母+虎1）：的=d/du、来=l/la、或=h/hp、书=u/ua。
+        self.assertEqual(self.codes_of("的"), ["d", "du"])
+        self.assertEqual(self.codes_of("来"), ["l", "la"])
+        self.assertEqual(self.codes_of("或"), ["h", "hp"])
+        self.assertEqual(self.codes_of("书"), ["u", "ua"])
+        self.assertEqual(self.codes_of("甲"), ["j", "jq"])
 
-    def test_multi_shengmu_char_emits_all(self):
-        self.assertEqual(self.codes_of("行"),
-                         ["h", "hp", "hpx", "x", "xp", "xpx"])
+    def test_2jian_taken_retreats_to_3jian(self):
+        # 好：h 被 or 占、hp 被或双占 → 2简 hm；行：h/hp 均占且虎1 与或撞
+        # → 退 3简 hpe；x 侧 1简空闲 → x/xp。
+        self.assertEqual(self.codes_of("好"), ["hm"])
+        self.assertEqual(self.codes_of("行"), ["hpe", "x", "xp"])
 
-    def test_two_code_char_retreats_to_3jian_only(self):
-        self.assertEqual(self.codes_of("书"), ["uuu"])
-        self.assertEqual(self.codes_of("的"), ["due"])
+    def test_top_chars_have_no_full_rows(self):
+        # 前 7 名只有简码：书（全码 aagi）仅 1简/2简，无 uaa/uaag；
+        # 来（全码 ahb）无 lah/lahb。
+        self.assertNotIn("uaa", self.codes_of("书"))
+        self.assertEqual(self.codes_of("来"), ["l", "la"])
 
-    def test_three_code_char_gets_3jian_and_full(self):
-        self.assertEqual(self.codes_of("慧"), ["haa", "haab"])
-
-    def test_four_code_char_full_only_drops_tiger4(self):
+    def test_beyond_top_full_code_only(self):
+        # 熭（全码 aabc）只有全码行 waab；无拆分的 𨷾 回退表内行 → yaaa。
         self.assertEqual(self.codes_of("熭"), ["waab"])
+        self.assertEqual(self.codes_of("𨷾"), ["yaaa"])
 
-    def test_char_without_reading_dropped(self):
-        self.assertEqual(self.codes_of("𨷾"), [])
-
-    def test_tiger_word_converted_to_shengmu_string(self):
-        self.assertIn("ng", self.codes_of("那个"))
+    def test_full_code_source_prefers_chaifen_over_table_rows(self):
+        # 慧式截断在合成表中体现为：书的全码取 aagi（2简=ua 而非表行 aa 的 uaa）。
+        self.assertNotIn("uaa", self.codes_of("书"))
 
     def test_mohu_short_words_merged_full_code_excluded(self):
         self.assertIn("nal", self.codes_of("哪里"))
-        self.assertIn("jq", self.codes_of("进去"))
         self.assertIn("g", self.codes_of("感觉"))
         self.assertNotIn("nage", self.codes_of("那个"))
 
@@ -135,28 +152,48 @@ class ShenghuDictRulesTest(unittest.TestCase):
         ng = [word for word, code in self.rows if code == "ng"]
         self.assertEqual(ng, ["那个"])
 
-    def test_same_code_char_order_follows_tiger_file_order(self):
-        # d 槽：大（一码字）。合成表中仅大映射 d。
-        d = [word for word, code in self.rows if code == "d"]
-        self.assertEqual(d, ["大"])
-
 
 class ShenghuDictArtifactTest(unittest.TestCase):
+    def _rebuild(self) -> list[tuple[str, str]]:
+        shengmus, primary, ranks = dict_tool.load_char_shengmus(
+            ROOT / "tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml")
+        tiger_rows = dict_tool.load_dict_rows(ROOT / "tiger.dict.yaml")
+        full_codes = dict_tool.resolve_full_codes(
+            tiger_rows,
+            dict_tool.load_chaifen_full_codes(ROOT / "tools/data/tiger_chaifen.txt"))
+        return dict_tool.dedup_and_sort(dict_tool.build_rows(
+            tiger_rows, shengmus, primary, ranks, full_codes,
+            dict_tool.load_mohu_short_words(ROOT / "mohu_zrm.dict.yaml")))
+
     def test_checked_in_dict_consistent_with_sources(self):
         output = ROOT / "shenghu.dict.yaml"
         self.assertTrue(output.is_file())
-        shengmus, primary = dict_tool.load_char_shengmus(
-            ROOT / "tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml")
-        rows = dict_tool.dedup_and_sort(dict_tool.build_rows(
-            dict_tool.load_dict_rows(ROOT / "tiger.dict.yaml"),
-            shengmus, primary,
-            dict_tool.load_mohu_short_words(ROOT / "mohu_zrm.dict.yaml")))
+        rows = self._rebuild()
         with TemporaryDirectory() as directory:
             rebuilt = Path(directory) / "shenghu.dict.yaml"
             dict_tool.write_rows(rebuilt, rows, version="2026.10.22",
                                  root=rebuilt.parent)
             self.assertEqual(output.read_text(encoding="utf-8"),
                              rebuilt.read_text(encoding="utf-8"))
+
+    def test_real_table_key_rules(self):
+        rows = self._rebuild()
+
+        def codes_of(text):
+            return [code for word, code in rows if word == text]
+
+        # 1简层＝各声母字频冠军（h→或、d→的、x→下），并双占 2简。
+        h1 = [w for w, c in rows if c == "h"]
+        self.assertEqual(h1[0], "或")
+        self.assertIn("hp", codes_of("或"))
+        # 一简字只有 1简+2简 两档（来无 3简/全码行）。
+        self.assertEqual(codes_of("来"), ["l", "la"])
+        # 简码字无全码行：慧（全码 aabh）不再出 4 键 haab；书（全码 aagi、
+        # 字频 325 名）抢到 2简 ua，无 uaa/uaag。
+        self.assertNotIn("haab", codes_of("慧"))
+        self.assertEqual(codes_of("书"), ["ua"])
+        # 全码行＝声母+虎全码前 3 位（熭 aabc → waab/yaab）。
+        self.assertEqual(sorted(codes_of("熭")), ["waab", "yaab"])
 
 
 class ShenghuLexiconTest(unittest.TestCase):

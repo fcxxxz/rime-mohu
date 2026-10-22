@@ -29,8 +29,18 @@ deploy:
     tests:
       - send: fi
         assert: has_text(cand, '一')
-      - send: '`huo'
+      # 嵌入魔虎反查（zrm 包默认自然码双拼）：`ho 出火，句中辅打法 `ho;ch
+      # 仍出火；reverse_lookup_filter 注虎码注释（〔ch〕）。
+      - send: '`ho'
         assert: has_text(cand, '火')
+      - send: '`ho;ch'
+        assert: has_text(cand, '火')
+      - send: '`ho'
+        assert: has_comment(cand, '〔ch〕')
+      # Ctrl+R 循环反查码式：mira 宿主里 mohu_pinyin 不随依赖编译，zrm 包
+      # 可用列表仅 [自然码]，循环为空转（正确行为）；三式循环与缺席码式
+      # 跳过的逻辑由 tests/tiger_reverse_mode_test.lua 单测覆盖，真实部署
+      # （mohu_pinyin 按依赖编译）另行验证。
       # 码表合并（rime-tiger 移植版）：一简出常用字；tiger.user 层 ; 快符可用；
       # 生僻字在常用字模式下隐藏。
       - send: u

@@ -22,6 +22,8 @@ schema:
     - fcxxxz <https://github.com/fcxxxz/rime-tiger>（虎码单字上游）
     - 荒 <space_proc3 / symbol_proc>
   dependencies:
+    - mohu_zrm
+    - mohu_flypy
     - mohu_pinyin
     - mohu_charset
   description: |
@@ -60,6 +62,13 @@ switches:
   - name: early_commit
     reset: 1
     states: [ 不提前, 提前上屏 ]
+  # 反查码式（Ctrl+R 循环切换；rev_flypy×rev_full 组合编码三态）
+  - name: rev_flypy
+    reset: 0
+    states: [ 自然码, 小鹤 ]
+  - name: rev_full
+    reset: 0
+    states: [ 双拼, 全拼 ]
 
 engine:
   processors:
@@ -70,6 +79,7 @@ engine:
     - lua_processor@*option_sync                         # 跨窗口同步功能开关
     - recognizer
     - lua_processor@*tiger_mode_proc*processor        # 整句模式字母接管+提前上屏
+    - lua_processor@*tiger_reverse_mode*processor     # Ctrl+R 循环反查码式
     - lua_processor@*space_proc3                         # 标顶空码不上屏
     - lua_processor@*symbol_proc                         # 候选唯一时符号顶字
     - key_binder
@@ -81,21 +91,29 @@ engine:
   segmentors:
     - ascii_segmentor
     - matcher
+    - affix_segmentor@reverse_lookup
     - abc_segmentor
     - punct_segmentor
     - fallback_segmentor
   translators:
     - punct_translator
     - lua_translator@*mohu_candidate_manager*manager_translator  # 候选管理菜单
-    - reverse_lookup_translator
+    # 嵌入魔虎反查（` 前缀）：三码式共用 reverse_lookup tag，质量带区分
+    # （zrm 1000 / flypy 2000 / pinyin 3000），tiger_reverse_gate 按当前
+    # 码式放行；prism 复用魔虎双拼方案编译产物，辅码与句中辅打法天然继承。
+    - script_translator@rev_zrm
+    - script_translator@rev_flypy
+    - table_translator@rev_pinyin
     - lua_translator@*mohu_sentence*translator          # 原生整句（sentence 开关门控）
     - table_translator
     - lua_translator@*mohu_pin*panacea_translator       # 加词万灵药
   filters:
     - lua_filter@*mohu_charset_filter                    # 常用字/全字集（extended_charset 开关，与魔虎同机制）
+    - lua_filter@*tiger_reverse_mode*filter         # 反查码式门控（Ctrl+R 循环）
     - lua_filter@*mohu_pin*pin_filter                    # 置顶词注入
     - lua_filter@*mohu_candidate_override*override_order_filter  # 调序
     - lua_filter@*mohu_candidate_override*override_filter        # 隐藏/恢复
+    - reverse_lookup_filter@rev_tiger_comment            # 反查候选注释虎码
     - simplifier@chaifen                                 # 虎码拆分注释
     - simplifier@pinyinhint                              # 拼音注释
     - simplifier@emoji                                   # emoji 联想
@@ -136,12 +154,48 @@ tiger:
   # uniquifier 去重后引擎排序（含词序先验）主导；引擎缺席时 table 兜底。
   native_short_codes: true
 
-# 全拼反查
+# 嵌入魔虎反查（` 前缀，Ctrl+R 循环 自然码双拼 → 小鹤双拼 → 全拼）。
+# affix_segmentor 剥前后缀打 reverse_lookup tag；三个 script_translator
+# 复用魔虎编译好的 prism（辅码/句中辅打法随 prism 继承），质量带区分码式，
+# tiger_reverse_gate 只放行当前码式；reverse_lookup_filter 注虎码注释。
 reverse_lookup:
-  dictionary: mohu_pinyin
+  tag: reverse_lookup
   prefix: "`"
   suffix: "'"
-  tips: "〔全拼反查〕"
+  tips: "〔魔虎反查〕"
+
+rev_zrm:
+  tags: [reverse_lookup]
+  dictionary: mohu_zrm.words
+  prism: mohu_zrm
+  enable_user_dict: false
+  enable_sentence: true
+  initial_quality: 1000
+
+rev_flypy:
+  tags: [reverse_lookup]
+  dictionary: mohu_flypy.words
+  prism: mohu_flypy
+  enable_user_dict: false
+  enable_sentence: true
+  initial_quality: 2000
+
+rev_pinyin:
+  # mohu_pinyin 是 table 方案（单字全拼，无音节化 prism），全拼反查走
+  # 表查询语义：整拼精确命中 + 前缀补全（查字找虎码为主用途）。
+  tags: [reverse_lookup]
+  dictionary: mohu_pinyin
+  enable_user_dict: false
+  enable_completion: true
+  initial_quality: 3000
+
+rev_tiger_comment:
+  tags: [reverse_lookup]
+  dictionary: tiger
+  overwrite_comment: true
+  comment_format:
+    - "xform/^/〔/"
+    - "xform/$/〕/"
 
 # 魔虎用户词套件配置（共享 mohu.yaml；调序库独立——虎码码空间与双拼不同）
 mohu:
@@ -178,7 +232,7 @@ recognizer:
   patterns:
     candidate_manager: "^==[hopwlu]?[a-z]*$"
     punct: '^/([0-9]0?|[A-Za-z]*)$'
-    reverse_lookup: "^`[a-z]*'?$"
+    reverse_lookup: "^`[a-z;'/]*'?$"
 
 punctuator:
   import_preset: symbols

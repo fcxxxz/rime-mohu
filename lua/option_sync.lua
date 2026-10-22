@@ -51,11 +51,24 @@ local SCHEMA_OPTIONS = {
     "quick_code_hint",
     "aux_hint",
   },
+  -- 虎码方案：整句/提前上屏开关与反查码式（rev_flypy/rev_full）持久化。
+  tiger = {
+    "ascii_punct",
+    "full_shape",
+    "extended_charset",
+    "emoji",
+    "sentence",
+    "early_commit",
+    "rev_flypy",
+    "rev_full",
+  },
 }
 
 -- 状态文件里还没有记录时使用的默认值。
 local OPTION_DEFAULTS = {
   contextual_order = true,
+  sentence = true,
+  early_commit = true,
 }
 
 local function get_context(env)

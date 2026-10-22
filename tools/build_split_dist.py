@@ -112,6 +112,21 @@ def hide_internal_schemas(scheme: str, destination: Path) -> None:
             remove_schema_name(path)
 
 
+def trim_tiger_reverse_modes(scheme: str, destination: Path) -> None:
+    """单双拼包内裁剪虎码方案的反查码式。
+
+    包内只有本方案的双拼词表（另一套 97MB 不随包），虎码方案的嵌入反查
+    相应移除缺席码式：dependencies 行、script_translator 引用与 rev_<其它>
+    配置节一并删除；tiger_reverse_mode 的循环按可用词典自动跳过。
+    """
+    other = "flypy" if scheme == "zrm" else "zrm"
+    path = destination / "tiger.schema.yaml"
+    text = path.read_text(encoding="utf-8")
+    text = text.replace(f"    - mohu_{other}\n", "")
+    text = text.replace(f"    - script_translator@rev_{other}\n", "")
+    text = re.sub(rf"^rev_{other}:\n(?:  [^\n]*\n)+\n?", "", text, flags=re.M)
+    path.write_text(text, encoding="utf-8")
+
 
 def scheme_root_paths(scheme: str) -> tuple[str, ...]:
     if scheme not in SCHEMES:
@@ -133,6 +148,7 @@ def build_distribution(scheme: str, destination: Path) -> None:
     copy_runtime_directories(scheme, destination)
     write_filtered_default(scheme, destination / "default.yaml")
     hide_internal_schemas(scheme, destination)
+    trim_tiger_reverse_modes(scheme, destination)
 
 
 def main() -> None:

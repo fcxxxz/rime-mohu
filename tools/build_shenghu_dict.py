@@ -21,7 +21,8 @@
 - 字频前 1500 名：只有简码、没有全码行。按频率名次依次抢最短空位——
   1简（声母）＋2简（声母+虎1，一简字双占两档）；1简被占试 2简，2简
   被占退 3简（声母+虎12）；三档全被占时兜底发全码形。
-- 1500 名以后：只发全码行＝声母+虎全码前 3 位（虎码第 4 位弃用）。
+- 1500 名以后：发全码行＝声母+虎全码前 3 位（虎码第 4 位弃用）；其中
+  虎码表「全码行+短行」并存的三简字（约 1.2 万）另补 3简行（声母+虎12）。
 - 同码次序：简码层按字频名次 → 全码字按虎码行序 → 虎码词 → 魔虎词。
 """
 
@@ -49,8 +50,9 @@ FLYKEY_START = re.compile(r"^#\s*开始飞键")
 FLYKEY_END = re.compile(r"^#\s*结束飞键")
 SYMBOL_SECTION = "符号码"
 
-# 同码分层：简码字（字频序）→ 全码字（虎码行序）→ 虎码词 → 魔虎词。
-GROUP_SHORT, GROUP_FULL, GROUP_TIGER_WORD, GROUP_MOHU_WORD = 0, 1, 2, 3
+# 同码分层：简码字（字频序）→ 中段三简（虎码行序）→ 全码字（虎码行序）
+# → 虎码词 → 魔虎词。
+GROUP_SHORT, GROUP_MID, GROUP_FULL, GROUP_TIGER_WORD, GROUP_MOHU_WORD = 0, 1, 2, 3, 4
 
 
 def load_char_shengmus(path: Path) -> tuple[dict[str, set[str]], dict[str, str], dict[str, int]]:
@@ -231,12 +233,23 @@ def build_rows(tiger_rows: list[tuple[str, str]],
     for order, (text, _) in enumerate(tiger_rows):
         if len(text) == 1 and text not in order_of:
             order_of[text] = order
+    tiger_codes: dict[str, set[str]] = {}
+    for text, code in tiger_rows:
+        if len(text) == 1:
+            tiger_codes.setdefault(text, set()).add(code)
     for char in unique_chars:
         if char in top_set or not shengmus.get(char) or not full_codes.get(char):
             continue
+        full = full_codes[char]
+        # 中段三简：虎码表里「全码行+短行」并存且不在前 N 名的字，补一条
+        # 3简行（声母+虎12）——镜像虎码三段结构里 1.2 万三简字的做法；
+        # 仅简码无全码行的字不在此列（声虎头部已按字频重算）。
+        codes = tiger_codes.get(char, ())
+        mid_short = len(full) >= 2 and len(codes) > 1 and full in codes
         for shengmu in sorted(shengmus[char]):
-            rows.append((shengmu + full_codes[char][:3], char,
-                         GROUP_FULL, order_of[char]))
+            if mid_short:
+                rows.append((shengmu + full[:2], char, GROUP_MID, order_of[char]))
+            rows.append((shengmu + full[:3], char, GROUP_FULL, order_of[char]))
 
     for order, (text, _tiger_code) in enumerate(tiger_rows):
         if not 2 <= len(text) <= 4:
@@ -276,7 +289,8 @@ DICT_HEADER = """\
 # 规则（镜像虎码表「高频头部只有简码、没有全码」的结构，成员按声虎字频重算）：
 # 字频前 1500 名只有简码——按频率依次抢最短空位：一简=声母（双占 1简+2简＝
 # 声母+虎1），1简被占试 2简，2简被占退 3简（声母+虎12），不上全码行；
-# 1500 名以后只发全码行＝声母+虎全码前 3 位（弃虎码第 4 位）。
+# 1500 名以后发全码行＝声母+虎全码前 3 位（弃虎码第 4 位），其中虎码表里
+# 「全码行+短行」并存的三简字（约 1.2 万）另补一条 3简行（声母+虎12）。
 # 多音字按全部相异声母各出码，无读音字丢弃。简词：魔虎表码长<2×字数的
 # 多字词原码并入（跳过飞键区与符号码区），虎码自带简词按主读音转声母串；
 # 同码次序＝简码字(字频序)→全码字(虎码行序)→虎码词→魔虎词，同词同码去重。

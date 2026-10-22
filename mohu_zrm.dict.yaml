@@ -5121,6 +5121,7 @@ columns:
 佰	bljf
 拜	bluf
 掰	bluh
+掰	bluu
 捭	bluu
 煸	bmcm
 弁	bmkl
@@ -5196,6 +5197,7 @@ columns:
 茈	cils
 跐	cips
 雌	cisv
+次	ciwe
 粢	ciwe
 孱	cjch
 骖	cjnk
@@ -5816,6 +5818,7 @@ columns:
 孱	ijch
 蟾	ijcx
 刬	ijfp
+单	ijhq
 冁	ijhq
 浐	ijki
 瀍	ijkx
@@ -5912,6 +5915,7 @@ columns:
 棘	jiem
 圾	jigc
 悸	jihx
+继	jiia
 绩	jiia
 既	jiid
 给	jiij
@@ -6121,6 +6125,7 @@ columns:
 伽	jwjs
 葭	jwlc
 荚	jwlh
+加	jwsd
 驾	jwsd
 甲	jwsj
 铗	jwzh
@@ -6742,6 +6747,7 @@ columns:
 岂	qivv
 鳍	qiwq
 稽	qixo
+其	qizh
 欺	qizh
 锜	qizm
 干	qmeg
@@ -7338,6 +7344,7 @@ columns:
 锺	vszl
 瘃	vuaj
 蛀	vuci
+属	vuct
 蛛	vuct
 蠋	vucy
 柷	vued
@@ -8093,6 +8100,7 @@ columns:
 驵	zhnf
 嗞	zidh
 孜	zihh
+子	zihi
 孳	zihi
 渍	zika
 淄	ziko
@@ -8457,6 +8465,7 @@ columns:
 鹦	yyox
 箦	zero
 鄫	zght
+曾	zghy
 鄫	zghy
 䎖	zghz
 赀	ziso
@@ -120050,6 +120059,7 @@ U盘	upj
 阴沉着脸	yivl
 远程桌面	yivm
 衣着	yivo
+疑	yivo
 肄	yivo
 一准	yivp
 移转	yivr
@@ -130780,6 +130790,7 @@ U盘	upj
 
 # 开始飞键 xq -> xo
 馝	bixo
+负	fuxo
 馥	fuxo
 修	xo
 䗛	xoc
@@ -151407,6 +151418,7 @@ F11	ofyy
 兽	ubhf
 冀	jiah
 冀	jiaq
+单	ijhn
 冁	ijhn
 冁	ijht
 冏	jsmd
@@ -151911,6 +151923,7 @@ F11	ofyy
 嶦	ujvs
 嶲	xivm
 嶷	yivo
+疑	yivt
 嶷	yivt
 巇	xivp
 巯	qqrb
@@ -151953,6 +151966,7 @@ F11	ofyy
 廒	aoxp
 廙	yixh
 廙	yixl
+解	xxxq
 廨	xxxq
 廨	xxxt
 廪	lnxf
@@ -152133,7 +152147,6 @@ F11	ofyy
 控	ksuu
 掬	juup
 掰	blup
-掰	bluu
 掳	luus
 掷	vium
 掷	viut
@@ -152903,6 +152916,7 @@ F11	ofyy
 牍	duam
 牖	yban
 牥	fhql
+件	jmjq
 牮	jmjq
 牻	mhqe
 牾	wuqd
@@ -153339,7 +153353,6 @@ F11	ofyy
 绊	bjiu
 绎	yiiu
 绛	jdiv
-继	jiia
 绨	tiit
 绩	jiio
 绪	xuio
@@ -154081,10 +154094,10 @@ F11	ofyy
 辗	nmyt
 辗	vjyl
 辗	vjyt
-辨	bmnn
-辨	bmnx
 辫	bmnn
+辨	bmnn
 辫	bmnx
+辨	bmnx
 辻	uinc
 辻	uins
 迂	yufu
@@ -155551,7 +155564,6 @@ F11	ofyy
 仰	yhjb
 仰	yhjz
 仵	wuje
-件	jmjq
 价	jwjj
 价	jwjp
 价	jxjp
@@ -155890,7 +155902,6 @@ F11	ofyy
 关	grhm
 兴	xykh
 兵	byth
-其	qizh
 其	jizh
 具	juqh
 典	dmih
@@ -156065,7 +156076,6 @@ F11	ofyy
 劄	varp
 力	lisl
 办	bjsh
-加	jwsd
 务	wuhs
 劣	lxyt
 劣	lxys
@@ -156083,6 +156093,7 @@ F11	ofyy
 劲	jnrs
 劲	jyrs
 劳	lklw
+落	lkls
 劳	lkls
 劼	jxgd
 劼	jxgs
@@ -156142,11 +156153,9 @@ F11	ofyy
 卒	zuzn
 卓	voyo
 卓	voyn
-单	ijhq
 单	djhq
 单	ujhq
 单	djhn
-单	ijhn
 单	ujhn
 卖	mlna
 卖	mlnm
@@ -157342,7 +157351,6 @@ F11	ofyy
 孀	udbt
 孀	udbe
 孀	udbq
-子	zihi
 孑	jxrf
 孑	jxri
 孑	jxrl
@@ -157529,7 +157537,6 @@ F11	ofyy
 展	vjct
 属	uuct
 属	vucd
-属	vuct
 属	vucv
 属	uucd
 属	uucv
@@ -158223,6 +158230,7 @@ F11	ofyy
 慷	khhk
 憋	bxfh
 憎	zghh
+曾	zgho
 憎	zgho
 憎	zghr
 憕	ighh
@@ -159028,8 +159036,6 @@ F11	ofyy
 曾	cghr
 曾	cgho
 曾	cghy
-曾	zgho
-曾	zghy
 替	tihh
 替	tiho
 最	zvoq
@@ -159457,7 +159463,6 @@ F11	ofyy
 檬	mgej
 檬	mgew
 欠	qmeq
-次	ciwe
 欢	hrre
 欣	xnte
 欧	ounb
@@ -160672,9 +160677,7 @@ F11	ofyy
 疆	jdbf
 疏	uutb
 疏	uuto
-疑	yivo
 疑	yivk
-疑	yivt
 疗	lcar
 疚	jqax
 疚	jqai
@@ -162559,7 +162562,6 @@ F11	ofyy
 落	lalk
 落	lolk
 落	lals
-落	lkls
 落	lols
 葑	fglg
 葑	fglk
@@ -162944,6 +162946,7 @@ F11	ofyy
 蟠	pjcq
 蟹	xxxt
 蟹	xxxc
+解	xxxp
 蟹	xxxp
 蠃	lofd
 蠃	lofi
@@ -163125,8 +163128,6 @@ F11	ofyy
 解	hlxq
 解	jxxp
 解	jxxq
-解	xxxp
-解	xxxq
 觥	gsxt
 觥	gsxm
 触	iuxt
@@ -163395,7 +163396,6 @@ F11	ofyy
 貌	mkmp
 贝	bzob
 贞	vfyo
-负	fuxo
 财	clon
 财	clot
 责	zeao

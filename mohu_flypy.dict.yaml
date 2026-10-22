@@ -5124,6 +5124,7 @@ columns:
 佰	bdjf
 拜	bduf
 掰	bduh
+掰	bduu
 捭	bduu
 煸	bmcm
 弁	bmkl
@@ -5199,6 +5200,7 @@ columns:
 茈	cils
 跐	cips
 雌	cisv
+次	ciwe
 粢	ciwe
 孱	cjch
 骖	cjnk
@@ -5819,6 +5821,7 @@ columns:
 孱	ijch
 蟾	ijcx
 刬	ijfp
+单	ijhq
 冁	ijhq
 浐	ijki
 瀍	ijkx
@@ -5915,6 +5918,7 @@ columns:
 棘	jiem
 圾	jigc
 悸	jihx
+继	jiia
 绩	jiia
 既	jiid
 给	jiij
@@ -6124,6 +6128,7 @@ columns:
 伽	jxjs
 葭	jxlc
 荚	jxlh
+加	jxsd
 驾	jxsd
 甲	jxsj
 铗	jxzh
@@ -6745,6 +6750,7 @@ columns:
 岂	qivv
 鳍	qiwq
 稽	qixo
+其	qizh
 欺	qizh
 锜	qizm
 干	qmeg
@@ -7341,6 +7347,7 @@ columns:
 锺	vszl
 瘃	vuaj
 蛀	vuci
+属	vuct
 蛛	vuct
 蠋	vucy
 柷	vued
@@ -8096,6 +8103,7 @@ columns:
 驵	zhnf
 嗞	zidh
 孜	zihh
+子	zihi
 孳	zihi
 渍	zika
 淄	ziko
@@ -8460,6 +8468,7 @@ columns:
 鹦	ykox
 箦	zero
 鄫	zght
+曾	zghy
 鄫	zghy
 䎖	zghz
 赀	ziso
@@ -120053,6 +120062,7 @@ U盘	uyj
 阴沉着脸	yivl
 远程桌面	yivm
 衣着	yivo
+疑	yivo
 肄	yivo
 一准	yivy
 移转	yivr
@@ -151003,6 +151013,7 @@ F11	ofyk
 兽	uzhf
 冀	jiah
 冀	jiaq
+单	ijhn
 冁	ijhn
 冁	ijht
 冏	jsmd
@@ -151507,6 +151518,7 @@ F11	ofyk
 嶦	ujvs
 嶲	xivm
 嶷	yivo
+疑	yivt
 嶷	yivt
 巇	xivp
 巯	qqrb
@@ -151549,6 +151561,7 @@ F11	ofyk
 廒	aoxp
 廙	yixh
 廙	yixl
+解	xpxq
 廨	xpxq
 廨	xpxt
 廪	lbxf
@@ -151729,7 +151742,6 @@ F11	ofyk
 控	ksuu
 掬	juup
 掰	bdup
-掰	bduu
 掳	luus
 掷	vium
 掷	viut
@@ -152499,6 +152511,7 @@ F11	ofyk
 牍	duam
 牖	yzan
 牥	fhql
+件	jmjq
 牮	jmjq
 牻	mhqe
 牾	wuqd
@@ -152935,7 +152948,6 @@ F11	ofyk
 绊	bjiu
 绎	yiiu
 绛	jliv
-继	jiia
 绨	tiit
 绩	jiio
 绪	xuio
@@ -153677,10 +153689,10 @@ F11	ofyk
 辗	nmyt
 辗	vjyl
 辗	vjyt
-辨	bmnn
-辨	bmnx
 辫	bmnn
+辨	bmnn
 辫	bmnx
+辨	bmnx
 辻	uinc
 辻	uins
 迂	yufu
@@ -155147,7 +155159,6 @@ F11	ofyk
 仰	yhjb
 仰	yhjz
 仵	wuje
-件	jmjq
 价	jxjj
 价	jxjp
 价	jpjp
@@ -155486,7 +155497,6 @@ F11	ofyk
 关	grhm
 兴	xkkh
 兵	bkth
-其	qizh
 其	jizh
 具	juqh
 典	dmih
@@ -155661,7 +155671,6 @@ F11	ofyk
 劄	varp
 力	lisl
 办	bjsh
-加	jxsd
 务	wuhs
 劣	lpyt
 劣	lpys
@@ -155679,6 +155688,7 @@ F11	ofyk
 劲	jbrs
 劲	jkrs
 劳	lclw
+落	lcls
 劳	lcls
 劼	jpgd
 劼	jpgs
@@ -155738,11 +155748,9 @@ F11	ofyk
 卒	zuzn
 卓	voyo
 卓	voyn
-单	ijhq
 单	djhq
 单	ujhq
 单	djhn
-单	ijhn
 单	ujhn
 卖	mdna
 卖	mdnm
@@ -156938,7 +156946,6 @@ F11	ofyk
 孀	ulbt
 孀	ulbe
 孀	ulbq
-子	zihi
 孑	jprf
 孑	jpri
 孑	jprl
@@ -157125,7 +157132,6 @@ F11	ofyk
 展	vjct
 属	uuct
 属	vucd
-属	vuct
 属	vucv
 属	uucd
 属	uucv
@@ -157819,6 +157825,7 @@ F11	ofyk
 慷	khhk
 憋	bpfh
 憎	zghh
+曾	zgho
 憎	zgho
 憎	zghr
 憕	ighh
@@ -158624,8 +158631,6 @@ F11	ofyk
 曾	cghr
 曾	cgho
 曾	cghy
-曾	zgho
-曾	zghy
 替	tihh
 替	tiho
 最	zvoq
@@ -159053,7 +159058,6 @@ F11	ofyk
 檬	mgej
 檬	mgew
 欠	qmeq
-次	ciwe
 欢	hrre
 欣	xbte
 欧	ounb
@@ -160268,9 +160272,7 @@ F11	ofyk
 疆	jlbf
 疏	uutb
 疏	uuto
-疑	yivo
 疑	yivk
-疑	yivt
 疗	lnar
 疚	jqax
 疚	jqai
@@ -162155,7 +162157,6 @@ F11	ofyk
 落	lalk
 落	lolk
 落	lals
-落	lcls
 落	lols
 葑	fglg
 葑	fglk
@@ -162540,6 +162541,7 @@ F11	ofyk
 蟠	pjcq
 蟹	xpxt
 蟹	xpxc
+解	xpxp
 蟹	xpxp
 蠃	lofd
 蠃	lofi
@@ -162721,8 +162723,6 @@ F11	ofyk
 解	hdxq
 解	jpxp
 解	jpxq
-解	xpxp
-解	xpxq
 觥	gsxt
 觥	gsxm
 触	iuxt
@@ -162991,7 +162991,6 @@ F11	ofyk
 貌	mcmp
 贝	bwob
 贞	vfyo
-负	fuxo
 财	cdon
 财	cdot
 责	zeao

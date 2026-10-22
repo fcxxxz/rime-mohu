@@ -253,7 +253,8 @@ class TigerAuxRepositoryTest(unittest.TestCase):
         self.assertTrue(set(self.characters).issubset(mapping))
         # 的=白勹丶（3 根）无 14 位；码=石马、兒=臼儿（2 根）无 13 位；
         # 高/儿/⺄ 为单根字，本就无兼容位。
-        self.assertEqual(mapping["的"], AuxiliaryEntry("un", "", "ui"))
+        # 2026-10-21 用户码表（虎整句码制）的=全码 ue，两码无兼容位。
+        self.assertEqual(mapping["的"], AuxiliaryEntry("ue"))
         self.assertEqual(mapping["高"], AuxiliaryEntry("gg"))
         self.assertEqual(mapping["码"], AuxiliaryEntry("mn"))
         self.assertEqual(mapping["儿"], AuxiliaryEntry("pe"))
@@ -279,7 +280,7 @@ class TigerAuxRepositoryTest(unittest.TestCase):
     def test_generation_utils_load_the_canonical_auxiliary_table(self):
         from tools import utils
 
-        self.assertEqual(utils.aux_table["的"].normal, "un")
+        self.assertEqual(utils.aux_table["的"].normal, "ue")
         self.assertEqual(utils.aux_table["码"].normal, "mn")
         self.assertEqual(utils.aux_table["𖿲"].normal, "pe")
         self.assertEqual(utils.aux_table["𖿳"].normal, "pp")
@@ -340,9 +341,10 @@ class TigerDecompositionTest(unittest.TestCase):
                 self.assertIn(full_code, decomposition[char])
 
         auxiliary = load_auxiliary_tsv(self.root / "tools/data/tiger_aux.txt")
-        # 2026-09-10 起辅码兼容位只用大码：的（3 根 unid）无 14 位 ud，
-        # 兒（2 根 ppe）无 13 位 pe。
-        self.assertEqual(auxiliary["的"], AuxiliaryEntry("un", "", "ui"))
+        # 新码表（2026-10-21，虎整句码制）的=全码 ue：两码无兼容位；
+        # tiger_chaifen.txt 嵌的仍是旧官方根码（的 unid），拆分注释只保证
+        # 拆形正确。兒（2 根 ppe）13 位 pe 被 2 根规则剔除不变。
+        self.assertEqual(auxiliary["的"], AuxiliaryEntry("ue"))
         self.assertEqual(auxiliary["一"], AuxiliaryEntry("fi"))
         self.assertEqual(auxiliary["儿"], AuxiliaryEntry("pe"))
         self.assertEqual(auxiliary["兒"], AuxiliaryEntry("pp"))

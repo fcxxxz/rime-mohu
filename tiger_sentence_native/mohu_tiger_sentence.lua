@@ -305,6 +305,7 @@ local function ensure_engine(env)
       conf("word_scorer_model") or "",
       conf("auxiliary_word_edges") or "", conf("auxiliary_context_guard") or "",
       conf("word_edge_weight") or "", conf("word_edge_freq_weight") or "",
+      conf("two_char_word_gate") or "",
       (conf("learning_context_guard") == "false" or
        conf("learning_context_guard") == "0") and "0" or "1" }, "\28")
   if engine_handle ~= nil then
@@ -456,6 +457,22 @@ local function ensure_engine(env)
   end
   if type(tigerengine.set_composed_reading_prior_weight) == "function" then
     pcall(tigerengine.set_composed_reading_prior_weight, h, composed_reading_weight)
+  end
+  -- 两字组合终态词表门控（方案 A）：tiger/two_char_word_gate（"false"
+  -- 关闭，默认 true 保持魔虎行为）。虎码方案词表只有数百简词，没有
+  -- 词库可依——两字自由组合是正确行为，必须显式关闭，否则「打字」
+  -- 类两字终态（词表无此词）被整条丢弃（5 键词形查询全空）。
+  -- 旧 ABI dylib 无该函数时静默保持引擎默认（true）。绑定收整数。
+  if type(tigerengine.set_two_char_word_gate) == "function" then
+    local gate = conf("two_char_word_gate")
+    if gate == nil then
+      -- 部署编译器可能把 "false" 规范化成布尔：bool 回退一并识别。
+      local ok, value = pcall(cfg and cfg.get_bool or function() return nil end,
+                             cfg, "tiger/two_char_word_gate")
+      if ok and value == false then gate = "false" end
+    end
+    pcall(tigerengine.set_two_char_word_gate, h,
+          (gate ~= "false" and gate ~= "0") and 1 or 0)
   end
   -- 词边先验权重：tiger/word_edge_weight（0 关闭）。旧 ABI dylib 无该
   -- 函数时静默保持引擎内建默认（0=旧行为）；非法值回退默认。

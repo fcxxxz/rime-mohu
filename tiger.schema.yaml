@@ -153,6 +153,12 @@ tiger:
   # 短码（≤4 键）与单字也由引擎出候选：一简/其余档位与 Rime 表同源同序，
   # uniquifier 去重后引擎排序（含词序先验）主导；引擎缺席时 table 兜底。
   native_short_codes: true
+  # 关闭「两字组合终态必须命中词表」门控（魔然对齐方案 A）：虎码词表仅
+  # 数百简词、无词库，字符自由组合即正确行为；不关的话「打字」类两字
+  # 终态（uawhi=ua打+whi字）会被整条丢弃（整句 5 键查询全空）。
+  # 注意用字符串 "false"：conf 经 get_string 读布尔 false 得 nil 会静默
+  # 回退默认 true。
+  two_char_word_gate: "false"
 
 # 嵌入魔虎反查（` 前缀，Ctrl+R 循环 自然码双拼 → 小鹤双拼 → 全拼）。
 # affix_segmentor 剥前后缀打 reverse_lookup tag；三个 script_translator

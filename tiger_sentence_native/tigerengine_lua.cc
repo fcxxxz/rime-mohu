@@ -494,6 +494,25 @@ int l_set_composed_reading_prior_weight(lua_State* L) {
   return 1;
 }
 
+int l_set_two_char_word_gate(lua_State* L) {
+  lua_Integer handle_value = luaL_checkinteger(L, 1);
+  luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
+                       handle_value <= std::numeric_limits<int>::max(),
+                1, "engine handle is out of range");
+  lua_Integer on = luaL_checkinteger(L, 2);
+  luaL_argcheck(L, on == 0 || on == 1, 2, "gate must be 0 or 1");
+  int rc;
+  char error[512] = {0};
+  {
+    std::lock_guard<std::mutex> lock(g_lua_binding_mutex);
+    rc = tiger_engine_set_two_char_word_gate((int)handle_value, (int)on);
+    if (rc < 0) std::snprintf(error, sizeof(error), "%s", tiger_last_error());
+  }
+  if (rc < 0) return luaL_error(L, "%s", error[0] ? error : "two char word gate update failed");
+  lua_pushboolean(L, 1);
+  return 1;
+}
+
 int l_set_word_edge_weight(lua_State* L) {
   lua_Integer handle_value = luaL_checkinteger(L, 1);
   luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
@@ -723,6 +742,7 @@ int luaopen_tigerengine(lua_State* L) {
       {"set_bos_user_gain_cap", l_set_bos_user_gain_cap},
       {"set_reading_prior_weight", l_set_reading_prior_weight},
       {"set_composed_reading_prior_weight", l_set_composed_reading_prior_weight},
+      {"set_two_char_word_gate", l_set_two_char_word_gate},
       {"set_word_edge_weight", l_set_word_edge_weight},
       {"set_word_edge_freq_weight", l_set_word_edge_freq_weight},
       {"set_auxiliary_word_edges", l_set_auxiliary_word_edges},

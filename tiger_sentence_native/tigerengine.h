@@ -69,6 +69,14 @@ int tiger_engine_set_personal_edge_internal_cap(int handle, double cap);
  * frequency). 0 disables, default 1.0. Returns 1 applied, 0 no change,
  * -1 error. Old lexicons without the column stay neutral at any weight. */
 int tiger_engine_set_reading_prior_weight(int handle, double weight);
+/* Two-char word gate (Moran alignment, Plan A): when on (default), a final
+ * state that covers the whole input with exactly two edges and two characters
+ * must be a static-lexicon word to enter the bucket (stops meaningless
+ * two-syllable assemblies like 正句/郑据 in double-pinyin word queries).
+ * Lexicons without a real word table (the Tiger scheme) set this off: free
+ * character composition is the intended behavior. Returns 1 applied,
+ * 0 no change, -1 error. */
+int tiger_engine_set_two_char_word_gate(int handle, int on);
 /* Composed reading prior weight in [0, 4]: when a single-char edge takes part
  * in a multi-segment composed path (i.e. it is not the whole-input edge), the
  * reading prior is applied a second time (squared prior). The char-level LM's

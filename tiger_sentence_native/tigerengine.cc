@@ -2405,6 +2405,11 @@ struct Engine {
   // 读音先验权重：把码表第 5 列推导的 log P(读音|字) 加进路径分，
   // 补上字符级模型「只认字频、不认读音」的盲区（万 mò 类罕用读音）。
   double reading_prior_weight = 1.0;
+  // 两字组合终态词表门控（魔然对齐方案 A）：整段覆盖、恰两边、恰两字
+  // 的终态必须命中静态词表（freq_rank）才入桶，压住双拼词形查询里的
+  // 无义拼装（正句/郑据）。虎码方案没有词库（词表仅数百简词），字符
+  // 自由组合即正确行为——由 ABI 置 false 关闭，默认 true 保持魔虎行为。
+  bool two_char_word_gate = true;
   // 组合读音罚分权重：单字边参与多段组合路径时，把读音先验再加一次。
   // 单独的先验按贝叶斯 P(码|字) 似然补偿，但字符 LM 的搭配证据本身取自
   // 主读音语料（vgxju 的「整车」证据全部来自 zhěngchē，P(车|整) 领先
@@ -3293,7 +3298,10 @@ struct Engine {
             // 词典没有该词，候选就不出现（正句/郑据类无义拼装不再出
             // 候选）。个人词不在静态词表，不受此限。首辅/末辅输入均适
             // 用（smart 层无法解析辅助码，词条判据只能由引擎给出）。
-            if (consumed_end == length && s2->edges == 2 && !s2->personal) {
+            // two_char_word_gate 关闭（虎码方案：无词库，字符自由组合）
+            // 时整条规则不生效。
+            if (two_char_word_gate &&
+                consumed_end == length && s2->edges == 2 && !s2->personal) {
               size_t char_count = 0;
               for (size_t ci = 0; ci < s2->text.size() && char_count <= 2;) {
                 uint32_t cp = 0;
@@ -4333,6 +4341,27 @@ int tiger_engine_set_reading_prior_weight(int handle, double weight) {
     return 1;
   } catch (...) {
     set_error("reading prior weight update failed");
+    return -1;
+  }
+}
+
+/* 两字组合终态词表门控（方案 A）开关：1 开（默认，魔虎行为），0 关
+   （虎码方案：无词库，两字组合终态不要求命中静态词表）。 */
+int tiger_engine_set_two_char_word_gate(int handle, int on) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    Engine* e = g_engines[handle].get();
+    bool value = on != 0;
+    if (e->two_char_word_gate == value) return 0;
+    e->two_char_word_gate = value;
+    e->invalidate_overlay_cache();
+    return 1;
+  } catch (...) {
+    set_error("two char word gate update failed");
     return -1;
   }
 }

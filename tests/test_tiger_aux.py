@@ -161,13 +161,16 @@ class TigerAuxUnitTest(unittest.TestCase):
 
             self.assertEqual(load_root_counts(path), {"的": 3, "灶": 2, "一": 1})
 
-    def test_missing_required_character_is_an_error(self):
+    def test_missing_required_characters_are_skipped_with_warning(self):
+        """2026-10-21 起码表为用户自备（虎整句码制），扩展 G/H 区极生僻字
+        可不在覆盖内：缺字跳过并告警，不再硬失败。"""
         with TemporaryDirectory() as directory:
             path = Path(directory) / "tiger.dict.yaml"
             path.write_text("---\n...\n甲\tabcd\t1\n", encoding="utf-8")
 
-            with self.assertRaisesRegex(ValueError, "missing Tiger codes: 乙"):
-                build_auxiliary_map(path, ["甲", "乙"])
+            mapping = build_auxiliary_map(path, ["甲", "乙"])
+            self.assertIn("甲", mapping)
+            self.assertNotIn("乙", mapping)
 
     def test_auxiliary_tsv_round_trip(self):
         output = io.StringIO()
@@ -241,7 +244,7 @@ class TigerAuxRepositoryTest(unittest.TestCase):
                     seen.add(char)
                     cls.characters.append(char)
 
-    def test_repository_map_covers_every_character(self):
+    def test_repository_map_covers_every_coded_character(self):
         mapping = build_auxiliary_map(
             self.root / "tiger.dict.yaml",
             self.characters,
@@ -250,10 +253,15 @@ class TigerAuxRepositoryTest(unittest.TestCase):
             ),
         )
 
-        self.assertTrue(set(self.characters).issubset(mapping))
-        # 的=白勹丶（3 根）无 14 位；码=石马、兒=臼儿（2 根）无 13 位；
+        # 2026-10-21 用户码表（虎整句码制）后，扩展 G/H 区极生僻字可无虎码：
+        # 必需字要么有辅码，要么确实在码表无码。
+        tiger_codes = load_tiger_codes(self.root / "tiger.dict.yaml")
+        missing = set(self.characters) - set(mapping)
+        self.assertTrue(missing)
+        self.assertTrue(all(char not in tiger_codes for char in missing))
+        # 的新全码 ue（2 码，无兼容位）；码=石马、兒=臼儿（2 根）无 13 位；
         # 高/儿/⺄ 为单根字，本就无兼容位。
-        self.assertEqual(mapping["的"], AuxiliaryEntry("un", "", "ui"))
+        self.assertEqual(mapping["的"], AuxiliaryEntry("ue"))
         self.assertEqual(mapping["高"], AuxiliaryEntry("gg"))
         self.assertEqual(mapping["码"], AuxiliaryEntry("mn"))
         self.assertEqual(mapping["儿"], AuxiliaryEntry("pe"))
@@ -274,12 +282,16 @@ class TigerAuxRepositoryTest(unittest.TestCase):
             ),
         )
         actual = load_auxiliary_tsv(generated_path)
-        self.assertEqual(actual, {char: expected[char] for char in self.characters})
+        # 无码必需字（扩展 G/H 区）在产物与期望中都缺席。
+        expected_covered = {
+            char: expected[char] for char in self.characters if char in expected
+        }
+        self.assertEqual(actual, expected_covered)
 
     def test_generation_utils_load_the_canonical_auxiliary_table(self):
         from tools import utils
 
-        self.assertEqual(utils.aux_table["的"].normal, "un")
+        self.assertEqual(utils.aux_table["的"].normal, "ue")
         self.assertEqual(utils.aux_table["码"].normal, "mn")
         self.assertEqual(utils.aux_table["𖿲"].normal, "pe")
         self.assertEqual(utils.aux_table["𖿳"].normal, "pp")
@@ -334,15 +346,17 @@ class TigerDecompositionTest(unittest.TestCase):
 
     def test_runtime_decomposition_uses_official_longest_tiger_codes(self):
         decomposition = self.load_mapping(self.root / "opencc/mohu_chaifen.txt")
+        # tiger_chaifen.txt 嵌的是旧官方根码（的 unid），与新码表（虎整句
+        # 码制，的 ue）不同源——拆分注释只保证拆形正确，码仅作参考。
         expected = {"的": "unid", "一": "fi", "儿": "pe", "兒": "ppe"}
         for char, full_code in expected.items():
             with self.subTest(char=char):
                 self.assertIn(full_code, decomposition[char])
 
         auxiliary = load_auxiliary_tsv(self.root / "tools/data/tiger_aux.txt")
-        # 2026-09-10 起辅码兼容位只用大码：的（3 根 unid）无 14 位 ud，
-        # 兒（2 根 ppe）无 13 位 pe。
-        self.assertEqual(auxiliary["的"], AuxiliaryEntry("un", "", "ui"))
+        # 新码表的全码短（的 ue 两码），兼容位规则不变：长度不足自然为空；
+        # 兒（2 根 ppe）13 位 pe 被 2 根规则剔除。
+        self.assertEqual(auxiliary["的"], AuxiliaryEntry("ue"))
         self.assertEqual(auxiliary["一"], AuxiliaryEntry("fi"))
         self.assertEqual(auxiliary["儿"], AuxiliaryEntry("pe"))
         self.assertEqual(auxiliary["兒"], AuxiliaryEntry("pp"))

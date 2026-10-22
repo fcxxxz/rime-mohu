@@ -54,6 +54,14 @@ class Candidate:
     upstream_weight: int
 
 
+# 上游注音勘误表：上游词条自带错误读音时在此按词改正（每次同步重放，
+# 不被上游覆盖）。只收「读错导致词码不可达」的实锤勘误，不收错音打法。
+READING_FIXES: dict[str, str] = {
+    # 上游注 qia qiao zhi；正音 jiǎ ké zhì（引擎只有 甲=jw，qw 整词不可达）。
+    "甲壳质": "jia ke zhi",
+}
+
+
 def load_manifest() -> dict:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
@@ -315,6 +323,17 @@ def prepare_rows() -> tuple[list[Candidate], list[tuple[str, str, int]], dict[st
     seed_rows = [row for row in seed_all if row[0] not in existing]
     seed_texts = {row[0] for row in seed_rows}
     entries, stats = select_candidates(existing=existing, skip_texts=seed_texts)
+    # 勘误重放：本地修正优先于上游注音（见 READING_FIXES 注释）。
+    fixed: list[Candidate] = []
+    for entry in entries:
+        correction = READING_FIXES.get(entry.text)
+        if correction and correction != entry.pinyin:
+            fixed.append(Candidate(entry.text, correction, entry.source,
+                                   entry.upstream_weight))
+            stats["reading_fixed"] = stats.get("reading_fixed", 0) + 1
+        else:
+            fixed.append(entry)
+    entries = fixed
     stats.update(
         selected=len(entries),
         seed_total=len(seed_all),

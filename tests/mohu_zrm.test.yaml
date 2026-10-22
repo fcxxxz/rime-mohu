@@ -49,13 +49,14 @@ deploy:
     tests:
       - send: tz
         assert: eq(cand[1].text, '忒') and eq(cand[2].text, '投资') and eq(cand[2].comment, '⚡️')
-      # 同码次选：直接在主码表中按行序维护
+      # 简码无重（2026-10-21 主表清理）：jw 只留「家」，「加」jw 行删除，
+      # 经补全档出现但不带 ⚡️ 快码标记；lix 只留「利」，「梨」同理。
       - send: jw
-        assert: eq(cand[1].text, '家') and eq(cand[1].comment, '⚡️') and eq(cand[2].text, '加') and eq(cand[2].comment, '⚡️')
+        assert: eq(cand[1].text, '家') and eq(cand[1].comment, '⚡️') and eq(cand[2].text, '加') and not eq(cand[2].comment, '⚡️')
       - send: jws
         assert: eq(cand[1].text, '架') and eq(cand[1].comment, '⚡️') and not eq(cand[2].comment, '⚡️')
       - send: lix
-        assert: eq(cand[1].text, '利') and eq(cand[1].comment, '⚡️') and eq(cand[2].text, '梨') and eq(cand[2].comment, '⚡️')
+        assert: eq(cand[1].text, '利') and eq(cand[1].comment, '⚡️') and eq(cand[2].text, '梨') and not eq(cand[2].comment, '⚡️')
       # 让位规则：黧 无兼容退路与前缀简码（0 类），黎 有兼容打法（1 类）
       # 让出 lixp 首选（tools/sync_master_yield.py + sync_rootlex_aux.py）
       - send: lixp

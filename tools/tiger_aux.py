@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import sys
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import NamedTuple, TextIO
@@ -174,7 +175,14 @@ def build_auxiliary_map(
     required = list(dict.fromkeys(required_chars))
     missing = [char for char in required if char not in result]
     if missing:
-        raise ValueError(f"missing Tiger codes: {' '.join(missing)}")
+        # 自换码表（2026-10 起 tiger.dict.yaml 为用户自选全字集表）后，扩展
+        # G/H 区极生僻字可不在虎码覆盖内：辅码是可选增强，这些字仍可纯双拼
+        # 输入，跳过并告警而非硬失败；硬要求只保留在调用方显式需要时。
+        print(
+            f"warning: {len(missing)} required chars lack Tiger codes, "
+            f"skipped (e.g. {' '.join(missing[:5])})",
+            file=sys.stderr,
+        )
     return result
 
 

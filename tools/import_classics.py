@@ -310,9 +310,13 @@ def build_rows(
             except Exception as exc:
                 raise ValueError(f"invalid pinyin {syllable!r}: {entry.entry_id}") from exc
             auxes = auxiliary.get(char)
-            if not auxes:
-                raise ValueError(f"missing Tiger auxiliary for {char}: {entry.entry_id}")
-            tokens.append(f"{double};{auxes[0]}")
+            if auxes:
+                tokens.append(f"{double};{auxes[0]}")
+            else:
+                # 新虎码全字集表不再覆盖扩展 G/H 区极生僻字（如 秾），
+                # 降级为纯双拼 token：辅码是可选增强，不阻断古文导入。
+                stats["missing_aux"] += 1
+                tokens.append(double)
         encoded = (syllables, entry.weight, tuple(tokens))
         previous = seen.get(entry.text)
         if previous is not None:

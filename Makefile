@@ -369,6 +369,7 @@ test: check-code-table check-rootlex-aux dist-zrm dist-flypy mohu_lexicons
 	$(MOHU_LUA_BIN) tests/tiger_aux_config_test.lua
 	$(MOHU_LUA_BIN) tests/tiger_mode_proc_test.lua
 	$(MOHU_LUA_BIN) tests/tiger_reverse_mode_test.lua
+	$(MOHU_LUA_BIN) tests/tiger_progress_hint_test.lua
 	$(MOHU_LUA_BIN) tests/mohu_aux_db_config_test.lua
 
 	mira -C /tmp/mira-cache tests/mohu_zrm.test.yaml

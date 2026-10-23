@@ -1,0 +1,125 @@
+-- tiger_progress_hint 单元测试：空窗进度兜底的门控。
+package.path = "./lua/?.lua;" .. package.path
+
+local hint = dofile("lua/tiger_progress_hint.lua")
+local t = hint._test
+
+-- librime-lua 环境全局（普通 lua 下打桩）。
+Candidate = function(type_, start, finish, text, comment)
+    return { type = type_, start = start, _end = finish,
+             text = text, comment = comment, preedit = nil }
+end
+
+local failures = 0
+local function check(name, ok)
+    if ok then
+        print("ok - " .. name)
+    else
+        failures = failures + 1
+        print("FAIL - " .. name)
+    end
+end
+
+local function make_env(input)
+    local segment = { start = 0, _end = #(input or "") }
+    return {
+        engine = {
+            schema = { config = {} },
+            context = {
+                input = input or "",
+                get_option = function() return true end,
+                composition = { back = function() return segment end },
+            },
+        },
+    }
+end
+
+local function make_translation(cands)
+    local index = 0
+    return {
+        iter = function()
+            return function()
+                index = index + 1
+                return cands[index]
+            end
+        end,
+    }
+end
+
+local function run_filter(input, cands)
+    local yielded = {}
+    local translation = make_translation(cands)
+    yield = function(cand) yielded[#yielded + 1] = cand end
+    hint.filter.func(translation, make_env(input))
+    yield = nil
+    return yielded
+end
+
+t.reset()
+
+-- 非空窗：原样透传，不调引擎。
+do
+    local out = run_filter("shs", { { text = "说" } })
+    check("non-empty window passes through", #out == 1 and out[1].text == "说")
+end
+
+-- 非字母/超长输入：透传不缓存（此处空表＝透传空）。
+do
+    local out = run_filter("`ho", { { text = "火" } })
+    check("prefixed input passes through", #out == 1 and out[1].text == "火")
+end
+do
+    local out = run_filter("shsa", {})
+    check("4-key empty window asks engine (none here → stays empty)", #out == 0)
+end
+
+-- 空窗 + 引擎就绪：补 early 行进度候选（去重、至多 3 条）。
+do
+    t.set_engine_module({
+        native_ready = function() return true end,
+        decode_with_early = function(raw)
+            assert(raw == "shs", "decode receives raw input")
+            return {
+                truncated = false, early_truncated = false,
+                early = {
+                    { text = "说", segmented = "sh" },
+                    { text = "说", segmented = "sh" },  -- 重复文本应去重
+                    { text = "驶", segmented = "sh" },
+                },
+            }
+        end,
+    })
+    local out = run_filter("shs", {})
+    check("empty window yields progress candidates",
+          #out == 2 and out[1].text == "说" and out[2].text == "驶")
+    check("progress candidate carries pending marker",
+          out[1].comment == "…" and out[1].preedit == "sh …")
+end
+
+-- 截断的 early 行不补（beam 不完整时宁空勿误）。
+do
+    t.set_engine_module({
+        native_ready = function() return true end,
+        decode_with_early = function()
+            return { truncated = true, early = {
+                { text = "说", segmented = "sh" } } }
+        end,
+    })
+    local out = run_filter("shs", {})
+    check("truncated early rows suppressed", #out == 0)
+end
+
+-- 引擎不可用：空窗不介入（与上游行为一致）。
+do
+    t.set_engine_module({ native_ready = function() return false end })
+    local out = run_filter("shs", {})
+    check("offline engine keeps window empty", #out == 0)
+end
+
+t.reset()
+
+if failures > 0 then
+    print(("FAILED %d checks"):format(failures))
+    os.exit(1)
+end
+print("all checks passed")

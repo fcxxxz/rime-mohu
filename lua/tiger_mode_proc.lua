@@ -30,7 +30,7 @@ local kNoop     = 2 -- 無: 請下一個processor繼續看
 local M = { processor = {} }
 
 local MAX_RAW_LENGTH = 128
-local CONFIDENCE_THRESHOLD = 0.995
+local CONFIDENCE_THRESHOLD = 0.995  -- 默认；tiger/early_commit_threshold 可调
 local HISTORY_SIZE = 3
 local MIN_TOTAL_KEYS = 4      -- 全句（含已提交）至少 >4 键才允许提案
 local MIN_LIVE_KEYS = 3       -- 提交时存活码至少 3 键
@@ -156,7 +156,8 @@ end
 -- 最长置信前缀：切点取自行 raw_lengths（字节长→码长，不要求整行文本），
 -- 按字数降序尝试，前缀质量 = 以该前缀开头的行质量 logsumexp，
 -- 占比 ≥ 阈值即稳定。
-local function confidence_proposal(rows, raw_length)
+local function confidence_proposal(rows, raw_length, threshold)
+  threshold = threshold or CONFIDENCE_THRESHOLD
   if not rows or #rows == 0 then return nil end
   local masses = {}
   for _, row in ipairs(rows) do
@@ -198,7 +199,7 @@ local function confidence_proposal(rows, raw_length)
       end
       if #prefix_mass > 0 then
         local mass = logsumexp(prefix_mass)
-        if math.exp(mass - total) >= CONFIDENCE_THRESHOLD then
+        if math.exp(mass - total) >= threshold then
           return prefix
         end
       end
@@ -315,7 +316,7 @@ local function record_and_maybe_commit(env)
       end
     end
     if not proposal then
-      proposal = confidence_proposal(candidates, #full_raw)
+      proposal = confidence_proposal(candidates, #full_raw, env._tiger_threshold)
     end
     if not proposal or proposal == "" or #proposal <= #early.committed_text then
       early.history = {}
@@ -336,7 +337,7 @@ local function record_and_maybe_commit(env)
   end
 
   if not proposal then
-    proposal = confidence_proposal(candidates, #full_raw)
+    proposal = confidence_proposal(candidates, #full_raw, env._tiger_threshold)
   end
   if not proposal or #proposal <= #early.committed_text then
     early.history = {}
@@ -397,6 +398,22 @@ function M.processor.init(env)
     early_option = e_value
   end
   env._tiger_early_option = early_option
+  -- 提前上屏置信门槛（0.5–1.0，默认 0.995 与虎整句原版一致）。调低更
+  -- 激进：实测「不知首领是谁又是谁带他去的」一例，错读「不知道给」族
+  -- 在第 14 键冲到 90.3%、正确族 16 键后才稳定 94.5%——门槛必须落在
+  -- (0.903, 0.945] 才能既不错上又跟上正确族，安全边际极窄，慎调。
+  local threshold = CONFIDENCE_THRESHOLD
+  local t_ok, t_value = pcall(cfg.get_string, cfg, "tiger/early_commit_threshold")
+  local number = t_ok and tonumber(t_value) or nil
+  if number == nil then
+    local i_ok, i_value = pcall(cfg.get_int, cfg, "tiger/early_commit_threshold")
+    number = i_ok and tonumber(i_value) or nil
+  end
+  if number ~= nil and tonumber(string.format("%.2f", number)) == number
+      and number > 0.5 and number <= 1.0 then
+    threshold = number
+  end
+  env._tiger_threshold = threshold
 end
 
 local BROWSE_KEYS = {

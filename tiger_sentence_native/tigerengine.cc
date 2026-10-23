@@ -4369,6 +4369,34 @@ int tiger_engine_probe_code(int handle, const char* code) {
   }
 }
 
+/* 查单字在码下的档位：返回 text 作为单字条目在 code 下的最小 rank
+   （1 起；不存在返回 0）。顶功确定性上屏用：同码多字（gc=声1/坏2）时
+   只顶码表序首选，模型选了非首选（短窗口排序偶误）就等收敛。 */
+int tiger_engine_code_char_rank(int handle, const char* code, const char* text) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    if (code == nullptr || text == nullptr) return 0;
+    const std::string key(code), want(text);
+    if (key.empty() || want.empty()) return 0;
+    Engine* e = g_engines[handle].get();
+    const auto it = e->lex.codes.find(key);
+    if (it == e->lex.codes.end()) return 0;
+    int best = 0;
+    for (const auto& entry : it->second) {
+      if (entry.chars.size() != 1 || entry.text != want) continue;
+      if (best == 0 || entry.rank < best) best = entry.rank;
+    }
+    return best;
+  } catch (...) {
+    set_error("code char rank failed");
+    return -1;
+  }
+}
+
 /* 同上，但精确码位（bit1）只在存在频率名次 ≤ freq_cap 的单字条目时置
    位（freq_cap<0 不过滤）。顶功确定性上屏用常用度口径：生僻字专属码
    （rpl=𢂵 34762）在常用字模式下不可达，不应构成竞争边界、挡住皮(rp)

@@ -1586,6 +1586,17 @@ function M.probe_code(code)
   return nil
 end
 
+-- 查单字在码下的档位（1 起，无则 0）：顶功同码多字时只顶码表序首选。
+function M.code_char_rank(code, text)
+  if tigerengine == nil or engine_handle == nil or engine_error then
+    return nil
+  end
+  if type(tigerengine.code_char_rank) ~= "function" then return nil end
+  local ok, rank = pcall(tigerengine.code_char_rank, engine_handle, code, text)
+  if ok and type(rank) == "number" and rank >= 0 then return rank end
+  return nil
+end
+
 -- 常用度口径的码表探测：精确码位只认频率名次 ≤ freq_cap 的单字
 -- （生僻字专属码不构成竞争边界）。旧 ABI 无该函数回退 probe_code。
 function M.probe_common_code(code, freq_cap)

@@ -146,6 +146,15 @@ local function push_closed_first_char(module, env)
     end
   end
   if not commit_text or commit_text == "" then return false end
+  -- 同码多字守卫：提交文本是单字且其码下有档位信息时，只顶码表序首选
+  -- （gc=声1/坏2：模型短窗口偶把「坏」排前，顶了就是一整句错——非首选
+  -- 就等窗口变长收敛，或留给置信度/手选）。多字词提交不查（词有词典
+  -- 权重序，且同码词竞争由词频先验处理）。
+  local single_char = #commit_text >= 3 and #commit_text <= 4  -- 单字 UTF-8 字节长
+  if single_char and module.code_char_rank then
+    local rank = module.code_char_rank(raw:sub(1, commit_boundary), commit_text)
+    if rank and rank > 1 then return false end
+  end
   early.committed_text = early.committed_text .. commit_text
   early.committed_raw = early.committed_raw .. raw:sub(1, commit_boundary)
   early.history = {}

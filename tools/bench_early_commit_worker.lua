@@ -26,6 +26,7 @@ t.set_engine_module({
   native_ready = function() return mod.native_ready() end,
   decode_with_early = function(raw) return mod.decode_with_early(raw) end,
   probe_common_code = function(code, cap) return mod.probe_common_code(code, cap) end,
+  code_char_rank = function(code, text) return mod.code_char_rank(code, text) end,
 })
 
 local S = { n = 0, keys = 0, pk = 0, pc = 0, commits = 0, cchars = 0, tchars = 0,

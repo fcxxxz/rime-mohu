@@ -86,6 +86,11 @@ int tiger_engine_probe_code(int handle, const char* code);
  * the filter). Push-commit uses this so rare-char-only codes (rpl=𢂵) do not
  * block the push of the common char before them. */
 int tiger_engine_probe_common_code(int handle, const char* code, int freq_cap);
+/* Rank of `text` as a single-char entry under `code` (1-based, min across
+ * duplicates; 0 absent, -1 error). Push-commit uses this to only push the
+ * code table's first-choice char when a code carries multiple common chars
+ * (gc = 声 rank1 / 坏 rank2). */
+int tiger_engine_code_char_rank(int handle, const char* code, const char* text);
 /* Composed reading prior weight in [0, 4]: when a single-char edge takes part
  * in a multi-segment composed path (i.e. it is not the whole-input edge), the
  * reading prior is applied a second time (squared prior). The char-level LM's

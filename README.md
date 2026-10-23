@@ -81,6 +81,20 @@ V5 的跨候选上下文重排由运行时引擎、Lua filter/桥接和 schema �
 
 首次使用：把 `shenghu.schema.yaml`、`shenghu.dict.yaml`、`shenghu.extended.dict.yaml`、`shenghu.user.dict.yaml`、`lua/` 与 `mohu/data/shenghu/` 放入用户目录，`default.yaml` 的 `schema_list` 加 `- schema: shenghu`，重新部署即可。
 
+**纯单字临时版**（主表去简词，规则不变；不入库、`make` 不重建，需要时重新剥离）：
+
+```bash
+uv run python -c "
+src = open('shenghu.dict.yaml', encoding='utf-8').read()
+head, body = src.split('...\n', 1)
+rows = [l for l in body.splitlines() if l and len(l.split('\t')[0]) == 1]
+open('shenghu.danzi.dict.yaml', 'w', encoding='utf-8').write(
+    head.replace('name: shenghu', 'name: shenghu.danzi', 1) + '...\n' + '\n'.join(rows) + '\n')
+"
+```
+
+
+
 ## 零门槛：用自己的码表生成专属方案
 
 手里有别的输入方案的单字码表，就能把它变成一个**带整句引擎、可与魔虎共存**的专属方案。不用装任何软件，不用命令行，也不用 fork 仓库——**开一个 Issue 就行**。

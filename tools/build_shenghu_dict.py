@@ -22,7 +22,8 @@
   1简（声母）＋2简（声母+虎1，一简字双占两档）；1简被占试 2简，2简
   被占退 3简（声母+虎12）；三档全被占时兜底发全码形。
 - 1500 名以后：发全码行＝声母+虎全码前 3 位（虎码第 4 位弃用）；其中
-  虎码表「全码行+短行」并存的三简字（约 1.2 万）另补 3简行（声母+虎12）。
+  虎码表「全码行+短行」并存的三简字（约 1.2 万）按字频续抢 3简 空位
+  （声母+虎12），被占者退全码（4 键）。
 - 同码次序：简码层按字频名次 → 全码字按虎码行序 → 虎码词 → 魔虎词。
 """
 
@@ -170,13 +171,16 @@ def load_mohu_short_words(path: Path) -> list[tuple[str, str]]:
 
 
 def build_short_rows(top_chars: list[str],
+                     mid_chars: list[str],
                      shengmus: dict[str, set[str]],
                      full_codes: dict[str, str],
                      ) -> list[tuple[str, str, int]]:
-    """字频前 N 名的简码分配：依次抢最短空位，返回 (code, text, seq)。
+    """简码分配：头部依次抢最短空位，中段只抢 3简，返回 (code, text, seq)。
 
-    一简字（抢到 1简）双占 1简+2简；1简被占试 2简；2简被占退 3简；
-    三档全被占兜底发全码形（声母+虎全码前 3 位）。
+    头部（字频前 N 名）：一简字（抢到 1简）双占 1简+2简；1简被占试 2简；
+    2简被占退 3简；三档全被占兜底发全码形（声母+虎全码前 3 位）。
+    中段（虎码表「全码+短行」并存的三简字）：按字频续抢 3简 空位，
+    被占者不发 3简、退全码（全码行由全码循环统一发）。
     """
     slot1: set[str] = set()
     slot2: set[str] = set()
@@ -202,6 +206,13 @@ def build_short_rows(top_chars: list[str],
                 rows.append((code3, char, seq))
             else:
                 rows.append((shengmu + full[:3], char, seq))
+    for seq, char in enumerate(mid_chars, start=len(top_chars)):
+        full = full_codes[char]
+        for shengmu in sorted(shengmus.get(char, ())):
+            code3 = shengmu + full[:2]
+            if len(full) >= 2 and code3 not in slot3:
+                slot3.add(code3)
+                rows.append((code3, char, seq))
     return rows
 
 
@@ -226,9 +237,6 @@ def build_rows(tiger_rows: list[tuple[str, str]],
            if ranks.get(ch, beyond) <= top_ranks
            and shengmus.get(ch) and full_codes.get(ch)]
     top_set = set(top)
-    rows.extend((code, text, GROUP_SHORT, seq)
-                for code, text, seq in build_short_rows(top, shengmus, full_codes))
-
     order_of: dict[str, int] = {}
     for order, (text, _) in enumerate(tiger_rows):
         if len(text) == 1 and text not in order_of:
@@ -237,19 +245,21 @@ def build_rows(tiger_rows: list[tuple[str, str]],
     for text, code in tiger_rows:
         if len(text) == 1:
             tiger_codes.setdefault(text, set()).add(code)
+    # 中段＝虎码表「全码行+短行」并存的三简字且不在头部（按字频续排）；
+    # 仅简码无全码行的字不在此列（声虎头部已按字频重算）。
+    mid = [ch for ch in ranked
+           if ch not in top_set and shengmus.get(ch) and full_codes.get(ch)
+           and full_codes[ch] in tiger_codes.get(ch, ())
+           and len(tiger_codes[ch]) > 1]
+    rows.extend((code, text, GROUP_SHORT, seq)
+                for code, text, seq in build_short_rows(top, mid, shengmus, full_codes))
+
     for char in unique_chars:
         if char in top_set or not shengmus.get(char) or not full_codes.get(char):
             continue
-        full = full_codes[char]
-        # 中段三简：虎码表里「全码行+短行」并存且不在前 N 名的字，补一条
-        # 3简行（声母+虎12）——镜像虎码三段结构里 1.2 万三简字的做法；
-        # 仅简码无全码行的字不在此列（声虎头部已按字频重算）。
-        codes = tiger_codes.get(char, ())
-        mid_short = len(full) >= 2 and len(codes) > 1 and full in codes
         for shengmu in sorted(shengmus[char]):
-            if mid_short:
-                rows.append((shengmu + full[:2], char, GROUP_MID, order_of[char]))
-            rows.append((shengmu + full[:3], char, GROUP_FULL, order_of[char]))
+            rows.append((shengmu + full_codes[char][:3], char,
+                         GROUP_FULL, order_of[char]))
 
     for order, (text, _tiger_code) in enumerate(tiger_rows):
         if not 2 <= len(text) <= 4:
@@ -290,7 +300,8 @@ DICT_HEADER = """\
 # 字频前 1500 名只有简码——按频率依次抢最短空位：一简=声母（双占 1简+2简＝
 # 声母+虎1），1简被占试 2简，2简被占退 3简（声母+虎12），不上全码行；
 # 1500 名以后发全码行＝声母+虎全码前 3 位（弃虎码第 4 位），其中虎码表里
-# 「全码行+短行」并存的三简字（约 1.2 万）另补一条 3简行（声母+虎12）。
+# 「全码行+短行」并存的三简字（约 1.2 万）按字频续抢 3简 空位（声母+虎12），
+# 被占者退全码（4 键）。
 # 多音字按全部相异声母各出码，无读音字丢弃。简词：魔虎表码长<2×字数的
 # 多字词原码并入（跳过飞键区与符号码区），虎码自带简词按主读音转声母串；
 # 同码次序＝简码字(字频序)→全码字(虎码行序)→虎码词→魔虎词，同词同码去重。

@@ -28,7 +28,8 @@ CHARS = [
     "行\txy;pe\t2000",   # 多音字 x/h，主读音 x
     "行\thh;pe\t100",
     "书\tuu;aa\t1000",   # sh→u；夹具中是 u 声母冠军 → 1简+2简
-    "哦\tou;dt\t50",    # top 之外且虎码表「短行+全码」并存 → 中段三简
+    "哦\tou;dt\t50",    # top 外中段三简字；与 噢 同抢 3简 odt，频低退全码
+    "噢\tou;dt\t60",    # top 外中段三简字；频次高于 哦 → 抢到 3简 odt
     "熭\tww;yy\t90",
     "𨷾\tyy;qq\t80",     # 无拆分 → 回退表内最长行
     "那\tna;au\t600",
@@ -45,6 +46,7 @@ CHAIFEN = [
     "行\t〔彳亍&nbsp;·&nbsp;pe〕",
     "书\t〔ヿヿ丨丶&nbsp;·&nbsp;aagi〕",
     "哦\t〔口我&nbsp;·&nbsp;dtup〕",
+    "噢\t〔口奥&nbsp;·&nbsp;dtuq〕",
     "熭\t〔火慧&nbsp;·&nbsp;aabc〕",
     "甲\t〔田十&nbsp;·&nbsp;qe〕",
 ]
@@ -60,6 +62,8 @@ TIGER = [
     "书\taa",
     "哦\tdtu",     # 中段三简字：短行+全码并存
     "哦\tdtup",
+    "噢\tdtu",
+    "噢\tdtuq",
     "熭\taabc",    # 全码行
     "𨷾\taaaa",    # 无拆分字：表内最长行即全码
     "甲\tqe",
@@ -137,9 +141,10 @@ class ShenghuDictRulesTest(unittest.TestCase):
         self.assertEqual(self.codes_of("熭"), ["waab"])
         self.assertEqual(self.codes_of("𨷾"), ["yaaa"])
 
-    def test_mid_band_gets_3jian_plus_full(self):
-        # 哦（虎码表 dtu+dtup 两行、top 之外）：3简 odt + 全码 odtu。
-        self.assertEqual(self.codes_of("哦"), ["odt", "odtu"])
+    def test_mid_band_3jian_exclusive_retreats_to_full(self):
+        # 噢（频次高于 哦）抢到 3简 odt＋全码 odtu；哦 退全码只剩 odtu。
+        self.assertEqual(self.codes_of("噢"), ["odt", "odtu"])
+        self.assertEqual(self.codes_of("哦"), ["odtu"])
 
     def test_full_code_source_prefers_chaifen_over_table_rows(self):
         # 慧式截断在合成表中体现为：书的全码取 aagi（2简=ua 而非表行 aa 的 uaa）。

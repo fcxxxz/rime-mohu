@@ -118,7 +118,7 @@ engine:
     - simplifier@pinyinhint                              # 拼音注释
     - simplifier@emoji                                   # emoji 联想
     - lua_filter@*candidate_shadow_filter                # 多滤镜候选压成单层，保留满码顶屏
-    - lua_filter@*tiger_progress_hint*filter             # 空窗时补「已打部分」进度候选（shs→说…）
+    - lua_filter@*tiger_progress_hint*filter             # 空窗时补联想预判+进度候选（shs→说话/说出/说…）
     - uniquifier
 
 speller:

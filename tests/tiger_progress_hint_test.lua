@@ -73,27 +73,42 @@ do
     check("4-key empty window asks engine (none here → stays empty)", #out == 0)
 end
 
--- 空窗 + 引擎就绪：补 early 行进度候选（去重、至多 3 条）。
+-- 空窗 + 引擎就绪：先联想预判（raw+字母终态），再进度候选。
 do
     t.set_engine_module({
         native_ready = function() return true end,
         decode_with_early = function(raw)
-            assert(raw == "shs", "decode receives raw input")
-            return {
-                truncated = false, early_truncated = false,
-                early = {
-                    { text = "说", segmented = "sh" },
-                    { text = "说", segmented = "sh" },  -- 重复文本应去重
-                    { text = "驶", segmented = "sh" },
-                },
-            }
+            if raw == "shs" then
+                return {
+                    truncated = false, early_truncated = false,
+                    early = {
+                        { text = "说", segmented = "sh" },
+                        { text = "说", segmented = "sh" },  -- 重复文本应去重
+                        { text = "驶", segmented = "sh" },
+                    },
+                    items = {},
+                }
+            end
+            -- 预判探针：仅两个后继字母有终态
+            if raw == "shsa" then
+                return { truncated = false, early = {},
+                    items = { { text = "说话", segmented = "sh sa", confidence = -5 } } }
+            end
+            if raw == "shsm" then
+                return { truncated = false, early = {},
+                    items = { { text = "说出", segmented = "sh sm", confidence = -7 } } }
+            end
+            return { truncated = false, early = {}, items = {} }
         end,
     })
     local out = run_filter("shs", {})
-    check("empty window yields progress candidates",
-          #out == 2 and out[1].text == "说" and out[2].text == "驶")
+    check("predictions precede progress candidates",
+          #out == 4 and out[1].text == "说话" and out[2].text == "说出"
+          and out[3].text == "说" and out[4].text == "驶")
+    check("prediction carries full segmented preedit",
+          out[1].preedit == "sh sa")
     check("progress candidate carries pending marker",
-          out[1].comment == "…" and out[1].preedit == "sh …")
+          out[3].comment == "…" and out[3].preedit == "sh …")
 end
 
 -- 截断的 early 行不补（beam 不完整时宁空勿误）。

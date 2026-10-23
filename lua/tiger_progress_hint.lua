@@ -1,15 +1,20 @@
--- 虎码方案空窗进度兜底（tiger_progress_hint）
+-- 虎码方案空窗进度兜底与联想预判（tiger_progress_hint）
 --
 -- 形码整句的固有现象：中途前缀不是完整码（或唯一完整码是常用字模式
 -- 隐藏的生僻字，如 shs=𡴪、uaw=抺）时候选窗为空——上游虎整句同样
--- 如此。本过滤在「过滤链尽头候选为空」且输入为 2–4 键纯字母时，把
--- 引擎 early 行（已完整消费前缀 + 未成码尾巴的状态）作为低优先级
--- 进度候选补出（shs 时显示 说），让用户知道编码正确、继续打即可。
--- 选择该候选会上屏已打部分（顶屏进度），空格行为相应从清屏变为上屏
--- 进度文本。引擎不可用（mira 等宿主）时不介入，行为与上游一致。
+-- 如此。本过滤在「过滤链尽头候选为空」且输入为 2–4 键纯字母时补：
+--   ① 联想预判：对 raw+a..z 各做一次增量解码（引擎增量缓存下实测
+--      26 键共 3–4ms），取覆盖完整的终态按置信度排序出前几——shs 时
+--      预判 说话/说出，选中即整词上屏（相当于替用户预打一键）；
+--   ② 进度候选：引擎 early 行（已完整消费前缀+未成码尾巴态），
+--      shs 时显示 说…，提示编码正确、继续打即可。
+-- 引擎不可用（mira 等宿主）时不介入，行为与上游一致。
 -- 挂接：filters 末段（candidate_shadow_filter 之后、uniquifier 之前）。
 
 local M = { filter = {} }
+
+local PREDICT_LIMIT = 3
+local PROGRESS_LIMIT = 2
 
 local engine_module
 local engine_module_attempted = false
@@ -24,6 +29,33 @@ local function load_engine_module()
     engine_module = module
   end
   return engine_module
+end
+
+-- 联想预判：26 个后继字母的增量解码，收集恰覆盖 raw+1 键的终态，
+-- 按置信度取前 N。
+local function predict_completions(module, raw)
+  local best = {}
+  for byte = string.byte("a"), string.byte("z") do
+    local decoded = module.decode_with_early(raw .. string.char(byte))
+    if decoded and not decoded.truncated
+        and decoded.items and decoded.items[1]
+        and type(decoded.items[1].text) == "string"
+        and decoded.items[1].text ~= "" then
+      best[#best + 1] = decoded.items[1]
+    end
+    if #best >= 26 then break end
+  end
+  table.sort(best, function(a, b) return a.confidence > b.confidence end)
+  local picked = {}
+  local seen = {}
+  for _, item in ipairs(best) do
+    if not seen[item.text] then
+      seen[item.text] = true
+      picked[#picked + 1] = item
+      if #picked >= PREDICT_LIMIT then break end
+    end
+  end
+  return picked
 end
 
 function M.filter.func(input, env)
@@ -47,24 +79,32 @@ function M.filter.func(input, env)
     return
   end
 
-  -- 空窗：取引擎 early 行作进度候选（已按置信度降序）。
+  -- 空窗：联想预判 + 进度候选。
   local module = load_engine_module()
   if not module or not module.native_ready() then return end
-  local decoded = module.decode_with_early(raw)
-  if not decoded or decoded.truncated or decoded.early_truncated then return end
   local segment = context.composition and context.composition:back()
   local seg_start = (segment and (segment.start or segment._start)) or 0
   local seg_end = (segment and segment._end) or #raw
-  local shown = 0
-  local seen = {}
-  for _, row in ipairs(decoded.early or {}) do
-    if type(row.text) == "string" and row.text ~= "" and not seen[row.text] then
-      seen[row.text] = true
-      local cand = Candidate("tiger_progress", seg_start, seg_end, row.text, "…")
-      cand.preedit = (row.segmented or "") .. " …"
-      yield(cand)
-      shown = shown + 1
-      if shown >= 3 then break end
+
+  for _, item in ipairs(predict_completions(module, raw)) do
+    local cand = Candidate("tiger_predict", seg_start, seg_end, item.text, "")
+    cand.preedit = item.segmented or ""
+    yield(cand)
+  end
+
+  local decoded = module.decode_with_early(raw)
+  if decoded and not decoded.truncated and not decoded.early_truncated then
+    local shown = 0
+    local seen = {}
+    for _, row in ipairs(decoded.early or {}) do
+      if type(row.text) == "string" and row.text ~= "" and not seen[row.text] then
+        seen[row.text] = true
+        local cand = Candidate("tiger_progress", seg_start, seg_end, row.text, "…")
+        cand.preedit = (row.segmented or "") .. " …"
+        yield(cand)
+        shown = shown + 1
+        if shown >= PROGRESS_LIMIT then break end
+      end
     end
   end
 end

@@ -30,7 +30,10 @@ local kNoop     = 2 -- 無: 請下一個processor繼續看
 local M = { processor = {} }
 
 local MAX_RAW_LENGTH = 128
-local CONFIDENCE_THRESHOLD = 0.995  -- 默认；tiger/early_commit_threshold 可调
+-- 默认置信门槛：0.95（150 句高频词基准零误、覆盖 62.8%；0.995 保守
+-- 口径覆盖 60.1%；低于 0.90 进入「不知首领是谁又是谁带他去的」错读
+-- 峰值 90.3% 区间，见 docs/reports/2026-10-23-early-commit-benchmark.md）。
+local CONFIDENCE_THRESHOLD = 0.95
 local HISTORY_SIZE = 3
 local MIN_TOTAL_KEYS = 4      -- 全句（含已提交）至少 >4 键才允许提案
 local MIN_LIVE_KEYS = 3       -- 提交时存活码至少 3 键
@@ -97,13 +100,18 @@ local function push_closed_first_char(module, env)
 
   local decoded = module.decode_with_early(raw)
   if not decoded then return false end
-  -- 收集终态/early 首选两行的（行, 首边界），行首码须有常用单字；生僻
-  -- 专属行（rpl=𢂵）不参与。两行边界必须一致（哼族对中族分歧时不顶，
-  -- 交给置信度路径；rpl 仅皮一行有效 → 顶）。只认 ≤3 键边界：四码字
-  -- 歧义窗太宽，孤立短前缀上模型易误判。
+  -- 收集终态/early 前三行（行, 首边界），行首码须有常用单字；生僻
+  -- 专属行（rpl=𢂵）不参与。全部有效行边界必须一致（只看首选两行时
+  -- 排名第 2 的正确读法不参与投票，实测一片哗然 被顶成 一刮/七大姑…
+  -- 被顶成 七大灵）。只认 ≤3 键边界：四码字歧义窗太宽，孤立短前缀上
+  -- 模型易误判，交给置信度路径。
   local eligible = {}
-  for _, top in ipairs({ decoded.items and decoded.items[1] or nil,
-                         decoded.early and decoded.early[1] or nil }) do
+  local rows = {}
+  for i = 1, 3 do
+    rows[#rows + 1] = decoded.items and decoded.items[i] or nil
+    rows[#rows + 1] = decoded.early and decoded.early[i] or nil
+  end
+  for _, top in ipairs(rows) do
     if type(top) == "table" and type(top.text) == "string" then
       local first_boundary = nil
       for _, length in pairs(top.raw_lengths or {}) do

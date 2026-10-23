@@ -31,6 +31,7 @@ CHARS = [
     "书\tuu;aa\t1000",   # sh→u；夹具中是 u 声母冠军 → 1简+2简
     "哦\tou;dt\t50",    # top 外中段三简字；与 噢 同抢 3简 odt，频低退全码
     "噢\tou;dt\t60",    # top 外中段三简字；频次高于 哦 → 抢到 3简 odt
+    "晵\tou;dt\t62",   # 表内只有全码行的字；3简层按频开放后抢在 噢 前面
     "熭\tww;yy\t90",
     "熐\tww;aa\t85",    # 全码 aabd：与熭同组撞 waab，非首选 → 领兼容码 waad
     "熑\tww;bb\t84",    # 全码 aabe：兼容码 waae 被 煝 全码占用 → 不发
@@ -51,6 +52,7 @@ CHAIFEN = [
     "书\t〔ヿヿ丨丶&nbsp;·&nbsp;aagi〕",
     "哦\t〔口我&nbsp;·&nbsp;dtup〕",
     "噢\t〔口奥&nbsp;·&nbsp;dtuq〕",
+    "晵\t〔日月&nbsp;·&nbsp;dtac〕",
     "熭\t〔火慧&nbsp;·&nbsp;aabc〕",
     "熐\t〔火某&nbsp;·&nbsp;aabd〕",
     "熑\t〔火朋&nbsp;·&nbsp;aabe〕",
@@ -71,6 +73,7 @@ TIGER = [
     "哦\tdtup",
     "噢\tdtu",
     "噢\tdtuq",
+    "晵\tdtac",
     "熭\taabc",    # 全码行
     "熐\taabd",
     "熑\taabe",
@@ -145,22 +148,25 @@ class ShenghuDictRulesTest(unittest.TestCase):
         self.assertNotIn("uaa", self.codes_of("书"))
         self.assertEqual(self.codes_of("来"), ["l", "la"])
 
-    def test_beyond_top_full_code_only(self):
-        # 熭（全码 aabc，表内仅全码行）只有全码行 waab；无拆分的 𨷾
-        # 回退表内行 → yaaa。
-        self.assertEqual(self.codes_of("熭"), ["waab"])
-        self.assertEqual(self.codes_of("𨷾"), ["yaaa"])
+    def test_beyond_top_3jian_open_by_freq(self):
+        # 3简层向全部 1500 名以外的字开放：表内仅有全码行的 熭/𨷾 也按
+        # 频抢到 3简（waa/yaa），全码行照发。
+        self.assertEqual(self.codes_of("熭"), ["waa", "waab"])
+        self.assertEqual(self.codes_of("𨷾"), ["yaa", "yaaa"])
 
-    def test_mid_band_3jian_exclusive_retreats_to_full(self):
-        # 噢（频次高于 哦）抢到 3简 odt＋全码 odtu；哦 退全码只剩 odtu。
-        # odtu 上 哦（虎码行序在前）压 噢 → 噢 另领兼容码 odtq（虎4=q）。
-        self.assertEqual(self.codes_of("噢"), ["odt", "odtq", "odtu"])
+    def test_mid_band_3jian_freq_beats_tiger_membership(self):
+        # 晵（表内只有全码行、频次 62）按频抢在虎码三简字 噢(60) 前面：
+        # 晵 得 3简 odt＋全码 odta；噢 退全码 odtu，哦 退全码 odtu；
+        # odtu 上 哦（虎码行序在前）压 噢 → 噢 另领兼容码 odtq。
+        self.assertEqual(self.codes_of("晵"), ["odt", "odta"])
+        self.assertEqual(self.codes_of("噢"), ["odtq", "odtu"])
         self.assertEqual(self.codes_of("哦"), ["odtu"])
 
     def test_compat_code_for_full_collisions(self):
         # waab 组＝熭(虎码行序首选)/熐/熑：熐 按字频先领兼容码 waad；
         # 熑 的兼容码 waae 被 煝 的全码占用 → 不发；煝 自己独占 waae。
-        self.assertEqual(self.codes_of("熭"), ["waab"])
+        # 熭 抢到 3简 waa 且组内第一不领兼容码；熐 组内第二领兼容码。
+        self.assertEqual(self.codes_of("熭"), ["waa", "waab"])
         self.assertEqual(self.codes_of("熐"), ["waab", "waad"])
         self.assertEqual(self.codes_of("熑"), ["waab"])
         self.assertEqual(self.codes_of("煝"), ["waae"])

@@ -31,6 +31,9 @@ CHARS = [
     "哦\tou;dt\t50",    # top 外中段三简字；与 噢 同抢 3简 odt，频低退全码
     "噢\tou;dt\t60",    # top 外中段三简字；频次高于 哦 → 抢到 3简 odt
     "熭\tww;yy\t90",
+    "熐\tww;aa\t85",    # 全码 aabd：与熭同组撞 waab，非首选 → 领兼容码 waad
+    "熑\tww;bb\t84",    # 全码 aabe：兼容码 waae 被 煝 全码占用 → 不发
+    "煝\tww;cc\t83",    # 全码 aaex → 占住 waae
     "𨷾\tyy;qq\t80",     # 无拆分 → 回退表内最长行
     "那\tna;au\t600",
     "个\tge;df\t650",
@@ -48,6 +51,9 @@ CHAIFEN = [
     "哦\t〔口我&nbsp;·&nbsp;dtup〕",
     "噢\t〔口奥&nbsp;·&nbsp;dtuq〕",
     "熭\t〔火慧&nbsp;·&nbsp;aabc〕",
+    "熐\t〔火某&nbsp;·&nbsp;aabd〕",
+    "熑\t〔火朋&nbsp;·&nbsp;aabe〕",
+    "煝\t〔火眉&nbsp;·&nbsp;aaex〕",
     "甲\t〔田十&nbsp;·&nbsp;qe〕",
 ]
 
@@ -65,6 +71,9 @@ TIGER = [
     "噢\tdtu",
     "噢\tdtuq",
     "熭\taabc",    # 全码行
+    "熐\taabd",
+    "熑\taabe",
+    "煝\taaex",
     "𨷾\taaaa",    # 无拆分字：表内最长行即全码
     "甲\tqe",
     "那个\ta",     # 虎码简词：转声母串 ng
@@ -143,8 +152,17 @@ class ShenghuDictRulesTest(unittest.TestCase):
 
     def test_mid_band_3jian_exclusive_retreats_to_full(self):
         # 噢（频次高于 哦）抢到 3简 odt＋全码 odtu；哦 退全码只剩 odtu。
-        self.assertEqual(self.codes_of("噢"), ["odt", "odtu"])
+        # odtu 上 哦（虎码行序在前）压 噢 → 噢 另领兼容码 odtq（虎4=q）。
+        self.assertEqual(self.codes_of("噢"), ["odt", "odtq", "odtu"])
         self.assertEqual(self.codes_of("哦"), ["odtu"])
+
+    def test_compat_code_for_full_collisions(self):
+        # waab 组＝熭(虎码行序首选)/熐/熑：熐 按字频先领兼容码 waad；
+        # 熑 的兼容码 waae 被 煝 的全码占用 → 不发；煝 自己独占 waae。
+        self.assertEqual(self.codes_of("熭"), ["waab"])
+        self.assertEqual(self.codes_of("熐"), ["waab", "waad"])
+        self.assertEqual(self.codes_of("熑"), ["waab"])
+        self.assertEqual(self.codes_of("煝"), ["waae"])
 
     def test_full_code_source_prefers_chaifen_over_table_rows(self):
         # 慧式截断在合成表中体现为：书的全码取 aagi（2简=ua 而非表行 aa 的 uaa）。
@@ -185,7 +203,7 @@ class ShenghuDictArtifactTest(unittest.TestCase):
         rows = self._rebuild()
         with TemporaryDirectory() as directory:
             rebuilt = Path(directory) / "shenghu.dict.yaml"
-            dict_tool.write_rows(rebuilt, rows, version="2026.10.22",
+            dict_tool.write_rows(rebuilt, rows, version="2026.10.23",
                                  root=rebuilt.parent)
             self.assertEqual(output.read_text(encoding="utf-8"),
                              rebuilt.read_text(encoding="utf-8"))

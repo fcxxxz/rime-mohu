@@ -24,6 +24,9 @@
 - 1500 名以后：发全码行＝声母+虎全码前 3 位（虎码第 4 位弃用）；其中
   虎码表「全码行+短行」并存的三简字（约 1.2 万）按字频续抢 3简 空位
   （声母+虎12），被占者退全码（4 键）。
+- 兼容码：4 码重码中字（原全码上不是首选且虎码有第 4 位）按字频领
+  声母+虎码 124 位（跳过虎 3、用虎 4）；码位上没有任何字行才发
+  （词不挡字），每个兼容码位至多一个字。
 - 同码次序：简码层按字频名次 → 全码字按虎码行序 → 虎码词 → 魔虎词。
 """
 
@@ -51,9 +54,9 @@ FLYKEY_START = re.compile(r"^#\s*开始飞键")
 FLYKEY_END = re.compile(r"^#\s*结束飞键")
 SYMBOL_SECTION = "符号码"
 
-# 同码分层：简码字（字频序）→ 中段三简（虎码行序）→ 全码字（虎码行序）
-# → 虎码词 → 魔虎词。
-GROUP_SHORT, GROUP_MID, GROUP_FULL, GROUP_TIGER_WORD, GROUP_MOHU_WORD = 0, 1, 2, 3, 4
+# 同码分层：简码字（字频序）→ 中段三简（虎码行序）→ 兼容码（字频序）
+# → 全码字（虎码行序）→ 虎码词 → 魔虎词。
+GROUP_SHORT, GROUP_MID, GROUP_COMPAT, GROUP_FULL, GROUP_TIGER_WORD, GROUP_MOHU_WORD = 0, 1, 2, 3, 4, 5
 
 
 def load_char_shengmus(path: Path) -> tuple[dict[str, set[str]], dict[str, str], dict[str, int]]:
@@ -261,6 +264,33 @@ def build_rows(tiger_rows: list[tuple[str, str]],
             rows.append((shengmu + full_codes[char][:3], char,
                          GROUP_FULL, order_of[char]))
 
+    # 兼容码：4 码重码中字（原全码＝声母+虎123 上不是首选、虎码有第 4 位）
+    # 按字频领 声母+虎124 位——码位上没有任何字行（词不挡字、字前词后）
+    # 才算排得上首选；每个兼容码位至多一个字。
+    by_code: dict[str, list[str]] = {}
+    seen: set[tuple[str, str]] = set()
+    for code, text, group, order in sorted(rows, key=lambda r: (r[0], r[2], r[3])):
+        if (text, code) in seen:
+            continue
+        seen.add((text, code))
+        by_code.setdefault(code, []).append(text)
+    occupied = set(by_code)
+    claimants: list[tuple[str, str, str]] = []
+    for code, chars in by_code.items():
+        if len(code) != 4:
+            continue
+        for char in chars[1:]:
+            full = full_codes.get(char, "")
+            if len(full) == 4:
+                claimants.append((char, code, full))
+    claimants.sort(
+        key=lambda item: (ranks.get(item[0], beyond), first_order.get(item[0], 0)))
+    for seq, (char, code, full) in enumerate(claimants):
+        compat = code[:3] + full[3]  # 声母+虎12 + 虎码第 4 位（跳过虎3）
+        if compat not in occupied:
+            occupied.add(compat)
+            rows.append((compat, char, GROUP_COMPAT, seq))
+
     for order, (text, _tiger_code) in enumerate(tiger_rows):
         if not 2 <= len(text) <= 4:
             continue
@@ -301,7 +331,8 @@ DICT_HEADER = """\
 # 声母+虎1），1简被占试 2简，2简被占退 3简（声母+虎12），不上全码行；
 # 1500 名以后发全码行＝声母+虎全码前 3 位（弃虎码第 4 位），其中虎码表里
 # 「全码行+短行」并存的三简字（约 1.2 万）按字频续抢 3简 空位（声母+虎12），
-# 被占者退全码（4 键）。
+# 被占者退全码（4 键）。4 码重码中字按字频领「声母+虎码124」兼容码（跳过
+# 虎3 用虎4），码位无字占用才发、每码位至多一字。
 # 多音字按全部相异声母各出码，无读音字丢弃。简词：魔虎表码长<2×字数的
 # 多字词原码并入（跳过飞键区与符号码区），虎码自带简词按主读音转声母串；
 # 同码次序＝简码字(字频序)→全码字(虎码行序)→虎码词→魔虎词，同词同码去重。
@@ -338,7 +369,7 @@ def main() -> int:
         default=ROOT / "tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml")
     parser.add_argument("--mohu-dict", type=Path, default=ROOT / "mohu_zrm.dict.yaml")
     parser.add_argument("--output", type=Path, default=ROOT / "shenghu.dict.yaml")
-    parser.add_argument("--version", default="2026.10.22")
+    parser.add_argument("--version", default="2026.10.23")
     args = parser.parse_args()
 
     shengmus, primary, ranks = load_char_shengmus(args.chars_dict)

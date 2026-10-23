@@ -24,8 +24,9 @@
 - 1500 名以后：按字频续抢 3简 空位（声母+虎12，向全部字开放、抢完为止，
   被占者退全码 4 键）＋发全码行＝声母+虎全码前 3 位（虎码第 4 位弃用）。
 - 兼容码：4 码重码中字（原全码上不是首选且虎码有第 4 位）按字频领
-  声母+虎码 124 位（跳过虎 3、用虎 4）；码位上没有任何字行才发
-  （词不挡字），每个兼容码位至多一个字。
+  声母+虎码 124 位（跳过虎 3、用虎 4）；码位上没有简码字、也没有
+  更高频全码字才发——可以抢更低频生僻字的全码位（生僻字退居次选），
+  每个兼容码位至多一个字。
 - 同码次序：简码层按字频名次 → 全码字按虎码行序 → 虎码词 → 魔虎词。
 """
 
@@ -258,16 +259,23 @@ def build_rows(tiger_rows: list[tuple[str, str]],
                          GROUP_FULL, order_of[char]))
 
     # 兼容码：4 码重码中字（原全码＝声母+虎123 上不是首选、虎码有第 4 位）
-    # 按字频领 声母+虎124 位——码位上没有任何字行（词不挡字、字前词后）
-    # 才算排得上首选；每个兼容码位至多一个字。
+    # 按字频领 声母+虎124 位。码位上没有简码字、也没有更高频的全码字才发
+    # ——可以抢更低频生僻字的全码位（兼容码组排序在全码字前，生僻字退居
+    # 次选）；每个兼容码位至多一个字。
     by_code: dict[str, list[str]] = {}
     seen: set[tuple[str, str]] = set()
+    short_held: set[str] = set()
+    full_best_rank: dict[str, int] = {}
     for code, text, group, order in sorted(rows, key=lambda r: (r[0], r[2], r[3])):
         if (text, code) in seen:
             continue
         seen.add((text, code))
         by_code.setdefault(code, []).append(text)
-    occupied = set(by_code)
+        if group == GROUP_SHORT:
+            short_held.add(code)
+        elif group == GROUP_FULL:
+            full_best_rank[code] = min(full_best_rank.get(code, beyond),
+                                       ranks.get(text, beyond))
     claimants: list[tuple[str, str, str]] = []
     for code, chars in by_code.items():
         if len(code) != 4:
@@ -278,11 +286,16 @@ def build_rows(tiger_rows: list[tuple[str, str]],
                 claimants.append((char, code, full))
     claimants.sort(
         key=lambda item: (ranks.get(item[0], beyond), first_order.get(item[0], 0)))
+    claimed: set[str] = set()
     for seq, (char, code, full) in enumerate(claimants):
         compat = code[:3] + full[3]  # 声母+虎12 + 虎码第 4 位（跳过虎3）
-        if compat not in occupied:
-            occupied.add(compat)
-            rows.append((compat, char, GROUP_COMPAT, seq))
+        if compat in short_held or compat in claimed:
+            continue
+        best = full_best_rank.get(compat)
+        if best is not None and ranks.get(char, beyond) >= best:
+            continue  # 码位上有更高频全码字，抢占会伤常用字
+        claimed.add(compat)
+        rows.append((compat, char, GROUP_COMPAT, seq))
 
     for order, (text, _tiger_code) in enumerate(tiger_rows):
         if not 2 <= len(text) <= 4:
@@ -324,8 +337,9 @@ DICT_HEADER = """\
 # 声母+虎1），1简被占试 2简，2简被占退 3简（声母+虎12），不上全码行；
 # 1500 名以后按字频续抢 3简 空位（声母+虎12，向全部字开放、抢完为止，
 # 被占者退全码），全码行＝声母+虎全码前 3 位（弃虎码第 4 位）。4 码重码
-# 字按字频领「声母+虎码124」兼容码（跳过虎3 用虎4），码位无字占用才发、
-# 每码位至多一字。
+# 字按字频领「声母+虎码124」兼容码（跳过虎3 用虎4），码位无简码字与
+# 更高频全码字才发（可抢更低频生僻字码位、生僻字退居次选），每码位至多
+# 一字。
 # 多音字按全部相异声母各出码，无读音字丢弃。简词：魔虎表码长<2×字数的
 # 多字词原码并入（跳过飞键区与符号码区），虎码自带简词按主读音转声母串；
 # 同码次序＝简码字(字频序)→全码字(虎码行序)→虎码词→魔虎词，同词同码去重。

@@ -32,10 +32,11 @@ CHARS = [
     "哦\tou;dt\t50",    # top 外中段三简字；与 噢 同抢 3简 odt，频低退全码
     "噢\tou;dt\t60",    # top 外中段三简字；频次高于 哦 → 抢到 3简 odt
     "晵\tou;dt\t62",   # 表内只有全码行的字；3简层按频开放后抢在 噢 前面
+    "瞮\tou;dt\t61",   # 全码 dtqz → 占住 odtq（频次高于 噢 → 噢 的兼容码被拦）
     "熭\tww;yy\t90",
     "熐\tww;aa\t85",    # 全码 aabd：与熭同组撞 waab，非首选 → 领兼容码 waad
-    "熑\tww;bb\t84",    # 全码 aabe：兼容码 waae 被 煝 全码占用 → 不发
-    "煝\tww;cc\t83",    # 全码 aaex → 占住 waae
+    "熑\tww;bb\t84",    # 全码 aabe：兼容码 waae 的占用者煝频更低 → 抢占
+    "煝\tww;cc\t83",    # 全码 aaex → 占住 waae（被熑抢占后退居次选）
     "𨷾\tyy;qq\t80",     # 无拆分 → 回退表内最长行
     "那\tna;au\t600",
     "个\tge;df\t650",
@@ -53,6 +54,7 @@ CHAIFEN = [
     "哦\t〔口我&nbsp;·&nbsp;dtup〕",
     "噢\t〔口奥&nbsp;·&nbsp;dtuq〕",
     "晵\t〔日月&nbsp;·&nbsp;dtac〕",
+    "瞮\t〔目宅&nbsp;·&nbsp;dtqz〕",
     "熭\t〔火慧&nbsp;·&nbsp;aabc〕",
     "熐\t〔火某&nbsp;·&nbsp;aabd〕",
     "熑\t〔火朋&nbsp;·&nbsp;aabe〕",
@@ -74,6 +76,7 @@ TIGER = [
     "噢\tdtu",
     "噢\tdtuq",
     "晵\tdtac",
+    "瞮\tdtqz",
     "熭\taabc",    # 全码行
     "熐\taabd",
     "熑\taabe",
@@ -156,19 +159,20 @@ class ShenghuDictRulesTest(unittest.TestCase):
 
     def test_mid_band_3jian_freq_beats_tiger_membership(self):
         # 晵（表内只有全码行、频次 62）按频抢在虎码三简字 噢(60) 前面：
-        # 晵 得 3简 odt＋全码 odta；噢 退全码 odtu，哦 退全码 odtu；
-        # odtu 上 哦（虎码行序在前）压 噢 → 噢 另领兼容码 odtq。
+        # 晵 得 3简 odt＋全码 odta；噢/哦 退全码 odtu；瞮(61) 的全码占住
+        # odtq 且频次高于 噢 → 噢 的兼容码被拦（不抢更高频字）。
         self.assertEqual(self.codes_of("晵"), ["odt", "odta"])
-        self.assertEqual(self.codes_of("噢"), ["odtq", "odtu"])
+        self.assertEqual(self.codes_of("瞮"), ["odtq"])
+        self.assertEqual(self.codes_of("噢"), ["odtu"])
         self.assertEqual(self.codes_of("哦"), ["odtu"])
 
     def test_compat_code_for_full_collisions(self):
-        # waab 组＝熭(虎码行序首选)/熐/熑：熐 按字频先领兼容码 waad；
-        # 熑 的兼容码 waae 被 煝 的全码占用 → 不发；煝 自己独占 waae。
-        # 熭 抢到 3简 waa 且组内第一不领兼容码；熐 组内第二领兼容码。
+        # waab 组＝熭(虎码行序首选)/熐/熑：熐 领兼容码 waad；熑 的兼容码
+        # waae 原被 煝(频次更低)的全码占用 → 抢占，煝 退居次选仍在 waae。
+        # 熭 抢到 3简 waa 且组内第一不领兼容码。
         self.assertEqual(self.codes_of("熭"), ["waa", "waab"])
         self.assertEqual(self.codes_of("熐"), ["waab", "waad"])
-        self.assertEqual(self.codes_of("熑"), ["waab"])
+        self.assertEqual(self.codes_of("熑"), ["waab", "waae"])
         self.assertEqual(self.codes_of("煝"), ["waae"])
 
     def test_full_code_source_prefers_chaifen_over_table_rows(self):

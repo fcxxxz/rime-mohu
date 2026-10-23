@@ -71,23 +71,18 @@ local early = {
   committed_raw = "", -- 已提交的原始码串（逐次累积）
 }
 
--- 顶功式确定性首字上屏：输入前缀的码边界在 2..4 键中唯一（1 键边界
--- 在多键输入中非法）且边界后还有键时，任何读法都只能在此结束首字
--- （更长码会引入第二个边界，唯一性已排除）——首字被下一键封死，顶上
--- 引擎首选的首段、余键续打。rpl：rp=皮 唯一边界 → 皮顶上、l 续打；
--- hoij：ho(道)/hoi(首) 双边界 → 不顶，交给置信度路径。
+-- 顶功式确定性首字上屏（v4：模型首选 + 封死校验）。
+-- 取引擎首选读法（终态行优先；行首码须有常用单字——生僻终态如 rpl=𢂵
+-- 让位 early 行的 皮）的首边界 b；b 被更长前缀封死（无常用单字/词表
+-- 词延伸——hoi 时 ho 未封死、rpl 时 rp 已封死）且其后还有键时，顶上
+-- 该行在 b 处的文本，余键续打。词粒度交给模型：committed_raw 链全串
+-- 解码，我 顶上后 们 的组合概率模型自会排前；码表全码词（tuja=我们）
+-- 仍挡封死、保持整词读法。模型偏好歧义（dgrn=哼 挡住 中 的封死）时
+-- 不顶，交给置信度路径。
 local function push_closed_first_char(module, env)
   local context = env.engine.context
   local raw = context.input
   if type(raw) ~= "string" or #raw < 3 or #raw > 8 then return false end
-  -- 常用度口径（freq≤20000）：生僻字专属码（rpl=𢂵 34762）不构成
-  -- 竞争边界——常用字模式下它本就不可达，不该挡住皮(rp)的顶上。
-  -- 两段判定：
-  --   有效边界 b：raw[1..b] 引出常用单字（bit1）；
-  --   b 已封死：任何更长前缀 b2>b 都不再引出常用单字（bit1）或词条目
-  --   （bit4）——hoi 时 ho 未封死（首在 hoi），rpl 时 rp 已封死（rpl
-  --   只通向生僻 𢂵）；词也算延伸（tuja=我们 时「我」不单字顶散）。
-  -- 恰有一个已封死的有效边界才顶。
   local function boundary_flags(b)
     if module.probe_common_code then
       return module.probe_common_code(raw:sub(1, b), 20000)
@@ -99,33 +94,17 @@ local function push_closed_first_char(module, env)
     local flags = boundary_flags(b2)
     return flags ~= nil and (flags % 2 == 1 or math.floor(flags / 4) % 2 == 1)
   end
-  local boundary = nil
-  for b = 2, math.min(4, #raw - 1) do
-    local flags = boundary_flags(b)
-    if flags and flags % 2 == 1 then
-      local closed = true
-      for b2 = b + 1, math.min(4, #raw) do
-        if extends(b2) then closed = false break end
-      end
-      if closed then
-        if boundary then return false end
-        boundary = b
-      end
-    end
-  end
-  if not boundary then return false end
-  -- 顶引擎首选的首段：终态行在前的完整读法优先，否则取 early 行
-  -- （未成码尾巴读法，如 rpl 的 皮+l——终态唯一行是生僻字 𢂵 时它才
-  -- 是真实意图）。要求所选行首边界恰为唯一边界，取该边界最短字节数。
+
   local decoded = module.decode_with_early(raw)
   if not decoded then return false end
-  -- 从终态行、early 行中取首边界恰为唯一边界的第一行；文本与字节数
-  -- 必须取自同一行（跨行配对会把「𢂵」的文本配上「皮」的边界）。
-  local commit_text = nil
+  -- 收集终态/early 首选两行的（行, 首边界），行首码须有常用单字；生僻
+  -- 专属行（rpl=𢂵）不参与。两行边界必须一致（哼族对中族分歧时不顶，
+  -- 交给置信度路径；rpl 仅皮一行有效 → 顶）。只认 ≤3 键边界：四码字
+  -- 歧义窗太宽，孤立短前缀上模型易误判。
+  local eligible = {}
   for _, top in ipairs({ decoded.items and decoded.items[1] or nil,
                          decoded.early and decoded.early[1] or nil }) do
     if type(top) == "table" and type(top.text) == "string" then
-      -- raw_lengths 含 {0→0} 根条目，首边界取非零最小值。
       local first_boundary = nil
       for _, length in pairs(top.raw_lengths or {}) do
         if type(length) == "number" and length > 0 and
@@ -133,24 +112,38 @@ local function push_closed_first_char(module, env)
           first_boundary = length
         end
       end
-      if first_boundary == boundary then
-        for bytes, length in pairs(top.raw_lengths or {}) do
-          if type(length) == "number" and length == boundary and bytes > 0 then
-            commit_text = prefix_by_bytes(top.text, bytes)
-            break
-          end
+      if first_boundary and first_boundary < #raw and first_boundary <= 3 then
+        local flags = boundary_flags(first_boundary)
+        if flags and flags % 2 == 1 then
+          eligible[#eligible + 1] = { row = top, boundary = first_boundary }
         end
-        break
       end
+    end
+  end
+  if #eligible == 0 then return false end
+  local commit_boundary = eligible[1].boundary
+  for i = 2, #eligible do
+    if eligible[i].boundary ~= commit_boundary then return false end
+  end
+  local closed = true
+  for b2 = commit_boundary + 1, math.min(4, #raw) do
+    if extends(b2) then closed = false break end
+  end
+  if not closed then return false end
+  local commit_text = nil
+  for bytes, length in pairs(eligible[1].row.raw_lengths or {}) do
+    if type(length) == "number" and length == commit_boundary and bytes > 0 then
+      commit_text = prefix_by_bytes(eligible[1].row.text, bytes)
+      break
     end
   end
   if not commit_text or commit_text == "" then return false end
   early.committed_text = early.committed_text .. commit_text
-  early.committed_raw = early.committed_raw .. raw:sub(1, boundary)
+  early.committed_raw = early.committed_raw .. raw:sub(1, commit_boundary)
   early.history = {}
   env.engine:commit_text(commit_text)
   context:clear()
-  local tail = raw:sub(boundary + 1)
+  local tail = raw:sub(commit_boundary + 1)
   if tail ~= "" then context:push_input(tail) end
   return true
 end
@@ -503,10 +496,11 @@ function M.processor.init(env)
   -- 核心场景已验证（rpl→皮顶上 l 续打、hoij→j 键到达后顶首），但整句
   -- 流里词表无全码词时保护失灵会逐字顶散、且存在行匹配边角（顶错
   -- 相邻字），需打磨后再默认开。
-  env._tiger_push_commit = false
+  -- 顶功式确定性首字上屏（默认开）：tiger/push_commit "false" 关。
+  env._tiger_push_commit = true
   local p_ok, p_value = pcall(cfg.get_string, cfg, "tiger/push_commit")
-  if p_ok and (p_value == "true" or p_value == "1") then
-    env._tiger_push_commit = true
+  if p_ok and (p_value == "false" or p_value == "0") then
+    env._tiger_push_commit = false
   end
 end
 

@@ -105,10 +105,11 @@ do
     check("predictions precede progress candidates",
           #out == 4 and out[1].text == "说话" and out[2].text == "说出"
           and out[3].text == "说" and out[4].text == "驶")
-    check("prediction carries full segmented preedit",
-          out[1].preedit == "sh sa")
-    check("progress candidate carries pending marker",
-          out[3].comment == "…" and out[3].preedit == "sh …")
+    check("preedit stays the real input (never the predicted code)",
+          out[1].preedit == "shs" and out[3].preedit == "shs")
+    check("prediction comment hints the saved key, progress uses ellipsis",
+          out[1].comment == "+a" and out[2].comment == "+m"
+          and out[3].comment == "…")
 end
 
 -- 截断的 early 行不补（beam 不完整时宁空勿误）。

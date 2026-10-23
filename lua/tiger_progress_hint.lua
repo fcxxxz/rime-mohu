@@ -32,26 +32,31 @@ local function load_engine_module()
 end
 
 -- 联想预判：26 个后继字母的增量解码，收集恰覆盖 raw+1 键的终态，
--- 按置信度取前 N。
+-- 按置信度取前 N。返回 { item=终态, extra=预打的那个字母 }——preedit
+-- 必须保持真实输入（首候选 preedit 会成为输入行显示串，写成预测完整
+-- 码会让用户以为多打了键），预打键放注释提示。
 local function predict_completions(module, raw)
   local best = {}
   for byte = string.byte("a"), string.byte("z") do
-    local decoded = module.decode_with_early(raw .. string.char(byte))
+    local extra = string.char(byte)
+    local decoded = module.decode_with_early(raw .. extra)
     if decoded and not decoded.truncated
         and decoded.items and decoded.items[1]
         and type(decoded.items[1].text) == "string"
         and decoded.items[1].text ~= "" then
-      best[#best + 1] = decoded.items[1]
+      best[#best + 1] = { item = decoded.items[1], extra = extra }
     end
     if #best >= 26 then break end
   end
-  table.sort(best, function(a, b) return a.confidence > b.confidence end)
+  table.sort(best, function(a, b)
+    return a.item.confidence > b.item.confidence
+  end)
   local picked = {}
   local seen = {}
-  for _, item in ipairs(best) do
-    if not seen[item.text] then
-      seen[item.text] = true
-      picked[#picked + 1] = item
+  for _, entry in ipairs(best) do
+    if not seen[entry.item.text] then
+      seen[entry.item.text] = true
+      picked[#picked + 1] = entry
       if #picked >= PREDICT_LIMIT then break end
     end
   end
@@ -86,9 +91,11 @@ function M.filter.func(input, env)
   local seg_start = (segment and (segment.start or segment._start)) or 0
   local seg_end = (segment and segment._end) or #raw
 
-  for _, item in ipairs(predict_completions(module, raw)) do
-    local cand = Candidate("tiger_predict", seg_start, seg_end, item.text, "")
-    cand.preedit = item.segmented or ""
+  for _, entry in ipairs(predict_completions(module, raw)) do
+    -- preedit 固定为真实输入；注释提示预打键（选中即省这一键）。
+    local cand = Candidate("tiger_predict", seg_start, seg_end,
+                           entry.item.text, "+" .. entry.extra)
+    cand.preedit = raw
     yield(cand)
   end
 
@@ -100,7 +107,7 @@ function M.filter.func(input, env)
       if type(row.text) == "string" and row.text ~= "" and not seen[row.text] then
         seen[row.text] = true
         local cand = Candidate("tiger_progress", seg_start, seg_end, row.text, "…")
-        cand.preedit = (row.segmented or "") .. " …"
+        cand.preedit = raw
         yield(cand)
         shown = shown + 1
         if shown >= PROGRESS_LIMIT then break end

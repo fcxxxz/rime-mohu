@@ -106,7 +106,19 @@ function M.filter.func(input, env)
     for _, row in ipairs(decoded.early or {}) do
       if type(row.text) == "string" and row.text ~= "" and not seen[row.text] then
         seen[row.text] = true
-        local cand = Candidate("tiger_progress", seg_start, seg_end, row.text, "…")
+        -- 跨度只覆盖该文本实际消费的键（行 raw_lengths 的最大边界）：
+        -- 拿整段跨度会把未成码尾巴一起吞掉（rpl 选「皮」时 l 消失、
+        -- 无法续打）；剩余键留给 composition 继续编辑。
+        local consumed = 0
+        for _, boundary in pairs(row.raw_lengths or {}) do
+          if type(boundary) == "number" and boundary > consumed
+              and boundary <= #raw then
+            consumed = boundary
+          end
+        end
+        if consumed <= 0 then consumed = #raw end
+        local cand = Candidate("tiger_progress", seg_start,
+                               seg_start + consumed, row.text, "…")
         cand.preedit = raw
         yield(cand)
         shown = shown + 1

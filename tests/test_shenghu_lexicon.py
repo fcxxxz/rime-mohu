@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_shenghu_dict as dict_tool  # noqa: E402
+import build_shenghu_dama as dama_tool  # noqa: E402
 import build_shenghu_lexicon as lex_tool  # noqa: E402
 
 
@@ -226,6 +227,64 @@ class ShenghuDictArtifactTest(unittest.TestCase):
         self.assertEqual(codes_of("书"), ["ua"])
         # 全码行＝声母+虎全码前 3 位（熭 aabc → waab/yaab）。
         self.assertEqual(sorted(codes_of("熭")), ["waab", "yaab"])
+
+
+class ShenghuDamaTest(unittest.TestCase):
+    """大码版（tools/build_shenghu_dama.py）：每字一行最短独占前缀。"""
+
+    @classmethod
+    def setUpClass(cls):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            chars = root / "chars.dict.yaml"
+            chaifen = root / "tiger_chaifen.txt"
+            tiger = root / "tiger.dict.yaml"
+            write_file(chars, CHARS)
+            chaifen.write_text("\n".join(CHAIFEN) + "\n", encoding="utf-8")
+            write_file(tiger, TIGER)
+            shengmus, _primary, _ranks = dict_tool.load_char_shengmus(chars)
+            tiger_rows = dict_tool.load_dict_rows(tiger)
+            full_codes = dict_tool.resolve_full_codes(
+                tiger_rows, dict_tool.load_chaifen_full_codes(chaifen))
+        cls.rows = dama_tool.build_dama_rows(tiger_rows, shengmus, full_codes)
+
+    def codes_of(self, text: str) -> list[str]:
+        return [code for code, word, _ in self.rows if word == text]
+
+    def test_shortest_exclusive_prefix_by_dama_length(self):
+        # 大码短者优先：行(pe,2位)先占 hp，或(pqs,3位)让到 hpq；
+        # 哦(dtup)先占 od，噢(dtuq)让到 odt——白=bu/把=bum 同款。
+        self.assertEqual(self.codes_of("的"), ["du"])
+        self.assertEqual(self.codes_of("行"), ["hp", "xp"])
+        self.assertEqual(self.codes_of("或"), ["hpq"])
+        self.assertEqual(self.codes_of("哦"), ["od"])
+        self.assertEqual(self.codes_of("噢"), ["odt"])
+
+    def test_cascade_depth_to_four(self):
+        # 熭(aabc)→wa，熐(aabd)→waa，熑(aabe)→waab，煝(aaex)→waae；
+        # 同前缀逐级让位，4 键封顶（白/把/𤼾 的级联原型）。
+        self.assertEqual(self.codes_of("熭"), ["wa"])
+        self.assertEqual(self.codes_of("熐"), ["waa"])
+        self.assertEqual(self.codes_of("熑"), ["waab"])
+        self.assertEqual(self.codes_of("煝"), ["waae"])
+
+    def test_checked_in_artifact_consistent_with_sources(self):
+        output = ROOT / "shenghu.dama.dict.yaml"
+        self.assertTrue(output.is_file())
+        shengmus, _p, _r = dict_tool.load_char_shengmus(
+            ROOT / "tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml")
+        tiger_rows = dict_tool.load_dict_rows(ROOT / "tiger.dict.yaml")
+        full_codes = dict_tool.resolve_full_codes(
+            tiger_rows,
+            dict_tool.load_chaifen_full_codes(ROOT / "tools/data/tiger_chaifen.txt"))
+        rows = dama_tool.build_dama_rows(tiger_rows, shengmus, full_codes)
+        with TemporaryDirectory() as directory:
+            rebuilt = Path(directory) / "shenghu.dama.dict.yaml"
+            dict_tool.write_variant_rows(
+                rebuilt, rows, dama_tool.DICT_HEADER, "2026.10.23",
+                root=rebuilt.parent)
+            self.assertEqual(output.read_text(encoding="utf-8"),
+                             rebuilt.read_text(encoding="utf-8"))
 
 
 class ShenghuLexiconTest(unittest.TestCase):

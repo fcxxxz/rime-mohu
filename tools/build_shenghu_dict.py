@@ -351,12 +351,23 @@ columns:
 
 def write_rows(path: Path, rows: list[tuple[str, str]], version: str,
                root: Path = ROOT) -> None:
+    write_variant_rows(path, [(code, text, 0) for text, code in rows],
+                       DICT_HEADER, version, root)
+
+
+def write_variant_rows(path: Path,
+                       rows: list[tuple[str, str, int]],
+                       header: str,
+                       version: str,
+                       root: Path = ROOT) -> None:
+    """变体码表输出：rows＝(code, text, order)，按码分组、组内按 order。"""
     resolved = path.resolve()
     if resolved.is_absolute() and root.resolve() not in resolved.parents:
         raise ValueError(f"output path must be inside repository: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
-    body = "".join(f"{text}\t{code}\n" for text, code in rows)
-    path.write_text(DICT_HEADER.format(version=version) + body, encoding="utf-8")
+    body = "".join(f"{text}\t{code}\n" for code, text, _order in
+                   sorted(rows, key=lambda r: r[0]))
+    path.write_text(header.format(version=version) + body, encoding="utf-8")
 
 
 def main() -> int:

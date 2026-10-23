@@ -35,7 +35,7 @@ flykey-check: tools/data/mohu_fly_keys.tsv tools/fly_keys.py tools/sync_flykey_c
 mohu_flypy_custom_phrases.txt: mohu_zrm_custom_phrases.txt tools/build_flypy_assets.py
 	uv run tools/build_flypy_assets.py --custom-phrases-only
 
-mohu_lexicons: tiger_sentence_native/mohu_tiger.lexicon.txt tools/build_mohu_lexicons.py tools/flypyify.py tools/zrmify.py tools/gen_word2_codes.py tools/build_tiger_lexicon.py tools/build_shenghu_dict.py tools/build_shenghu_lexicon.py tiger.dict.yaml tiger.user.dict.yaml shenghu.user.dict.yaml mohu_zrm.dict.yaml
+mohu_lexicons: tiger_sentence_native/mohu_tiger.lexicon.txt tools/build_mohu_lexicons.py tools/flypyify.py tools/zrmify.py tools/gen_word2_codes.py tools/build_tiger_lexicon.py tools/build_shenghu_dict.py tools/build_shenghu_lexicon.py tools/build_shenghu_dama.py tiger.dict.yaml tiger.user.dict.yaml shenghu.user.dict.yaml mohu_zrm.dict.yaml
 	test -f tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml
 	uv run tools/build_mohu_lexicons.py
 	test -f tiger_sentence_native/data/zrm/mohu_zrm.lexicon.txt
@@ -46,6 +46,8 @@ mohu_lexicons: tiger_sentence_native/mohu_tiger.lexicon.txt tools/build_mohu_lex
 	test -f shenghu.dict.yaml
 	uv run tools/build_shenghu_lexicon.py
 	test -f tiger_sentence_native/data/shenghu/shenghu.lexicon.txt
+	uv run tools/build_shenghu_dama.py
+	test -f shenghu.dama.dict.yaml
 	uv run tools/gen_word2_codes.py
 
 check-code-table:

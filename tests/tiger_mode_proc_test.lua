@@ -212,6 +212,51 @@ do
     check("early_commit off never commits", #commits == 0)
 end
 
+-- 截断 + 可见共识：退用可见行前缀质量提案，长输入仍可触发提交。
+do
+    proc._test.reset()
+    t.set_engine_module({
+        native_ready = function() return true end,
+        decode_with_early = function(raw)
+            return {
+                truncated = true, early_truncated = true,
+                visible_consensus = true, consensus_complete = true,
+                consensus_text_bytes = 0, consensus_raw_length = 0,
+                items = {
+                    { text = "不知首领", confidence = math.log(0.90),
+                      pathmap = "3:2,6:4,9:6,12:8" },
+                },
+                early = {},
+            }
+        end,
+    })
+    local env, _, commits = make_env({ sentence = true, early_commit = true }, "")
+    -- c=不 b=不? 用 4 键一族模拟：>4 键后每键提案「不知」（质量 0.90<0.995
+    -- 拿不到——构造可见质量 0.999 的「不知」行确保过阈值）。
+    local stronger = {
+        native_ready = function() return true end,
+        decode_with_early = function(raw)
+            return {
+                truncated = true, early_truncated = true,
+                visible_consensus = true, consensus_complete = true,
+                consensus_text_bytes = 0, consensus_raw_length = 0,
+                items = {
+                    { text = "不知去向", confidence = math.log(0.999),
+                      pathmap = "3:2,6:4,9:6,12:8" },
+                },
+                early = {},
+            }
+        end,
+    }
+    t.set_engine_module(stronger)
+    for _, key in ipairs({ "c", "b", "o", "d", "h", "o", "i" }) do
+        proc.processor.func(make_key(key), env)
+    end
+    check("truncated with visible consensus still commits",
+          commits[1] == "不知")
+    check("tail keeps unconsumed keys", env.engine.context.input == "hoi")
+end
+
 proc._test.reset()
 
 if failures > 0 then

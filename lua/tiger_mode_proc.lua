@@ -73,6 +73,20 @@ local function utf8_length(text)
   return #utf8_chars(text)
 end
 
+-- 按字节长度取前缀（引擎 text_length/consensus_text_bytes 均为 UTF-8
+-- 字节数；边界由引擎保证落在字符边界）。
+local function prefix_by_bytes(text, nbytes)
+  if nbytes <= 0 then return "" end
+  local index = 1
+  while index <= #text and index <= nbytes do
+    local byte = text:byte(index)
+    local width = byte < 0x80 and 1 or byte < 0xE0 and 2 or byte < 0xF0 and 3 or 4
+    if index + width - 1 > nbytes then break end
+    index = index + width
+  end
+  return text:sub(1, index - 1)
+end
+
 local function logsumexp(values)
   local peak = -math.huge
   for _, value in ipairs(values) do
@@ -254,7 +268,11 @@ local function record_and_maybe_commit(env)
 
   local decoded = module.decode_with_early(full_raw)
   if not decoded then return end
-  -- 置信源：incomplete tail 存在用 early 行，否则终态行；截断即放弃。
+  -- 置信源：incomplete tail 存在用 early 行，否则终态行；完整视图走
+  -- 前缀质量提案。截断时不再直接放弃：引擎对有界视图给出可见共识
+  -- （全部可见路径的共同文本前缀 + 一致码边界，且已禁止整候选提交），
+  -- visible_consensus=1 时以其为提案——长输入（≥9 键起 items/early 双双
+  -- 触顶）由此恢复提前上屏；无共识才放弃。
   local rows, truncated
   if decoded.uses_incomplete and #(decoded.early or {}) > 0 then
     rows = decoded.early
@@ -263,15 +281,53 @@ local function record_and_maybe_commit(env)
     rows = decoded.items
     truncated = decoded.truncated
   end
+  local proposal, candidates
   if truncated then
-    early.history = {}
-    return
-  end
-  local candidates = {}
-  for _, row in ipairs(rows or {}) do
-    if early.committed_text == ""
-        or row.text:sub(1, #early.committed_text) == early.committed_text then
-      candidates[#candidates + 1] = row
+    if not decoded.visible_consensus then
+      early.history = {}
+      return
+    end
+    -- 可见行（items+early 各至多 20）是 200 态束的有界视图：结构共识
+    -- （全部可见路径共同前缀）在长句上常为空（第三字即分叉），退而用
+    -- 可见行前缀质量提案——引擎警告不可把可见交集当完整证据，此处只
+    -- 作提案，仍须通过 3 次单键续打一致边界才算稳定，误判由一致性
+    -- 规则吸收。结构共识非空时优先用它（更便宜且是完备证明）。
+    -- 与非截断分支同规：只统计延伸已提交文本的行，否则已提交前缀的
+    -- 兄弟家族（不知首(领) 对 不知道）会分掉前缀质量、提案永远缩回
+    -- 已提交长度，第二笔提交断流。
+    candidates = {}
+    for _, row in ipairs(decoded.items or {}) do
+      if early.committed_text == ""
+          or row.text:sub(1, #early.committed_text) == early.committed_text then
+        candidates[#candidates + 1] = row
+      end
+    end
+    for _, row in ipairs(decoded.early or {}) do
+      if early.committed_text == ""
+          or row.text:sub(1, #early.committed_text) == early.committed_text then
+        candidates[#candidates + 1] = row
+      end
+    end
+    if (decoded.consensus_text_bytes or 0) > 0 then
+      local sample = decoded.items[1] or decoded.early[1]
+      if sample then
+        proposal = prefix_by_bytes(sample.text, decoded.consensus_text_bytes)
+      end
+    end
+    if not proposal then
+      proposal = confidence_proposal(candidates, #full_raw)
+    end
+    if not proposal or proposal == "" or #proposal <= #early.committed_text then
+      early.history = {}
+      return
+    end
+  else
+    candidates = {}
+    for _, row in ipairs(rows or {}) do
+      if early.committed_text == ""
+          or row.text:sub(1, #early.committed_text) == early.committed_text then
+        candidates[#candidates + 1] = row
+      end
     end
   end
   if #candidates == 0 then
@@ -279,7 +335,9 @@ local function record_and_maybe_commit(env)
     return
   end
 
-  local proposal = confidence_proposal(candidates, #full_raw)
+  if not proposal then
+    proposal = confidence_proposal(candidates, #full_raw)
+  end
   if not proposal or #proposal <= #early.committed_text then
     early.history = {}
     return

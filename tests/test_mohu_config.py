@@ -55,8 +55,12 @@ class MohuConfigTest(unittest.TestCase):
 
     def test_default_registers_only_public_schemes(self) -> None:
         default = yaml.safe_load((ROOT / "default.yaml").read_text(encoding="utf-8"))
+        # 仓库 default 注册公开方案：双拼两主方案 + 虎码·整句（2026-10 起
+        # 虎码并入魔虎框架）+ 声虎（4eebe55）；发布包仍按包过滤只留本包
+        # 公共主方案（write_filtered_default，见 test_split_distribution）。
         self.assertEqual(
-            [{"schema": "mohu_zrm"}, {"schema": "mohu_flypy"}],
+            [{"schema": "mohu_zrm"}, {"schema": "mohu_flypy"},
+             {"schema": "tiger"}, {"schema": "shenghu"}],
             default["schema_list"],
         )
 

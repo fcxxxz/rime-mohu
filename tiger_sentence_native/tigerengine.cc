@@ -4345,6 +4345,68 @@ int tiger_engine_set_reading_prior_weight(int handle, double weight) {
   }
 }
 
+/* 码表探测：返回位标志——1=精确码（codes 命中），2=更长码的真前缀
+   （proper_prefixes 命中）。顶功式确定性提前上屏用：首字码边界唯一且
+   无更长码延伸时该字被下一键封死，可安全顶上。 */
+int tiger_engine_probe_code(int handle, const char* code) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    if (code == nullptr) return 0;
+    const std::string key(code);
+    if (key.empty()) return 0;
+    Engine* e = g_engines[handle].get();
+    int flags = 0;
+    if (e->lex.codes.count(key)) flags |= 1;
+    if (e->lex.proper_prefixes.count(key)) flags |= 2;
+    return flags;
+  } catch (...) {
+    set_error("code probe failed");
+    return -1;
+  }
+}
+
+/* 同上，但精确码位（bit1）只在存在频率名次 ≤ freq_cap 的单字条目时置
+   位（freq_cap<0 不过滤）。顶功确定性上屏用常用度口径：生僻字专属码
+   （rpl=𢂵 34762）在常用字模式下不可达，不应构成竞争边界、挡住皮(rp)
+   的顶上。 */
+int tiger_engine_probe_common_code(int handle, const char* code, int freq_cap) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    if (code == nullptr) return 0;
+    const std::string key(code);
+    if (key.empty()) return 0;
+    Engine* e = g_engines[handle].get();
+    int flags = 0;
+    const auto it = e->lex.codes.find(key);
+    if (it != e->lex.codes.end()) {
+      for (const auto& entry : it->second) {
+        if (entry.chars.size() != 1) {
+          flags |= 4;  // 多字词条目（词边界，构成竞争读法）
+          continue;
+        }
+        if (freq_cap < 0) { flags |= 1; continue; }
+        const auto rank_it = e->lex.freq_rank.find(entry.text);
+        if (rank_it != e->lex.freq_rank.end() && rank_it->second <= freq_cap) {
+          flags |= 1;
+        }
+      }
+    }
+    if (e->lex.proper_prefixes.count(key)) flags |= 2;
+    return flags;
+  } catch (...) {
+    set_error("common code probe failed");
+    return -1;
+  }
+}
+
 /* 两字组合终态词表门控（方案 A）开关：1 开（默认，魔虎行为），0 关
    （虎码方案：无词库，两字组合终态不要求命中静态词表）。 */
 int tiger_engine_set_two_char_word_gate(int handle, int on) {

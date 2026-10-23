@@ -1574,6 +1574,33 @@ function M.native_ready()
   return engine_handle ~= nil and tigerengine ~= nil and engine_error == nil
 end
 
+-- 码表探测（顶功式确定性提前上屏用）：位标志 1=精确码 2=更长码真前缀；
+-- 引擎未就绪或旧 ABI 无该函数返回 nil。
+function M.probe_code(code)
+  if tigerengine == nil or engine_handle == nil or engine_error then
+    return nil
+  end
+  if type(tigerengine.probe_code) ~= "function" then return nil end
+  local ok, flags = pcall(tigerengine.probe_code, engine_handle, code)
+  if ok and type(flags) == "number" and flags >= 0 then return flags end
+  return nil
+end
+
+-- 常用度口径的码表探测：精确码位只认频率名次 ≤ freq_cap 的单字
+-- （生僻字专属码不构成竞争边界）。旧 ABI 无该函数回退 probe_code。
+function M.probe_common_code(code, freq_cap)
+  if tigerengine == nil or engine_handle == nil or engine_error then
+    return nil
+  end
+  if type(tigerengine.probe_common_code) == "function" then
+    local ok, flags = pcall(tigerengine.probe_common_code,
+                            engine_handle, code, freq_cap or -1)
+    if ok and type(flags) == "number" and flags >= 0 then return flags end
+    return nil
+  end
+  return M.probe_code(code)
+end
+
 -- 供虎码方案的提前上屏处理器消费：含 early 提案行（text/segmented/
 -- score/confidence/max_rank/pathmap）与截断标志的解码视图。引擎未就绪
 -- 或解码失败返回 nil；热路径直连引擎，不走翻译器缓存。

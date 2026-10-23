@@ -77,6 +77,15 @@ int tiger_engine_set_reading_prior_weight(int handle, double weight);
  * character composition is the intended behavior. Returns 1 applied,
  * 0 no change, -1 error. */
 int tiger_engine_set_two_char_word_gate(int handle, int on);
+/* Probe the lexicon trie for `code`: bit 1 = exact code, bit 2 = proper
+ * prefix of longer code(s). 0 = neither, -1 error. Feeds the deterministic
+ * push-commit rule (a char's code closed by the next key can be pushed). */
+int tiger_engine_probe_code(int handle, const char* code);
+/* Probe with a common-frequency cap: bit 1 (exact code) is set only when a
+ * single-char entry with freq_rank <= freq_cap exists (freq_cap < 0 disables
+ * the filter). Push-commit uses this so rare-char-only codes (rpl=𢂵) do not
+ * block the push of the common char before them. */
+int tiger_engine_probe_common_code(int handle, const char* code, int freq_cap);
 /* Composed reading prior weight in [0, 4]: when a single-char edge takes part
  * in a multi-segment composed path (i.e. it is not the whole-input edge), the
  * reading prior is applied a second time (squared prior). The char-level LM's

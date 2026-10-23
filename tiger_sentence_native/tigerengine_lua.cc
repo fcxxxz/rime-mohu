@@ -494,6 +494,43 @@ int l_set_composed_reading_prior_weight(lua_State* L) {
   return 1;
 }
 
+int l_probe_common_code(lua_State* L) {
+  lua_Integer handle_value = luaL_checkinteger(L, 1);
+  luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
+                       handle_value <= std::numeric_limits<int>::max(),
+                1, "engine handle is out of range");
+  const char* code = luaL_checkstring(L, 2);
+  lua_Integer cap = luaL_optinteger(L, 3, -1);
+  int flags;
+  char error[512] = {0};
+  {
+    std::lock_guard<std::mutex> lock(g_lua_binding_mutex);
+    flags = tiger_engine_probe_common_code((int)handle_value, code, (int)cap);
+    if (flags < 0) std::snprintf(error, sizeof(error), "%s", tiger_last_error());
+  }
+  if (flags < 0) return luaL_error(L, "%s", error[0] ? error : "common code probe failed");
+  lua_pushinteger(L, flags);
+  return 1;
+}
+
+int l_probe_code(lua_State* L) {
+  lua_Integer handle_value = luaL_checkinteger(L, 1);
+  luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
+                       handle_value <= std::numeric_limits<int>::max(),
+                1, "engine handle is out of range");
+  const char* code = luaL_checkstring(L, 2);
+  int flags;
+  char error[512] = {0};
+  {
+    std::lock_guard<std::mutex> lock(g_lua_binding_mutex);
+    flags = tiger_engine_probe_code((int)handle_value, code);
+    if (flags < 0) std::snprintf(error, sizeof(error), "%s", tiger_last_error());
+  }
+  if (flags < 0) return luaL_error(L, "%s", error[0] ? error : "code probe failed");
+  lua_pushinteger(L, flags);
+  return 1;
+}
+
 int l_set_two_char_word_gate(lua_State* L) {
   lua_Integer handle_value = luaL_checkinteger(L, 1);
   luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
@@ -743,6 +780,8 @@ int luaopen_tigerengine(lua_State* L) {
       {"set_reading_prior_weight", l_set_reading_prior_weight},
       {"set_composed_reading_prior_weight", l_set_composed_reading_prior_weight},
       {"set_two_char_word_gate", l_set_two_char_word_gate},
+      {"probe_code", l_probe_code},
+      {"probe_common_code", l_probe_common_code},
       {"set_word_edge_weight", l_set_word_edge_weight},
       {"set_word_edge_freq_weight", l_set_word_edge_freq_weight},
       {"set_auxiliary_word_edges", l_set_auxiliary_word_edges},

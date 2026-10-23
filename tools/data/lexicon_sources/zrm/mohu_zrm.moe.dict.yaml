@@ -118,7 +118,7 @@ use_preset_vocabulary: false
 一个笑容	yi;fi ge;jg xc;rt rs;wh
 一个能打的都没有	yi;fi ge;jg ng;kv da;ua di;ue db;qo mz;kr yb;nv
 一个复制党的自白	yi;fi ge;jg fu;eo vi;qr dh;sp de;ue zi;oi bl;ub
-一个逼兜能有多大的心理伤害啊	yi;fi ge;jg bi;fd db;bu ng;kv yb;nv do;ll da;md de;ue xn;hx li;nd uh;je hl;wa aa;dt
+一个逼兜能有多大的心理伤害啊	yi;fi ge;jg bi;fd db;ub ng;kv yb;nv do;ll da;md de;ue xn;hx li;nd uh;je hl;wa aa;dt
 一做就上手	yi;fi zo;jc jq;gy uh;yf ub;us
 一亿年后的世界	yi;fi yi;ja nm;ev hb;xf de;ue ui;la jx;qj
 一兆游戏	yi;fi vk;pw yb;kl xi;rp
@@ -364,8 +364,8 @@ use_preset_vocabulary: false
 一波流	yi;fi bo;kr lq;kb
 一派之长为老不尊	yi;fi pl;kx vi;ri vh;pc wz;is lk;ql bu;cb zp;hy
 一液过喉	yi;fi ye;kz go;ku hb;dj
-一滴泪珠掰两半	yi;fi di;ki lz;kq vu;nt bl;hp ld;ml bj;hu
-一滴泪珠掰两瓣	yi;fi di;ki lz;kq vu;nt bl;hp ld;ml bj;ny
+一滴泪珠掰两半	yi;fi di;ki lz;kq vu;nt bl;uh ld;ml bj;hu
+一滴泪珠掰两瓣	yi;fi di;ki lz;kq vu;nt bl;uh ld;ml bj;ny
 一滴的影响	yi;fi di;ki de;ue yy;og xd;dt
 一濑红莲	yi;fi ll;kx hs;iu lm;ly
 一炮当关	yi;fi pk;cn dh;yb gr;hm
@@ -1291,7 +1291,7 @@ use_preset_vocabulary: false
 三者面谈	sj;ts ve;qo mm;bm tj;sc
 三圣母	sj;ts ug;rg mu;km
 三肉必起牙霸子	sj;ts rb;mj bi;ht qi;pv ya;ly ba;tt zi;hi
-三股辫	sj;ts gu;vr bm;in
+三股辫	sj;ts gu;vr bm;ni
 三胞胎	sj;ts bk;vn tl;vk
 三脚收割机甲	sj;ts jc;vg ub;ih ge;wa ji;eo jw;sj
 三脚毁灭机甲	sj;ts jc;vg hv;pu mx;fc ji;eo jw;sj
@@ -1528,7 +1528,7 @@ use_preset_vocabulary: false
 上城大华	uh;yf ig;gn da;md hw;jv
 上城睦月	uh;yf ig;gn mu;qg yt;vy
 上城龙久	uh;yf ig;gn ls;tl jq;xi
-上埜久	uh;yf ye;ee jq;xi
+# BAD2: # BAD2: # BAD2: # BAD2: 上埜久	uh;yf ye;ee jq;xi  acs=['yf', 'xi'] sps=['uh', 'ye', 'jq']  acs=['yf', 'xi'] sps=['uh', 'ye', 'jq', '', 'acs']  acs=['yf', 'xi'] sps=['uh', 'ye', 'jq', '', 'acs']  acs=['yf', 'xi'] sps=['uh', 'ye', 'jq', '', 'acs']
 上学什么的	uh;yf xt;kw uf;jn me;tk de;ue
 上官严明	uh;yf gr;wk yj;fc my;ov
 上官天雷	uh;yf gr;wk tm;fm lz;tq
@@ -1757,7 +1757,7 @@ use_preset_vocabulary: false
 下滩小雪	xw;fy tj;kr xc;yx xt;tb
 下田	xw;fy tm;qt
 下田健太郎	xw;fy tm;qt jm;jb tl;mi lh;ii
-下田岺易	xw;fy tm;qt ly;vj yi;on
+# BAD2: # BAD2: # BAD2: # BAD2: 下田岺易	xw;fy tm;qt ly;vj yi;on  acs=['fy', 'qt', 'on'] sps=['xw', 'tm', 'ly', 'yi']  acs=['fy', 'qt', 'on'] sps=['xw', 'tm', 'ly', 'yi', '', 'acs']  acs=['fy', 'qt', 'on'] sps=['xw', 'tm', 'ly', 'yi', '', 'acs']  acs=['fy', 'qt', 'on'] sps=['xw', 'tm', 'ly', 'yi', '', 'acs']
 下田玲	xw;fy tm;qt ly;nj
 下田丽	xw;fy tm;qt li;fv
 下田麻美	xw;fy tm;qt ma;zm mz;gm
@@ -2252,7 +2252,7 @@ use_preset_vocabulary: false
 不要流泪	bu;cb yk;vb lq;kb lz;kq
 不要消失在黄昏	bu;cb yk;vb xc;ky ui;th zl;ng hd;nh hp;bo
 不要用那样的眼神看着我	bu;cb yk;vb ys;ty na;au yh;eg de;ue yj;qi uf;fo kj;uq ve;gq wo;tu
-不要瞎掰好吗	bu;cb yk;vb xw;qw bl;hp hk;bh ma;dn
+不要瞎掰好吗	bu;cb yk;vb xw;qw bl;uh hk;bh ma;dn
 不要脱人家的暗黑骑士啦	bu;cb yk;vb to;vh rf;jr jw;wj de;ue an;ox hz;ph qi;nm ui;gs la;du
 不要觉得这样就算赢了	bu;cb yk;vb jt;kw de;wo ve;vu yh;eg jq;gy sr;rq yy;fd le;rl
 不要讨厌我哦	bu;cb yk;vb tk;sk yj;xm wo;tu oo;dt
@@ -3884,7 +3884,7 @@ use_preset_vocabulary: false
 互联网末日	hu;fb lm;qh wh;mb mo;fe ri;or
 互联网求生舞	hu;fb lm;qh wh;mb qq;fk ug;ls wu;el
 互联郊区	hu;fb lm;qh jc;ab qu;nb
-亓官墨	qi;fl gr;wk mo;pg
+亓官墨	qi;mp gr;wk mo;pg
 五七五	wu;wu qi;rq wu;wu
 五三班拜见班长大人	wu;wu sj;ts bj;np bl;uf jm;ej bj;np vh;pc da;md rf;jr
 五世百米	wu;wu ui;la bl;fu mi;pm
@@ -7892,7 +7892,7 @@ use_preset_vocabulary: false
 假面骑士恶霸	jw;jc mm;bm qi;nm ui;gs ee;fc ba;tt
 假面骑士战骑	jw;jc mm;bm qi;nm ui;gs vj;yd qi;nm
 假面骑士拳蝗	jw;jc mm;bm qi;nm ui;gs qr;hh hd;cu
-假面骑士掰骑	jw;jc mm;bm qi;nm ui;gs bl;hp qi;nm
+假面骑士掰骑	jw;jc mm;bm qi;nm ui;gs bl;uh qi;nm
 假面骑士斩月	jw;jc mm;bm qi;nm ui;gs vj;yt yt;vy
 假面骑士斩鬼	jw;jc mm;bm qi;nm ui;gs vj;yt gv;ag
 假面骑士星币	jw;jc mm;bm qi;nm ui;gs xy;ol bi;tr
@@ -9512,15 +9512,15 @@ use_preset_vocabulary: false
 兔龟	tu;wt gv;wg
 兔龟高校网球部	tu;wt gv;wg gk;gg xc;ea wh;mb qq;nf bu;id
 兕丹坊	si;mf dj;mz fh;gl
-兜冢守桔梗	db;bu vs;wj ub;wk jx;eg gg;ef
-兜售默契	db;bu ub;ud mo;pm qi;ap
-兜大吾	db;bu da;md wu;wd
-兜帽	db;bu mk;ro
-兜牌	db;bu pl;au
-兜甲儿	db;bu jw;sj er;pe
-兜兰	db;bu lj;ht
-兜裆布	db;bu dh;ty bu;nr
-兜风皮埃尔	db;bu fg;ob pi;rp ai;gk er;xy
+兜冢守桔梗	db;ub vs;wj ub;wk jx;eg gg;ef
+兜售默契	db;ub ub;ud mo;pm qi;ap
+兜大吾	db;ub da;md wu;wd
+兜帽	db;ub mk;ro
+兜牌	db;ub pl;au
+兜甲儿	db;ub jw;sj er;pe
+兜兰	db;ub lj;ht
+兜裆布	db;ub dh;ty bu;nr
+兜风皮埃尔	db;ub fg;ob pi;rp ai;gk er;xy
 入侵者	ru;ju qn;jb ve;qo
 入侵者战姬	ru;ju qn;jb ve;qo vj;yd ji;bq
 入侵者战机	ru;ju qn;jb ve;qo vj;yd ji;eo
@@ -10121,7 +10121,7 @@ use_preset_vocabulary: false
 公主与武士	gs;hk vu;in yu;fa wu;fp ui;gs
 公主与龙所钟爱的龙骑士	gs;hk vu;in yu;fa ls;tl so;mt vs;zd ai;yw de;ue ls;tl qi;nm ui;gs
 公主袖	gs;hk vu;in xq;td
-公主辫	gs;hk vu;in bm;in
+公主辫	gs;hk vu;in bm;ni
 公主连结	gs;hk vu;in lm;yu jx;ig
 公主游戏	gs;hk vu;in yb;kl xi;rp
 公主链接	gs;hk vu;in lm;zy jx;ui
@@ -12723,7 +12723,7 @@ use_preset_vocabulary: false
 勇太的妈妈	ys;kt tl;mi de;ue ma;bn ma;bn
 勇往直前	ys;kt wh;wi vi;nq qm;hv
 勇战	ys;kt vj;yd
-勇攀大气层	ys;kt pj;bb da;md qi;vq cg;cb
+勇攀大气层	ys;kt pj;eb da;md qi;vq cg;cb
 勇敢	ys;kt gj;aq
 勇敢一点	ys;kt gj;aq yi;fi dm;yd
 勇敢些	ys;kt gj;aq xx;sv
@@ -17567,7 +17567,7 @@ use_preset_vocabulary: false
 咪子	mi;dp zi;hi
 咪拉咕噜	mi;dp la;ui gu;dc lu;dw
 咪璐库	mi;dp lu;np ku;xy
-咪萪猫	mi;dp ke;lx mk;ml
+# BAD2: # BAD2: # BAD2: # BAD2: 咪萪猫	mi;dp ke;lx mk;ml  acs=['dp', 'ml'] sps=['mi', 'ke', 'mk']  acs=['dp', 'ml'] sps=['mi', 'ke', 'mk', '', 'acs']  acs=['dp', 'ml'] sps=['mi', 'ke', 'mk', '', 'acs']  acs=['dp', 'ml'] sps=['mi', 'ke', 'mk', '', 'acs']
 咪蒂	mi;dp di;li
 咪诺	mi;dp no;sl
 咪走鸡	mi;dp zb;pz ji;rx
@@ -18573,7 +18573,7 @@ use_preset_vocabulary: false
 单电子宇宙	dj;hq dm;oa zi;hi yu;wf vb;wd
 单马尾	dj;hq ma;nm yi;cv
 单马尾的四十	dj;hq ma;nm yi;cv de;ue si;ys ui;ns
-单麻花辫	dj;hq ma;zm hw;lj bm;in
+单麻花辫	dj;hq ma;zm hw;lj bm;ni
 喰灵	cj;dq ly;bc
 喵了个小鱼干	mc;dl le;rl ge;jg xc;yx yu;wv gj;eg
 喵佐	mc;dl zo;jn
@@ -18979,7 +18979,7 @@ use_preset_vocabulary: false
 四国战争	si;ys go;rn vj;yd vg;xb
 四国殇	si;ys go;rn uh;ge
 四国玫碳	si;ys go;rn mz;nh tj;mv
-四埜宫谣	si;ys ye;ee gs;wd yk;sy
+# BAD2: # BAD2: # BAD2: # BAD2: 四埜宫谣	si;ys ye;ee gs;wd yk;sy  acs=['ys', 'wd', 'sy'] sps=['si', 'ye', 'gs', 'yk']  acs=['ys', 'wd', 'sy'] sps=['si', 'ye', 'gs', 'yk', '', 'acs']  acs=['ys', 'wd', 'sy'] sps=['si', 'ye', 'gs', 'yk', '', 'acs']  acs=['ys', 'wd', 'sy'] sps=['si', 'ye', 'gs', 'yk', '', 'acs']
 四大名妓	si;ys da;md my;ld ji;bc
 四大名著	si;ys da;md my;ld vu;lq
 四大名辅	si;ys da;md my;ld fu;yn
@@ -21201,7 +21201,7 @@ use_preset_vocabulary: false
 墨丘萝丝	mo;pg qq;tf lo;ly si;ii
 墨利亚之木灵	mo;pg li;xp ya;fc vi;ri mu;em ly;bc
 墨喵星突突母舰	mo;pg mc;dl xy;ol tu;em tu;em mu;km jm;ie
-墨埜谷暮羽	mo;pg ye;ee gu;hg mu;lo yu;zv
+# BAD2: # BAD2: # BAD2: # BAD2: 墨埜谷暮羽	mo;pg ye;ee gu;hg mu;lo yu;zv  acs=['pg', 'hg', 'lo', 'zv'] sps=['mo', 'ye', 'gu', 'mu', 'yu']  acs=['pg', 'hg', 'lo', 'zv'] sps=['mo', 'ye', 'gu', 'mu', 'yu', '', 'acs']  acs=['pg', 'hg', 'lo', 'zv'] sps=['mo', 'ye', 'gu', 'mu', 'yu', '', 'acs']  acs=['pg', 'hg', 'lo', 'zv'] sps=['mo', 'ye', 'gu', 'mu', 'yu', '', 'acs']
 墨多多	mo;pg do;ll do;ll
 墨多多谜境冒险	mo;pg do;ll do;ll mi;sp jy;gx mk;oq xm;tj
 墨子	mo;pg zi;hi
@@ -21356,7 +21356,7 @@ use_preset_vocabulary: false
 士御芦花	ui;gs yu;wa lu;lm hw;lj
 士条怜	ui;gs tc;he lm;hj
 士气高扬	ui;gs qi;vq gk;gg yh;ua
-士燮	ui;gs xx;cs
+士燮	ui;gs xx;sc
 士神	ui;gs uf;fo
 士道	ui;gs dk;ho
 士郎子	ui;gs lh;ii zi;hi
@@ -21375,7 +21375,7 @@ use_preset_vocabulary: false
 壮烈成仁	vd;ag lx;gp ig;na rf;jm
 壮绝的战斗	vd;ag jt;ix de;ue vj;yd db;jd
 壮乡夜筵	vd;ag xd;ix ye;zj yj;rt
-壱雫空	yi;gw na;tf ks;eu
+# BAD2: # BAD2: # BAD2: # BAD2: 壱雫空	yi;gw na;tf ks;eu  acs=['tf', 'eu'] sps=['yi', 'na', 'ks']  acs=['tf', 'eu'] sps=['yi', 'na', 'ks', '', 'acs']  acs=['tf', 'eu'] sps=['yi', 'na', 'ks', '', 'acs']  acs=['tf', 'eu'] sps=['yi', 'na', 'ks', '', 'acs']
 壹原侑子	yi;gw yr;xu yb;jn zi;hi
 壹岐日和	yi;gw qi;vc ri;or he;xd
 壹岐绍未	yi;gw qi;vc uk;ip wz;aw
@@ -21532,7 +21532,7 @@ use_preset_vocabulary: false
 夏宥莉吉黑德	xw;fo yb;wn li;lx ji;gd hz;ph de;wn
 夏实	xw;fo ui;ww
 夏实萌惠	xw;fo ui;ww mg;lo hv;nq
-夏小兜	xw;fo xc;yx db;bu
+夏小兜	xw;fo xc;yx db;ub
 夏小芫	xw;fo xc;yx yj;lm
 夏峰伊吕波	xw;fo fg;vh yi;jb lv;dd bo;kr
 夏岛悬疑	xw;fo dk;xv xr;fk yi;vo
@@ -28182,7 +28182,7 @@ use_preset_vocabulary: false
 安乐冈花火	an;wb le;by gh;mb hw;lj ho;ch
 安乐村晦	an;wb le;by cp;ek hv;oe
 安乐死	an;wb le;by si;gv
-安樱奈莯	an;wb yy;eo nl;mf mu;lk
+# BAD2: # BAD2: # BAD2: # BAD2: 安樱奈莯	an;wb yy;eo nl;mf mu;lk  acs=['wb', 'eo', 'mf'] sps=['an', 'yy', 'nl', 'mu']  acs=['wb', 'eo', 'mf'] sps=['an', 'yy', 'nl', 'mu', '', 'acs']  acs=['wb', 'eo', 'mf'] sps=['an', 'yy', 'nl', 'mu', '', 'acs']  acs=['wb', 'eo', 'mf'] sps=['an', 'yy', 'nl', 'mu', '', 'acs']
 安樱美炎	an;wb yy;eo mz;gm yj;cc
 安比德玛拉	an;wb bi;vv de;wn ma;nn la;ui
 安比尔	an;wb bi;vv er;xy
@@ -28923,7 +28923,7 @@ use_preset_vocabulary: false
 富加宫贤人	fu;wf jw;sd gs;wd xm;pr rf;jr
 富加宫隼人	fu;wf jw;sd gs;wd sp;un rf;jr
 富吕尾李杏	fu;wf lv;dd wz;cv li;eh xy;ed
-富㭴义博	fu;wf jm;ep yi;ib bo;nn
+# BAD2: # BAD2: # BAD2: # BAD2: 富㭴义博	fu;wf jm;ep yi;ib bo;nn  acs=['wf', 'ib', 'nn'] sps=['fu', 'jm', 'yi', 'bo']  acs=['wf', 'ib', 'nn'] sps=['fu', 'jm', 'yi', 'bo', '', 'acs']  acs=['wf', 'ib', 'nn'] sps=['fu', 'jm', 'yi', 'bo', '', 'acs']  acs=['wf', 'ib', 'nn'] sps=['fu', 'jm', 'yi', 'bo', '', 'acs']
 富士奇石	fu;wf ui;gs qi;mz ui;ms
 富士奇迹	fu;wf ui;gs qi;mz ji;zc
 富士宫木实	fu;wf ui;gs gs;wd mu;em ui;ww
@@ -30655,7 +30655,7 @@ use_preset_vocabulary: false
 小军	xc;yx jp;wy
 小软	xc;yx rr;ye
 小软睡醒了吗	xc;yx rr;ye uv;ql xy;yo le;rl ma;dn
-小辫子	xc;yx bm;in zi;hi
+小辫子	xc;yx bm;ni zi;hi
 小迷糊	xc;yx mi;pu hu;pc
 小透	xc;yx tb;xv
 小逝	xc;yx ui;ut
@@ -35183,7 +35183,7 @@ use_preset_vocabulary: false
 式部茉优	ui;pu bu;id mo;lf yb;jo
 式部贵子	ui;pu bu;id gv;co zi;hi
 式斋千惠子	ui;pu vl;vl qm;lq hv;nq zi;hi
-弐之章	er;fp vi;ri vh;xn
+# BAD2: # BAD2: # BAD2: # BAD2: 弐之章	er;fp vi;ri vh;xn  acs=['ri', 'xn'] sps=['er', 'vi', 'vh']  acs=['ri', 'xn'] sps=['er', 'vi', 'vh', '', 'acs']  acs=['ri', 'xn'] sps=['er', 'vi', 'vh', '', 'acs']  acs=['ri', 'xn'] sps=['er', 'vi', 'vh', '', 'acs']
 弑君者	ui;be jp;bt ve;qo
 弑序神罗	ui;be xu;xi uf;fo lo;yl
 弑月	ui;be yt;vy
@@ -35539,7 +35539,7 @@ use_preset_vocabulary: false
 张碧玉	vh;bp bi;nu yu;ni
 张磊	vh;bp lz;mm
 张福正	vh;bp fu;ff vg;fs
-张禾尐	vh;bp he;xh jx;yi
+# BAD2: # BAD2: # BAD2: # BAD2: 张禾尐	vh;bp he;xh jx;yi  acs=['bp', 'xh'] sps=['vh', 'he', 'jx']  acs=['bp', 'xh'] sps=['vh', 'he', 'jx', '', 'acs']  acs=['bp', 'xh'] sps=['vh', 'he', 'jx', '', 'acs']  acs=['bp', 'xh'] sps=['vh', 'he', 'jx', '', 'acs']
 张秉君	vh;bp by;xb jp;bt
 张秋实	vh;bp qq;xc ui;ww
 张筱雅	vh;bp xc;rj ya;lu
@@ -36762,7 +36762,7 @@ use_preset_vocabulary: false
 德伊菲尔迪阿波罗斯	de;wn yi;jb fz;lr er;xy di;du aa;tz bo;kr lo;yl si;zh
 德克斯特的实验室	de;wn ke;cp si;zh te;qg de;ue ui;ww yj;nj ui;wy
 德克萨斯	de;wn ke;cp sa;lt si;zh
-德冨芦花	de;wn fu;wf lu;lm hw;lj
+# BAD2: # BAD2: # BAD2: # BAD2: 德冨芦花	de;wn fu;wf lu;lm hw;lj  acs=['wn', 'lm', 'lj'] sps=['de', 'fu', 'lu', 'hw']  acs=['wn', 'lm', 'lj'] sps=['de', 'fu', 'lu', 'hw', '', 'acs']  acs=['wn', 'lm', 'lj'] sps=['de', 'fu', 'lu', 'hw', '', 'acs']  acs=['wn', 'lm', 'lj'] sps=['de', 'fu', 'lu', 'hw', '', 'acs']
 德凡韦斯顿	de;wn fj;oi wz;gw si;zh dp;fs
 德凯	de;wn kl;vv
 德凯奥特曼	de;wn kl;vv ao;tm te;qg mj;oy
@@ -42353,8 +42353,8 @@ use_preset_vocabulary: false
 推开门扉让门铃鸣响	tv;uu kl;fl mf;am fz;mr rh;sy mf;am ly;zj my;dx xd;dt
 推雪铲	tv;uu xt;tb ij;zi
 掩体计划	yj;um ti;je ji;sn hw;pp
-掰手指	bl;hp ub;us vi;uv
-掰手腕	bl;hp ub;us wj;vw
+掰手指	bl;uh ub;us vi;uv
+掰手腕	bl;uh ub;us wj;vw
 揉乳魔	rb;ui ru;yh mo;za
 揍你哦	zb;ua ni;jx oo;dt
 揍好揍满幼稚园	zb;ua hk;bh zb;ua mj;kl yb;is vi;xu yr;rm
@@ -42816,7 +42816,7 @@ use_preset_vocabulary: false
 据点围攻	ju;uc dm;yd wz;rg gs;uh
 挤眼	ji;uq yj;qi
 挤脸	ji;uq lm;vj
-擡杠	tl;ug gh;eu
+# BAD2: # BAD2: # BAD2: # BAD2: 擡杠	tl;ug gh;eu  acs=['eu'] sps=['tl', 'gh']  acs=['eu'] sps=['tl', 'gh', '', 'acs']  acs=['eu'] sps=['tl', 'gh', '', 'acs']  acs=['eu'] sps=['tl', 'gh', '', 'acs']
 擦肩而过	ca;uw jm;mv er;le go;ku
 拟人化	ni;uv rf;jr hw;jv
 拟人化娘	ni;uv rf;jr hw;jv nd;bi
@@ -42876,10 +42876,10 @@ use_preset_vocabulary: false
 扰乱魔术	rk;uo lr;aa mo;za uu;ei
 扰乱黄	rk;uo lr;aa hd;nh
 扰乱黑	rk;uo lr;aa hz;ph
-攀岩	pj;bb yj;vm
-攀岩少女	pj;bb yj;vm uk;yt nv;bn
-攀爬棒	pj;bb pa;ym bh;ea
-攀登	pj;bb dg;hz
+攀岩	pj;eb yj;vm
+攀岩少女	pj;eb yj;vm uk;yt nv;bn
+攀爬棒	pj;eb pa;ym bh;ea
+攀登	pj;eb dg;hz
 拦路的强敌	lj;uh lu;ps de;ue qd;bd di;ah
 攘夷四天王	rh;ut yi;mb si;ys tm;fm wh;nw
 携带型电池	xx;uu dl;lw xy;fl dm;oa ii;ke
@@ -45226,8 +45226,8 @@ use_preset_vocabulary: false
 星咲高校	xy;ol xc;dh gk;gg xc;ea
 星图史话前篇	xy;ol tu;rh ui;db hw;sa qm;hv pm;rm
 星团	xy;ol tr;rn
-星埜达尔克	xy;ol ye;ee da;mu er;xy ke;cp
-星埜达鲁克	xy;ol ye;ee da;mu lu;wo ke;cp
+# BAD2: # BAD2: # BAD2: # BAD2: 星埜达尔克	xy;ol ye;ee da;mu er;xy ke;cp  acs=['ol', 'mu', 'xy', 'cp'] sps=['xy', 'ye', 'da', 'er', 'ke']  acs=['ol', 'mu', 'xy', 'cp'] sps=['xy', 'ye', 'da', 'er', 'ke', '', 'acs']  acs=['ol', 'mu', 'xy', 'cp'] sps=['xy', 'ye', 'da', 'er', 'ke', '', 'acs']  acs=['ol', 'mu', 'xy', 'cp'] sps=['xy', 'ye', 'da', 'er', 'ke', '', 'acs']
+# BAD2: # BAD2: # BAD2: # BAD2: 星埜达鲁克	xy;ol ye;ee da;mu lu;wo ke;cp  acs=['ol', 'mu', 'wo', 'cp'] sps=['xy', 'ye', 'da', 'lu', 'ke']  acs=['ol', 'mu', 'wo', 'cp'] sps=['xy', 'ye', 'da', 'lu', 'ke', '', 'acs']  acs=['ol', 'mu', 'wo', 'cp'] sps=['xy', 'ye', 'da', 'lu', 'ke', '', 'acs']  acs=['ol', 'mu', 'wo', 'cp'] sps=['xy', 'ye', 'da', 'lu', 'ke', '', 'acs']
 星域四万年	xy;ol yu;gp si;ys wj;fp nm;ev
 星尘	xy;ol if;yg
 星尘中的旅人	xy;ol if;yg vs;dg de;ue lv;le rf;jr
@@ -46982,7 +46982,7 @@ use_preset_vocabulary: false
 暴走的魔力	bk;ol zb;pz de;ue mo;za li;sl
 暴走萝莉	bk;ol zb;pz lo;ly li;lx
 暴走邻家	bk;ol zb;pz ln;jk jw;wj
-暴走重砲	bk;ol zb;pz vs;ld pk;mn
+# BAD2: # BAD2: # BAD2: # BAD2: 暴走重砲	bk;ol zb;pz vs;ld pk;mn  acs=['ol', 'pz', 'ld'] sps=['bk', 'zb', 'vs', 'pk']  acs=['ol', 'pz', 'ld'] sps=['bk', 'zb', 'vs', 'pk', '', 'acs']  acs=['ol', 'pz', 'ld'] sps=['bk', 'zb', 'vs', 'pk', '', 'acs']  acs=['ol', 'pz', 'ld'] sps=['bk', 'zb', 'vs', 'pk', '', 'acs']
 暴走野猪	bk;ol zb;pz ye;di vu;mq
 暴走斗君	bk;ol zb;pz db;jd jp;bt
 暴走魔法阵	bk;ol zb;pz mo;za fa;kg vf;ty
@@ -47793,7 +47793,7 @@ use_preset_vocabulary: false
 月时学怍	yt;vy ui;ok xt;kw zo;hw
 月景色	yt;vy jy;og se;xm
 月本早苗	yt;vy bf;ef zk;on mc;lq
-月村手毬	yt;vy cp;ek ub;us qq;vf
+# BAD2: # BAD2: # BAD2: # BAD2: 月村手毬	yt;vy cp;ek ub;us qq;vf  acs=['vy', 'ek', 'us'] sps=['yt', 'cp', 'ub', 'qq']  acs=['vy', 'ek', 'us'] sps=['yt', 'cp', 'ub', 'qq', '', 'acs']  acs=['vy', 'ek', 'us'] sps=['yt', 'cp', 'ub', 'qq', '', 'acs']  acs=['vy', 'ek', 'us'] sps=['yt', 'cp', 'ub', 'qq', '', 'acs']
 月村明里	yt;vy cp;ek my;ov li;dl
 月村铃鹿	yt;vy cp;ek ly;zj lu;xl
 月东日西	yt;vy ds;ry ri;or xi;vx
@@ -48284,7 +48284,7 @@ use_preset_vocabulary: false
 朝吹黄金	ik;no iv;de hd;nh jn;zj
 朝夕光年	vk;no xi;lx gd;mg nm;ev
 朝夕日记	vk;no xi;lx ri;or ji;sv
-朝天辫	ik;no tm;fm bm;in
+朝天辫	ik;no tm;fm bm;ni
 朝奈	vk;no nl;mf
 朝宫椎名	vk;no gs;wd vv;eu my;ld
 朝山	vk;no uj;vs
@@ -50573,7 +50573,7 @@ use_preset_vocabulary: false
 枝见镜花	vi;ec jm;ej jy;zx hw;lj
 枝那森千里	vi;ec na;au sf;ee qm;lq li;dl
 枝高不可及	vi;ec gk;gg bu;cb ke;zk ji;cj
-枡形兵马	ug;et xy;fl by;th ma;nm
+# BAD2: # BAD2: # BAD2: # BAD2: 枡形兵马	ug;et xy;fl by;th ma;nm  acs=['fl', 'th', 'nm'] sps=['ug', 'xy', 'by', 'ma']  acs=['fl', 'th', 'nm'] sps=['ug', 'xy', 'by', 'ma', '', 'acs']  acs=['fl', 'th', 'nm'] sps=['ug', 'xy', 'by', 'ma', '', 'acs']  acs=['fl', 'th', 'nm'] sps=['ug', 'xy', 'by', 'ma', '', 'acs']
 枯干的画笔	ku;ec gj;eg de;ue hw;fq bi;rv
 枯月	ku;ec yt;vy
 枯柴	ku;ec il;sv
@@ -52908,10 +52908,10 @@ use_preset_vocabulary: false
 乐高幻影忍者	le;by gk;gg hr;ia yy;og rf;pi ve;qo
 乐高悟空小侠	le;by gk;gg wu;hw ks;eu xc;yx xw;jh
 枞山红叶	cs;ej uj;vs hs;iu ye;dn
-樊俊航	fj;bb jp;jk hh;iz
-樊志昊	fj;bb vi;gh hk;of
-樊玉凤	fj;bb yu;ni fg;or
-樊稠	fj;bb ib;xm
+樊俊航	fj;eb jp;jk hh;iz
+樊志昊	fj;eb vi;gh hk;of
+樊玉凤	fj;eb yu;ni fg;or
+樊稠	fj;eb ib;xm
 樋口爱	ts;ek kb;dk ai;yw
 梁上飞猫	ld;kp uh;yf fz;cf mk;ml
 楼下的早餐店	lb;ep xw;fy de;ue zk;on cj;gr dm;xy
@@ -55328,7 +55328,7 @@ use_preset_vocabulary: false
 毛茸茸的星星	mk;vm rs;lq rs;lq de;ue xy;ol xy;ol
 毛衣	mk;vm yi;ti
 毛衣品酒	mk;vm yi;ti pn;dd jq;ky
-毛辫羊	mk;vm bm;in yh;gy
+毛辫羊	mk;vm bm;ni yh;gy
 毛驴	mk;vm lv;nm
 毛发操控	mk;vm fa;sr ck;ud ks;ue
 毽子棉娘	jm;vb zi;hi mm;eu nd;bi
@@ -56597,7 +56597,7 @@ use_preset_vocabulary: false
 没头脑和不高兴	mz;kr tb;wm nk;vz he;xd bu;cb gk;gg xy;kh
 冲天	is;wd tm;fm
 冲天救兵	is;wd tm;fm jq;fk by;th
-冲天辫	is;wd tm;fm bm;in
+冲天辫	is;wd tm;fm bm;ni
 冲冲冲	is;wd is;wd is;wd
 冲田十三	is;wd tm;qt ui;ns sj;ts
 冲田志保	is;wd tm;qt vi;gh bk;jd
@@ -62225,7 +62225,7 @@ use_preset_vocabulary: false
 炽血蒸腾	ii;cd xt;ta vg;la tg;vh
 炽足兽娘	ii;cd zu;pu ub;hq nd;bi
 炽骨守御	ii;cd gu;fg ub;wk yu;wa
-烨暒	ye;cj qy;oo
+# BAD2: # BAD2: # BAD2: # BAD2: 烨暒	ye;cj qy;oo  acs=['cj'] sps=['ye', 'qy']  acs=['cj'] sps=['ye', 'qy', '', 'acs']  acs=['cj'] sps=['ye', 'qy', '', 'acs']  acs=['cj'] sps=['ye', 'qy', '', 'acs']
 燃亮生命	rj;cv ld;go ug;ls my;jd
 燃堂力	rj;cv th;sg li;sl
 燃梦	rj;cv mg;ee
@@ -62840,7 +62840,7 @@ use_preset_vocabulary: false
 牧村实	mu;qh cp;ek ui;ww
 牧村志织	mu;qh cp;ek vi;gh vi;id
 牧村美树	mu;qh cp;ek mz;gm uu;er
-牧枔	mu;qh xn;ej
+# BAD2: # BAD2: # BAD2: # BAD2: 牧枔	mu;qh xn;ej  acs=['qh'] sps=['mu', 'xn']  acs=['qh'] sps=['mu', 'xn', '', 'acs']  acs=['qh'] sps=['mu', 'xn', '', 'acs']  acs=['qh'] sps=['mu', 'xn', '', 'acs']
 牧泉美	mu;qh qr;uk mz;gm
 牧清香	mu;qh qy;ka xd;xo
 牧濑红莉栖	mu;qh ll;kx hs;iu li;lx qi;ev
@@ -65307,7 +65307,7 @@ use_preset_vocabulary: false
 环奈	hr;nc nl;mf
 环形世界	hr;nc xy;fl ui;la jx;qj
 环形物语	hr;nc xy;fl wu;qn yu;sw
-环形辫	hr;nc xy;fl bm;in
+环形辫	hr;nc xy;fl bm;ni
 环形鬓发	hr;nc xy;fl bn;pe fa;sr
 环彩羽	hr;nc cl;ye yu;zv
 环忧	hr;nc yb;ho
@@ -67033,7 +67033,7 @@ use_preset_vocabulary: false
 白木莲	bl;ub mu;em lm;ly
 白木行久	bl;ub mu;em xy;px jq;xi
 白术	bl;ub vu;ei
-白杺瓒	bl;ub xn;eh zj;nq
+# BAD2: # BAD2: # BAD2: # BAD2: 白杺瓒	bl;ub xn;eh zj;nq  acs=['ub', 'nq'] sps=['bl', 'xn', 'zj']  acs=['ub', 'nq'] sps=['bl', 'xn', 'zj', '', 'acs']  acs=['ub', 'nq'] sps=['bl', 'xn', 'zj', '', 'acs']  acs=['ub', 'nq'] sps=['bl', 'xn', 'zj', '', 'acs']
 白板	bl;ub bj;ex
 白柳弓	bl;ub lq;eb gs;bg
 白根凛	bl;ub gf;ei ln;wz
@@ -67782,7 +67782,7 @@ use_preset_vocabulary: false
 皆为虚幻	jx;vv wz;is xu;zc hr;ia
 皆神沙久耶	jx;vv uf;fo ua;ky jq;xi ye;qt
 皆见美结	jx;vv jm;ej mz;gm jx;ig
-皆豊水意神	jx;vv li;yz uv;ks yi;xh uf;fo
+# BAD2: # BAD2: # BAD2: # BAD2: 皆豊水意神	jx;vv li;yz uv;ks yi;xh uf;fo  acs=['vv', 'ks', 'xh', 'fo'] sps=['jx', 'li', 'uv', 'yi', 'uf']  acs=['vv', 'ks', 'xh', 'fo'] sps=['jx', 'li', 'uv', 'yi', 'uf', '', 'acs']  acs=['vv', 'ks', 'xh', 'fo'] sps=['jx', 'li', 'uv', 'yi', 'uf', '', 'acs']  acs=['vv', 'ks', 'xh', 'fo'] sps=['jx', 'li', 'uv', 'yi', 'uf', '', 'acs']
 皆野缠	jx;vv ye;di ij;ix
 皇上	hd;un uh;yf
 皇之波动	hd;un vi;ri bo;kr ds;bs
@@ -72856,10 +72856,10 @@ use_preset_vocabulary: false
 篝敦子	gb;rq dp;gh zi;hi
 篝火之国	gb;rq ho;ch vi;ri go;rn
 篝火花	gb;rq ho;ch hw;lj
-筿之之帚	xc;rh vi;ri vi;ri vb;bw
-筿原深雪	xc;rh yr;xu uf;kw xt;tb
-筿崎六夏	xc;rh qi;vm lq;al xw;fo
-筿泽广	xc;rh ze;kr gd;xg
+# BAD2: # BAD2: # BAD2: # BAD2: 筿之之帚	xc;rh vi;ri vi;ri vb;bw  acs=['ri', 'ri', 'bw'] sps=['xc', 'vi', 'vi', 'vb']  acs=['ri', 'ri', 'bw'] sps=['xc', 'vi', 'vi', 'vb', '', 'acs']  acs=['ri', 'ri', 'bw'] sps=['xc', 'vi', 'vi', 'vb', '', 'acs']  acs=['ri', 'ri', 'bw'] sps=['xc', 'vi', 'vi', 'vb', '', 'acs']
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原深雪	xc;rh yr;xu uf;kw xt;tb  acs=['xu', 'kw', 'tb'] sps=['xc', 'yr', 'uf', 'xt']  acs=['xu', 'kw', 'tb'] sps=['xc', 'yr', 'uf', 'xt', '', 'acs']  acs=['xu', 'kw', 'tb'] sps=['xc', 'yr', 'uf', 'xt', '', 'acs']  acs=['xu', 'kw', 'tb'] sps=['xc', 'yr', 'uf', 'xt', '', 'acs']
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎六夏	xc;rh qi;vm lq;al xw;fo  acs=['vm', 'al', 'fo'] sps=['xc', 'qi', 'lq', 'xw']  acs=['vm', 'al', 'fo'] sps=['xc', 'qi', 'lq', 'xw', '', 'acs']  acs=['vm', 'al', 'fo'] sps=['xc', 'qi', 'lq', 'xw', '', 'acs']  acs=['vm', 'al', 'fo'] sps=['xc', 'qi', 'lq', 'xw', '', 'acs']
+# BAD2: # BAD2: # BAD2: # BAD2: 筿泽广	xc;rh ze;kr gd;xg  acs=['kr', 'xg'] sps=['xc', 'ze', 'gd']  acs=['kr', 'xg'] sps=['xc', 'ze', 'gd', '', 'acs']  acs=['kr', 'xg'] sps=['xc', 'ze', 'gd', '', 'acs']  acs=['kr', 'xg'] sps=['xc', 'ze', 'gd', '', 'acs']
 笃丸	du;rn wj;ki
 笃见唯子	du;rn jm;ej wz;du zi;hi
 简伯德小姐	jm;ra bo;ju de;wn xc;yx jx;bf
@@ -73462,7 +73462,7 @@ use_preset_vocabulary: false
 团子功用的猜测	tr;rn zi;hi gs;us ys;ty de;ue cl;ma ce;ko
 团子大家族	tr;rn zi;hi da;md jw;wj zu;le
 团子头	tr;rn zi;hi tb;wm
-𫄙川礼	jq;ia ir;oc li;fa
+# BAD2: # BAD2: # BAD2: # BAD2: 𫄙川礼	jq;ia ir;oc li;fa  acs=['oc', 'fa'] sps=['jq', 'ir', 'li']  acs=['oc', 'fa'] sps=['jq', 'ir', 'li', '', 'acs']  acs=['oc', 'fa'] sps=['jq', 'ir', 'li', '', 'acs']  acs=['oc', 'fa'] sps=['jq', 'ir', 'li', '', 'acs']
 系切美影	xi;ti qx;rp mz;gm yy;og
 系列作品登场角色	xi;ti lx;gp zo;jw pn;dd dg;hz ih;ga jt;xt se;xm
 系列构成	xi;ti lx;gp gb;en ig;na
@@ -74181,7 +74181,7 @@ use_preset_vocabulary: false
 素戋呜	su;ai jm;fp wu;dx
 素描	su;ai mc;ul
 素描簿	su;ai mc;ul bu;rk
-素攀玛差	su;ai pj;bb ma;nn ia;gu
+素攀玛差	su;ai pj;eb ma;nn ia;gu
 素星	su;ai xy;ol
 素晴日	su;ai qy;oa ri;or
 素未相识的旅人	su;ai wz;aw xd;eq ui;sd de;ue lv;le rf;jr
@@ -74409,7 +74409,7 @@ use_preset_vocabulary: false
 紫苑寺有子	zi;sv yr;ll si;gk yb;nv zi;hi
 紫苑寺茉梨	zi;sv yr;ll si;gk mo;lf li;xp
 紫苑寺茉莉	zi;sv yr;ll si;gk mo;lf li;lx
-紫苑峠一号街	zi;sv yr;ll qw;vy yi;fi hk;df jx;pg
+# BAD2: # BAD2: # BAD2: # BAD2: 紫苑峠一号街	zi;sv yr;ll qw;vy yi;fi hk;df jx;pg  acs=['sv', 'll', 'fi', 'df', 'pg'] sps=['zi', 'yr', 'qw', 'yi', 'hk', 'jx']  acs=['sv', 'll', 'fi', 'df', 'pg'] sps=['zi', 'yr', 'qw', 'yi', 'hk', 'jx', '', 'acs']  acs=['sv', 'll', 'fi', 'df', 'pg'] sps=['zi', 'yr', 'qw', 'yi', 'hk', 'jx', '', 'acs']  acs=['sv', 'll', 'fi', 'df', 'pg'] sps=['zi', 'yr', 'qw', 'yi', 'hk', 'jx', '', 'acs']
 紫苑巴斯奎亚	zi;sv yr;ll ba;mb si;zh kv;mg ya;fc
 紫苑艾尔特拉姆阿特拉西亚	zi;sv yr;ll ai;lb er;xy te;qg la;ui mu;bk aa;tz te;qg la;ui xi;vx ya;fc
 紫苑艾尔特纳姆索卡利斯	zi;sv yr;ll ai;lb er;xy te;qg na;im mu;bk so;nw ka;yf li;xp si;zh
@@ -81539,7 +81539,7 @@ use_preset_vocabulary: false
 莫丽娜	mo;lo li;fv na;ba
 莫丽德凯撒	mo;lo li;fv de;wn kl;vv sa;ul
 莫麟传奇	mo;lo ln;xp ir;jm qi;mz
-莯莯	mu;lk mu;lk
+# BAD2: # BAD2: # BAD2: # BAD2: 莯莯	mu;lk mu;lk  acs=[] sps=['mu', 'mu']  acs=[] sps=['mu', 'mu', '', 'acs']  acs=[] sps=['mu', 'mu', '', 'acs']  acs=[] sps=['mu', 'mu', '', 'acs']
 莽荒纪	mh;lm hd;lf ji;iv
 莽进	mh;lm jn;qu
 菀盖珥	wj;lw gl;ga er;nq
@@ -82388,7 +82388,7 @@ use_preset_vocabulary: false
 落合达也	lo;lk he;jd da;mu ye;ey
 落大穴	lo;lk da;md xt;ex
 落子成玉	lk;lk zi;hi ig;na yu;ni
-落子莯	lk;lk zi;hi mu;lk
+# BAD2: # BAD2: # BAD2: # BAD2: 落子莯	lk;lk zi;hi mu;lk  acs=['lk', 'hi'] sps=['lk', 'zi', 'mu']  acs=['lk', 'hi'] sps=['lk', 'zi', 'mu', '', 'acs']  acs=['lk', 'hi'] sps=['lk', 'zi', 'mu', '', 'acs']  acs=['lk', 'hi'] sps=['lk', 'zi', 'mu', '', 'acs']
 落寞的微笑	lo;lk mo;wl de;ue wz;wv xc;rt
 落差萌	lo;lk ia;gu mg;lo
 落日	lo;lk ri;or
@@ -83708,7 +83708,7 @@ use_preset_vocabulary: false
 蓝本亚美	lj;lp bf;ef ya;fc mz;gm
 蓝村光	lj;lp cp;ek gd;mg
 蓝染	lj;lp rj;kk
-蓝染惣右介	lj;lp rj;kk zs;qn yb;nd jx;jp
+# BAD2: # BAD2: # BAD2: # BAD2: 蓝染惣右介	lj;lp rj;kk zs;qn yb;nd jx;jp  acs=['lp', 'kk', 'nd', 'jp'] sps=['lj', 'rj', 'zs', 'yb', 'jx']  acs=['lp', 'kk', 'nd', 'jp'] sps=['lj', 'rj', 'zs', 'yb', 'jx', '', 'acs']  acs=['lp', 'kk', 'nd', 'jp'] sps=['lj', 'rj', 'zs', 'yb', 'jx', '', 'acs']  acs=['lp', 'kk', 'nd', 'jp'] sps=['lj', 'rj', 'zs', 'yb', 'jx', '', 'acs']
 蓝柱石	lj;lp vu;ei ui;ms
 蓝毒	lj;lp du;ak
 蓝毛哭	lj;lp mk;vm ku;dd
@@ -84117,7 +84117,7 @@ use_preset_vocabulary: false
 药师	yk;li ui;pf
 药师丸悦子	yk;li ui;pf wj;ki yt;hh zi;hi
 药师丸良太	yk;li ui;pf wj;ki ld;ii tl;mi
-药师兜	yk;li ui;pf db;bu
+药师兜	yk;li ui;pf db;ub
 药师寺惠	yk;li ui;pf si;gk hv;nq
 药师寺朱雀	yk;li ui;pf si;gk vu;ta qt;yu
 药师寺凉子	yk;li ui;pf si;gk ld;wg zi;hi
@@ -85150,7 +85150,7 @@ use_preset_vocabulary: false
 虾名恭范	xw;cf my;ld gs;lh fj;lk
 虾夷夜云	xw;cf yi;mb ye;zj yp;by
 虾拉拉	xw;cf la;ui la;ui
-虾掰天文社	xw;cf bl;hp tm;fm wf;vw ue;fg
+虾掰天文社	xw;cf bl;uh tm;fm wf;vw ue;fg
 虾脊兰	xw;cf ji;ww lj;ht
 虾蛄	xw;cf gu;cc
 虾饺	xw;cf jc;qa
@@ -85279,7 +85279,7 @@ use_preset_vocabulary: false
 螳螂女	th;cs lh;ci nv;bn
 螳螂娘	th;cs lh;ci nd;bi
 螳螂杀手	th;cs lh;ci ua;be ub;us
-螺子巻	lo;cq zi;hi jr;hh
+# BAD2: # BAD2: # BAD2: # BAD2: 螺子巻	lo;cq zi;hi jr;hh  acs=['cq', 'hi'] sps=['lo', 'zi', 'jr']  acs=['cq', 'hi'] sps=['lo', 'zi', 'jr', '', 'acs']  acs=['cq', 'hi'] sps=['lo', 'zi', 'jr', '', 'acs']  acs=['cq', 'hi'] sps=['lo', 'zi', 'jr', '', 'acs']
 螺旋	lo;cq xr;le
 螺旋丸	lo;cq xr;le wj;ki
 螺旋之梦	lo;cq xr;le vi;ri mg;ee
@@ -90818,7 +90818,7 @@ use_preset_vocabulary: false
 办公室捣蛋鬼	bj;sh gs;hk ui;wy dk;ux dj;tc gv;ag
 办公室发泄	bj;sh gs;hk ui;wy fa;sr xx;kl
 辞职	ci;an vi;qd
-辫子	bm;in zi;hi
+辫子	bm;ni zi;hi
 辩才天女	bm;ns cl;nt tm;fm nv;bn
 辰守伶郎	if;fc ub;wk ly;jj lh;ii
 辰己茉莉	if;fc ji;vj mo;lf li;lx
@@ -94677,7 +94677,7 @@ use_preset_vocabulary: false
 铭日记	my;zl ri;or ji;sv
 铭晴	my;zl qy;oa
 铭羊羊	my;zl yh;gy yh;gy
-铭苅冷	my;zl yi;lb lg;wj
+# BAD2: # BAD2: # BAD2: # BAD2: 铭苅冷	my;zl yi;lb lg;wj  acs=['zl', 'wj'] sps=['my', 'yi', 'lg']  acs=['zl', 'wj'] sps=['my', 'yi', 'lg', '', 'acs']  acs=['zl', 'wj'] sps=['my', 'yi', 'lg', '', 'acs']  acs=['zl', 'wj'] sps=['my', 'yi', 'lg', '', 'acs']
 铭记	my;zl ji;sv
 衔尾蛇	xm;pz wz;cv ue;cw
 铑娘	lk;zq nd;bi
@@ -98099,7 +98099,7 @@ use_preset_vocabulary: false
 双叶萤	ud;rr ye;dn yy;lw
 双螺旋	ud;rr lo;cq xr;le
 双螺旋搭档	ud;rr lo;cq xr;le da;ul dh;ey
-双螺旋辫	ud;rr lo;cq xr;le bm;in
+双螺旋辫	ud;rr lo;cq xr;le bm;ni
 双血的墓碑铭	ud;rr xt;ta de;ue mu;lo bz;mu my;zl
 双西格马大日	ud;rr xi;vx ge;es ma;nm da;md ri;or
 双角	ud;rr jc;xt
@@ -98141,7 +98141,7 @@ use_preset_vocabulary: false
 双马尾日	ud;rr ma;nm yi;cv ri;or
 双魔法臂束缚	ud;rr mo;za fa;kg bi;cd uu;xs fu;in
 双鱼座	ud;rr yu;wv zo;xj
-双麻花辫	ud;rr ma;zm hw;lj bm;in
+双麻花辫	ud;rr ma;zm hw;lj bm;ni
 双鼓	ud;rr gu;hc
 双龙	ud;rr ls;tl
 双龙卷	ud;rr ls;tl jr;hh
@@ -102150,8 +102150,8 @@ use_preset_vocabulary: false
 马尼柯钦	ma;nm ni;cv ke;ez qn;ze
 马尾	ma;nm yi;cv
 马尾别转身	ma;nm yi;cv bx;ds vr;ym uf;zs
-马尾辫	ma;nm yi;cv bm;in
-马尾辫的四十	ma;nm yi;cv bm;in de;ue si;ys ui;ns
+马尾辫	ma;nm yi;cv bm;ni
+马尾辫的四十	ma;nm yi;cv bm;ni de;ue si;ys ui;ns
 马岱	ma;nm dl;jp
 马岛战争	ma;nm dk;xv vj;yd vg;xb
 马布尔黑德	ma;nm bu;nr er;xy hz;ph de;wn
@@ -103218,7 +103218,7 @@ use_preset_vocabulary: false
 胡子	hu;cv zi;hi
 胡须	hu;cv xu;ew
 须须木真子	xu;ew xu;ew mu;em vf;nq zi;hi
-鬓角麻花辫	bn;pe jc;xt ma;zm hw;lj bm;in
+鬓角麻花辫	bn;pe jc;xt ma;zm hw;lj bm;ni
 鬣狗人	lx;pe gb;mg rf;jr
 斗光奈波	db;jd gd;mg nl;mf bo;kr
 斗和奇迹	db;jd he;xd qi;mz ji;zc
@@ -104695,7 +104695,7 @@ use_preset_vocabulary: false
 鹊桥不夜城	qt;lo qc;et bu;cb ye;zj ig;gn
 鹊桥仙广寒	qt;lo qc;et xm;jv gd;xg hj;wq
 鹊雫	qt;lo na;tf
-鵼鸟日记序	ks;eu nc;xn ri;or ji;sv xu;xi
+# BAD2: # BAD2: # BAD2: # BAD2: 鵼鸟日记序	ks;eu nc;xn ri;or ji;sv xu;xi  acs=['xn', 'or', 'sv', 'xi'] sps=['ks', 'nc', 'ri', 'ji', 'xu']  acs=['xn', 'or', 'sv', 'xi'] sps=['ks', 'nc', 'ri', 'ji', 'xu', '', 'acs']  acs=['xn', 'or', 'sv', 'xi'] sps=['ks', 'nc', 'ri', 'ji', 'xu', '', 'acs']  acs=['xn', 'or', 'sv', 'xi'] sps=['ks', 'nc', 'ri', 'ji', 'xu', '', 'acs']
 鸫娜札	ds;ry na;ba va;ea
 鸫琉璃	ds;ry lq;nb li;nz
 鸫西乡	ds;ry xi;vx xd;ix
@@ -105052,10 +105052,10 @@ use_preset_vocabulary: false
 麦克迈尼尔	ml;ah ke;cp ml;fp ni;cv er;xy
 麦克雷	ml;ah ke;cp lz;tq
 麦儿	ml;ah er;pe
-麦兜	ml;ah db;bu
-麦兜当当伴我心	ml;ah db;bu dh;yb dh;yb bj;jh wo;tu xn;hx
-麦兜故事	ml;ah db;bu gu;ch ui;fd
-麦兜响当当	ml;ah db;bu xd;dt dh;yb dh;yb
+麦兜	ml;ah db;ub
+麦兜当当伴我心	ml;ah db;ub dh;yb dh;yb bj;jh wo;tu xn;hx
+麦兜故事	ml;ah db;ub gu;ch ui;fd
+麦兜响当当	ml;ah db;ub xd;dt dh;yb dh;yb
 麦加登	ml;ah jw;sd dg;hz
 麦卓	ml;ah vo;yo
 麦可	ml;ah ke;zk
@@ -105162,15 +105162,15 @@ use_preset_vocabulary: false
 麻痹	ma;zm bi;aq
 麻痹链	ma;zm bi;aq lm;zy
 麻神	ma;zm uf;fo
-麻糬粘粘糯糯	ma;zm uu;py vj;py vj;py no;pt no;pt
+# BAD2: # BAD2: # BAD2: # BAD2: 麻糬粘粘糯糯	ma;zm uu;py vj;py vj;py no;pt no;pt  acs=['zm', 'py', 'py', 'pt', 'pt'] sps=['ma', 'uu', 'vj', 'vj', 'no', 'no']  acs=['zm', 'py', 'py', 'pt', 'pt'] sps=['ma', 'uu', 'vj', 'vj', 'no', 'no', '', 'acs']  acs=['zm', 'py', 'py', 'pt', 'pt'] sps=['ma', 'uu', 'vj', 'vj', 'no', 'no', '', 'acs']  acs=['zm', 'py', 'py', 'pt', 'pt'] sps=['ma', 'uu', 'vj', 'vj', 'no', 'no', '', 'acs']
 麻美	ma;zm mz;gm
 麻美子	ma;zm mz;gm zi;hi
 麻美学姐	ma;zm mz;gm xt;kw jx;bf
 麻耶	ma;zm ye;qt
 麻花	ma;zm hw;lj
-麻花圈辫	ma;zm hw;lj qr;rh bm;in
-麻花辫	ma;zm hw;lj bm;in
-麻花辫子	ma;zm hw;lj bm;in zi;hi
+麻花圈辫	ma;zm hw;lj qr;rh bm;ni
+麻花辫	ma;zm hw;lj bm;ni
+麻花辫子	ma;zm hw;lj bm;ni zi;hi
 麻叶绣线菊	ma;zm ye;dn xq;ix xm;if ju;ln
 麻药	ma;zm yk;li
 麻蛇	ma;zm ue;cw
@@ -107027,7 +107027,7 @@ use_preset_vocabulary: false
 咖啡拿铁的恋心	ka;ds fz;dr na;jd tx;zt de;ue lm;zc xn;hx
 北望去	bz;av wh;fv qu;gk
 饭栖莉塔	fj;qx qi;ev li;lx ta;gl
-絵空事未来	hv;ij ks;eu ui;fd wz;aw ll;ah
+# BAD2: # BAD2: # BAD2: # BAD2: 絵空事未来	hv;ij ks;eu ui;fd wz;aw ll;ah  acs=['eu', 'fd', 'aw', 'ah'] sps=['hv', 'ks', 'ui', 'wz', 'll']  acs=['eu', 'fd', 'aw', 'ah'] sps=['hv', 'ks', 'ui', 'wz', 'll', '', 'acs']  acs=['eu', 'fd', 'aw', 'ah'] sps=['hv', 'ks', 'ui', 'wz', 'll', '', 'acs']  acs=['eu', 'fd', 'aw', 'ah'] sps=['hv', 'ks', 'ui', 'wz', 'll', '', 'acs']
 布琉艾特尼克瑞特普兰奎特	bu;nr lq;nb ai;lb te;qg ni;cv ke;cp rv;nv te;qg pu;hc lj;ht kv;mg te;qg
 恋兔光	lm;zc tu;wt gd;mg
 冷水猴	lg;wj uv;ks hb;mj
@@ -107076,7 +107076,7 @@ use_preset_vocabulary: false
 柳儿	lq;eb er;pe
 野口笑子	ye;di kb;dk xc;rt zi;hi
 星空诗穗梨	xy;ol ks;eu ui;sg sv;xn li;xp
-紫苑峠一丁目	zi;sv yr;ll qw;vy yi;fi dy;ad mu;qm
+# BAD2: # BAD2: # BAD2: # BAD2: 紫苑峠一丁目	zi;sv yr;ll qw;vy yi;fi dy;ad mu;qm  acs=['sv', 'll', 'fi', 'ad', 'qm'] sps=['zi', 'yr', 'qw', 'yi', 'dy', 'mu']  acs=['sv', 'll', 'fi', 'ad', 'qm'] sps=['zi', 'yr', 'qw', 'yi', 'dy', 'mu', '', 'acs']  acs=['sv', 'll', 'fi', 'ad', 'qm'] sps=['zi', 'yr', 'qw', 'yi', 'dy', 'mu', '', 'acs']  acs=['sv', 'll', 'fi', 'ad', 'qm'] sps=['zi', 'yr', 'qw', 'yi', 'dy', 'mu', '', 'acs']
 噩魔锁链	ee;nd mo;za so;zy lm;zy
 异世界音乐节	yi;vl ui;la jx;qj yn;xy yt;by jx;lz
 胡兰兰	hu;cv lj;ht lj;ht
@@ -107090,7 +107090,7 @@ use_preset_vocabulary: false
 大雷	da;md lz;tq
 概布	gl;ei bu;nr
 海容	hl;ke rs;wh
-八重㭴剑介	ba;hb is;ld jm;ep jm;jk jx;jp
+# BAD2: # BAD2: # BAD2: # BAD2: 八重㭴剑介	ba;hb is;ld jm;ep jm;jk jx;jp  acs=['hb', 'ld', 'jk', 'jp'] sps=['ba', 'is', 'jm', 'jm', 'jx']  acs=['hb', 'ld', 'jk', 'jp'] sps=['ba', 'is', 'jm', 'jm', 'jx', '', 'acs']  acs=['hb', 'ld', 'jk', 'jp'] sps=['ba', 'is', 'jm', 'jm', 'jx', '', 'acs']  acs=['hb', 'ld', 'jk', 'jp'] sps=['ba', 'is', 'jm', 'jm', 'jx', '', 'acs']
 道恩强森	dk;ho en;rm qd;bd sf;ee
 茅山上清	mk;li uj;vs uh;yf qy;ka
 妖高	yk;bt gk;gg
@@ -107105,7 +107105,7 @@ use_preset_vocabulary: false
 深宫曲	uf;kw gs;wd qu;yq
 等级测定	dg;rg ji;ic ce;ko dy;wt
 时光胶囊	ui;ok gd;mg jc;va nh;nd
-祭𠱞子	ji;hf rj;dk zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 祭𠱞子	ji;hf rj;dk zi;hi  acs=['hf', 'hi'] sps=['ji', 'rj', 'zi']  acs=['hf', 'hi'] sps=['ji', 'rj', 'zi', '', 'acs']  acs=['hf', 'hi'] sps=['ji', 'rj', 'zi', '', 'acs']  acs=['hf', 'hi'] sps=['ji', 'rj', 'zi', '', 'acs']
 深窥梦境	uf;kw kv;eh mg;ee jy;gx
 鹿江罗奈	lu;xl jd;ku lo;yl nl;mf
 影人诺威尔	yy;og rf;jr no;sl wz;nf er;xy
@@ -107394,7 +107394,7 @@ use_preset_vocabulary: false
 超级类	ik;pp ji;ic lz;pm
 我与三原色	wo;tu yu;fa sj;ts yr;xu se;xm
 肌肉恶魔	ji;vo rb;mj ee;fc mo;za
-㭴村藏六	jm;ep cp;ek ch;ln lq;al
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴村藏六	jm;ep cp;ek ch;ln lq;al  acs=['ek', 'ln', 'al'] sps=['jm', 'cp', 'ch', 'lq']  acs=['ek', 'ln', 'al'] sps=['jm', 'cp', 'ch', 'lq', '', 'acs']  acs=['ek', 'ln', 'al'] sps=['jm', 'cp', 'ch', 'lq', '', 'acs']  acs=['ek', 'ln', 'al'] sps=['jm', 'cp', 'ch', 'lq', '', 'acs']
 浮世芝居	fu;ky ui;la vi;lr ju;cc
 虚拟小萨	xu;zc ni;uv xc;yx sa;lt
 迷途之星的舞厅	mi;pu tu;jx vi;ri xy;ol de;ue wu;el ty;xa
@@ -107452,7 +107452,7 @@ use_preset_vocabulary: false
 矢方美纪	ui;os fh;lf mz;gm ji;iv
 妮莎娜薇琳斯	ni;bc ua;lk na;ba wz;lw ln;ne si;zh
 廖铁头	lc;xz tx;zt tb;wm
-萪比	ke;lx bi;vv
+# BAD2: # BAD2: # BAD2: # BAD2: 萪比	ke;lx bi;vv  acs=['vv'] sps=['ke', 'bi']  acs=['vv'] sps=['ke', 'bi', '', 'acs']  acs=['vv'] sps=['ke', 'bi', '', 'acs']  acs=['vv'] sps=['ke', 'bi', '', 'acs']
 双色	ud;rr se;xm
 阿尼玛	aa;tz ni;cv ma;nn
 明月时光	my;ov yt;vy ui;ok gd;mg
@@ -107463,7 +107463,7 @@ use_preset_vocabulary: false
 花羽会	hw;lj yu;zv hv;jb
 换乘	hr;ux ig;xa
 席德	xi;xl de;wn
-神仛王达尔克	uf;fo to;jt wh;nw da;mu er;xy ke;cp
+# BAD2: # BAD2: # BAD2: # BAD2: 神仛王达尔克	uf;fo to;jt wh;nw da;mu er;xy ke;cp  acs=['fo', 'nw', 'mu', 'xy', 'cp'] sps=['uf', 'to', 'wh', 'da', 'er', 'ke']  acs=['fo', 'nw', 'mu', 'xy', 'cp'] sps=['uf', 'to', 'wh', 'da', 'er', 'ke', '', 'acs']  acs=['fo', 'nw', 'mu', 'xy', 'cp'] sps=['uf', 'to', 'wh', 'da', 'er', 'ke', '', 'acs']  acs=['fo', 'nw', 'mu', 'xy', 'cp'] sps=['uf', 'to', 'wh', 'da', 'er', 'ke', '', 'acs']
 臣蜘蛛	if;qc vi;co vu;ct
 伊奥尔	yi;jb ao;tm er;xy
 明天一定起得来	my;ov tm;fm yi;fi dy;wt qi;pv de;wo ll;ah
@@ -107659,7 +107659,7 @@ use_preset_vocabulary: false
 大津美凪	da;md jn;kb mz;gm vi;os
 春秋笔	ip;ai qq;xc bi;rv
 你没问题的	ni;jx mz;kr wf;ad ti;ot de;ue
-䉤根依泉	sb;rp gf;ei yi;jt qr;uk
+# BAD2: # BAD2: # BAD2: # BAD2: 䉤根依泉	sb;rp gf;ei yi;jt qr;uk  acs=['ei', 'jt', 'uk'] sps=['sb', 'gf', 'yi', 'qr']  acs=['ei', 'jt', 'uk'] sps=['sb', 'gf', 'yi', 'qr', '', 'acs']  acs=['ei', 'jt', 'uk'] sps=['sb', 'gf', 'yi', 'qr', '', 'acs']  acs=['ei', 'jt', 'uk'] sps=['sb', 'gf', 'yi', 'qr', '', 'acs']
 卡茨佩斯沃玛	ka;yf ci;lw pz;jo si;zh wo;kt ma;nn
 哥尼斯堡	ge;zz ni;cv si;zh bk;jd
 少女风	uk;yt nv;bn fg;ob
@@ -107854,7 +107854,7 @@ use_preset_vocabulary: false
 偷走你的少女心	tb;jj zb;pz ni;jx de;ue uk;yt nv;bn xn;hx
 大和武尊	da;md he;xd wu;fp zp;hy
 铃空游戏	ly;zj ks;eu yb;kl xi;rp
-祝姫	vu;fd ji;bq
+# BAD2: # BAD2: # BAD2: # BAD2: 祝姫	vu;fd ji;bq  acs=['fd'] sps=['vu', 'ji']  acs=['fd'] sps=['vu', 'ji', '', 'acs']  acs=['fd'] sps=['vu', 'ji', '', 'acs']  acs=['fd'] sps=['vu', 'ji', '', 'acs']
 厄克德娜	ee;xz ke;cp de;wn na;ba
 近卫赖忠	jn;tu wz;zf ll;xx vs;dg
 古董魔族流浪记	gu;cg ds;ll mo;za zu;le lq;kb lh;ki ji;sv
@@ -108407,7 +108407,7 @@ use_preset_vocabulary: false
 苍原千佳	ch;lj yr;xu qm;lq jw;jg
 明灯引	my;ov dg;ca yn;bg
 师伯	ui;pf bo;ju
-豹江𫚉娘	bk;mn jd;ku hs;wu nd;bi
+# BAD2: # BAD2: # BAD2: # BAD2: 豹江𫚉娘	bk;mn jd;ku hs;wu nd;bi  acs=['mn', 'ku', 'bi'] sps=['bk', 'jd', 'hs', 'nd']  acs=['mn', 'ku', 'bi'] sps=['bk', 'jd', 'hs', 'nd', '', 'acs']  acs=['mn', 'ku', 'bi'] sps=['bk', 'jd', 'hs', 'nd', '', 'acs']  acs=['mn', 'ku', 'bi'] sps=['bk', 'jd', 'hs', 'nd', '', 'acs']
 濑户桃子	ll;kx hu;mh tk;ep zi;hi
 望月悟	wh;fv yt;vy wu;hw
 三元牌	sj;ts yr;mp pl;au
@@ -108448,7 +108448,7 @@ use_preset_vocabulary: false
 天星之子	tm;fm xy;ol vi;ri zi;hi
 辰星降临之国的妮娜	if;fc xy;ol jd;th ln;pr vi;ri go;rn de;ue ni;bc na;ba
 水淹废墟中的钢琴机器人	uv;ks yj;km fz;xs xu;gz vs;dg de;ue gh;zm qn;nn ji;eo qi;dd rf;jr
-登美丘罫子	dg;hz mz;gm qq;tf gw;yg zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 登美丘罫子	dg;hz mz;gm qq;tf gw;yg zi;hi  acs=['hz', 'gm', 'tf', 'hi'] sps=['dg', 'mz', 'qq', 'gw', 'zi']  acs=['hz', 'gm', 'tf', 'hi'] sps=['dg', 'mz', 'qq', 'gw', 'zi', '', 'acs']  acs=['hz', 'gm', 'tf', 'hi'] sps=['dg', 'mz', 'qq', 'gw', 'zi', '', 'acs']  acs=['hz', 'gm', 'tf', 'hi'] sps=['dg', 'mz', 'qq', 'gw', 'zi', '', 'acs']
 爱莉安娜哈特贝尔	ai;yw li;lx an;wb na;ba ha;dj te;qg bz;ob er;xy
 童话剧	ts;id hw;sa ju;cc
 亚妮艾丝克劳蒂尔	ya;fc ni;bc ai;lb si;ii ke;cp lk;lw di;li er;xy
@@ -108507,7 +108507,7 @@ use_preset_vocabulary: false
 擅长捉弄人	uj;uz ih;pc vo;up ns;nl rf;jr
 库赖	ku;xy ll;xx
 气绝勇者与暗杀公主	qi;vq jt;ix ys;kt ve;qo yu;fa an;ox ua;be gs;hk vu;in
-総理	zs;ih li;nd
+# BAD2: # BAD2: # BAD2: # BAD2: 総理	zs;ih li;nd  acs=['nd'] sps=['zs', 'li']  acs=['nd'] sps=['zs', 'li', '', 'acs']  acs=['nd'] sps=['zs', 'li', '', 'acs']  acs=['nd'] sps=['zs', 'li', '', 'acs']
 大植然陆龟	da;md vi;en rj;vm lu;tu gv;wg
 唐婉茹	th;xb wj;bw ru;lb
 岁禾	sv;vl he;xh
@@ -108755,7 +108755,7 @@ use_preset_vocabulary: false
 暗反叛	an;ox fj;xr pj;hu
 佐仓雾	zo;jn ch;jz wu;th
 瓦陶陶	wa;rw tk;tn tk;tn
-富㭴樟叶	fu;wf jm;ep vh;ex ye;dn
+# BAD2: # BAD2: # BAD2: # BAD2: 富㭴樟叶	fu;wf jm;ep vh;ex ye;dn  acs=['wf', 'ex', 'dn'] sps=['fu', 'jm', 'vh', 'ye']  acs=['wf', 'ex', 'dn'] sps=['fu', 'jm', 'vh', 'ye', '', 'acs']  acs=['wf', 'ex', 'dn'] sps=['fu', 'jm', 'vh', 'ye', '', 'acs']  acs=['wf', 'ex', 'dn'] sps=['fu', 'jm', 'vh', 'ye', '', 'acs']
 针千钧	vf;zn qm;lq jp;zn
 曾彤	cg;hr ts;mz
 究极地缚神	jq;ek ji;ec di;ge fu;in uf;fo
@@ -108862,7 +108862,7 @@ use_preset_vocabulary: false
 佐藤伦	zo;jn tg;lv lp;jj
 香村纯子	xd;xo cp;ek ip;if zi;hi
 黑白诺艾莉	hz;ph bl;ub no;sl ai;lb li;lx
-玖玢璑	jq;nx bn;nh wu;ne
+# BAD2: # BAD2: # BAD2: # BAD2: 玖玢璑	jq;nx bn;nh wu;ne  acs=['nx', 'nh'] sps=['jq', 'bn', 'wu']  acs=['nx', 'nh'] sps=['jq', 'bn', 'wu', '', 'acs']  acs=['nx', 'nh'] sps=['jq', 'bn', 'wu', '', 'acs']  acs=['nx', 'nh'] sps=['jq', 'bn', 'wu', '', 'acs']
 木琴	mu;em qn;nn
 脱下衣服将你魅惑	to;vh xw;fy yi;ti fu;vz jd;al ni;jx mz;aa ho;pd
 图鉴书籍	tu;rh jm;pr uu;aa ji;ra
@@ -109052,7 +109052,7 @@ use_preset_vocabulary: false
 视线锁定	ui;fe xm;if so;zy dy;wt
 柚木梨沙	yb;ed mu;em li;xp ua;ky
 率真	uy;zi vf;nq
-广耳毘卖命	gd;xg er;qe pi;qv ml;na my;jd
+# BAD2: # BAD2: # BAD2: # BAD2: 广耳毘卖命	gd;xg er;qe pi;qv ml;na my;jd  acs=['xg', 'qe', 'na', 'jd'] sps=['gd', 'er', 'pi', 'ml', 'my']  acs=['xg', 'qe', 'na', 'jd'] sps=['gd', 'er', 'pi', 'ml', 'my', '', 'acs']  acs=['xg', 'qe', 'na', 'jd'] sps=['gd', 'er', 'pi', 'ml', 'my', '', 'acs']  acs=['xg', 'qe', 'na', 'jd'] sps=['gd', 'er', 'pi', 'ml', 'my', '', 'acs']
 超越吧	ik;pp yt;pn ba;dm
 对话到此为止	dv;rk hw;sa dk;yp ci;sv wz;is vi;si
 不如现在幻作为风吧	bu;cb ru;bd xm;ne zl;ng hr;ia zo;jw wz;is fg;ob ba;dm
@@ -109072,7 +109072,7 @@ use_preset_vocabulary: false
 黑与白的怪物	hz;ph yu;fa bl;ub de;ue gy;hr wu;qn
 青之眼的威光	qy;av vi;ri yj;qi de;ue wz;nf gd;mg
 川端快彰	ir;oc dr;iv ky;hn vh;xn
-䉤根步美	sb;rp gf;ei bu;ss mz;gm
+# BAD2: # BAD2: # BAD2: # BAD2: 䉤根步美	sb;rp gf;ei bu;ss mz;gm  acs=['ei', 'ss', 'gm'] sps=['sb', 'gf', 'bu', 'mz']  acs=['ei', 'ss', 'gm'] sps=['sb', 'gf', 'bu', 'mz', '', 'acs']  acs=['ei', 'ss', 'gm'] sps=['sb', 'gf', 'bu', 'mz', '', 'acs']  acs=['ei', 'ss', 'gm'] sps=['sb', 'gf', 'bu', 'mz', '', 'acs']
 骄阳	jc;nt yh;to
 恋爱的	lm;zc ai;yw de;ue
 迷失驱动器	mi;pu ui;th qu;nn ds;bs qi;dd
@@ -109098,7 +109098,7 @@ use_preset_vocabulary: false
 蔓漠莉	mj;lo mo;kl li;lx
 拉夫维奇	la;ui fu;hf wz;iu qi;mz
 平行天际	py;eh xy;px tm;fm ji;tf
-潮騒	ik;kn sk;nr
+# BAD2: # BAD2: # BAD2: # BAD2: 潮騒	ik;kn sk;nr  acs=['kn'] sps=['ik', 'sk']  acs=['kn'] sps=['ik', 'sk', '', 'acs']  acs=['kn'] sps=['ik', 'sk', '', 'acs']  acs=['kn'] sps=['ik', 'sk', '', 'acs']
 徐燕宜	xu;wj yj;ld yi;wf
 摇滚狂狼	yk;uy gp;kt kd;mn lh;mi
 现身	xm;ne uf;zs
@@ -109143,7 +109143,7 @@ use_preset_vocabulary: false
 七色堇	qi;rq se;xm jn;ld
 地球啊呜啊呜	di;ge qq;nf aa;dt wu;dx aa;dt wu;dx
 是那片蓝天的错	ui;ot na;au pm;ap lj;lp tm;fm de;ue co;zl
-枌芸	ff;eh yp;lb
+# BAD2: # BAD2: # BAD2: # BAD2: 枌芸	ff;eh yp;lb  acs=['lb'] sps=['ff', 'yp']  acs=['lb'] sps=['ff', 'yp', '', 'acs']  acs=['lb'] sps=['ff', 'yp', '', 'acs']  acs=['lb'] sps=['ff', 'yp', '', 'acs']
 恐啡肽骇龙音速	ks;uo fz;dr tl;vm hl;nk ls;tl yn;xy su;xu
 眠眠饭店	mm;qd mm;qd fj;qx dm;xy
 柴邸司	il;sv di;bi si;af
@@ -109176,7 +109176,7 @@ use_preset_vocabulary: false
 格兰吉尼奥尔	ge;es lj;ht ji;gd ni;cv ao;tm er;xy
 一龠	yi;fi yt;jd
 雅克豪拉	ya;lu ke;cp hk;gj la;ui
-林鵙鹟	ln;ee ju;ox wg;hk
+# BAD2: # BAD2: # BAD2: # BAD2: 林鵙鹟	ln;ee ju;ox wg;hk  acs=['ee', 'hk'] sps=['ln', 'ju', 'wg']  acs=['ee', 'hk'] sps=['ln', 'ju', 'wg', '', 'acs']  acs=['ee', 'hk'] sps=['ln', 'ju', 'wg', '', 'acs']  acs=['ee', 'hk'] sps=['ln', 'ju', 'wg', '', 'acs']
 伊莉娜克洛克沃克	yi;jb li;lx na;ba ke;cp lo;ks ke;cp wo;kt ke;cp
 宇宙刑事卡邦	yu;wf vb;wd xy;fl ui;fd ka;yf bh;at
 恶魔泰菲	ee;fc mo;za tl;ai fz;lr
@@ -109223,7 +109223,7 @@ use_preset_vocabulary: false
 乐意效劳	le;by yi;xh xc;ab lk;lw
 萨曼莎马克西斯	sa;lt mj;oy ua;lk ma;nm ke;cp xi;vx si;zh
 田村僚佑	tm;qt cp;ek lc;jm yb;jn
-㭴村早苗	jm;ep cp;ek zk;on mc;lq
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴村早苗	jm;ep cp;ek zk;on mc;lq  acs=['ek', 'on', 'lq'] sps=['jm', 'cp', 'zk', 'mc']  acs=['ek', 'on', 'lq'] sps=['jm', 'cp', 'zk', 'mc', '', 'acs']  acs=['ek', 'on', 'lq'] sps=['jm', 'cp', 'zk', 'mc', '', 'acs']  acs=['ek', 'on', 'lq'] sps=['jm', 'cp', 'zk', 'mc', '', 'acs']
 破碎之神	po;mr sv;mz vi;ri uf;fo
 伊利亚彼得罗夫	yi;jb li;xp ya;fc bi;wr de;wo lo;yl fu;hf
 春藤佳奈	ip;ai tg;lv jw;jg nl;mf
@@ -109319,7 +109319,7 @@ use_preset_vocabulary: false
 错位巡礼	co;zl wz;ji xp;ou li;fa
 收集狂	ub;ih ji;ue kd;mn
 樱小路茜	yy;eo xc;yx lu;ps qm;lv
-斉藤朱夏	qi;qq tg;lv vu;ta xw;fo
+# BAD2: # BAD2: # BAD2: # BAD2: 斉藤朱夏	qi;qq tg;lv vu;ta xw;fo  acs=['lv', 'ta', 'fo'] sps=['qi', 'tg', 'vu', 'xw']  acs=['lv', 'ta', 'fo'] sps=['qi', 'tg', 'vu', 'xw', '', 'acs']  acs=['lv', 'ta', 'fo'] sps=['qi', 'tg', 'vu', 'xw', '', 'acs']  acs=['lv', 'ta', 'fo'] sps=['qi', 'tg', 'vu', 'xw', '', 'acs']
 侵蚀之剑	qn;jb ui;qc vi;ri jm;jk
 东方心之解束	ds;ry fh;lf xn;hx vi;ri jx;xt uu;xs
 乙己壬庚	yi;ai ji;vj rf;tg gg;xb
@@ -109438,7 +109438,7 @@ use_preset_vocabulary: false
 丸子乐	wj;ki zi;hi le;by
 乌诏葬歌	wu;xu vk;sp zh;lg ge;zz
 芮克	rv;lm ke;cp
-㭴尾奈央	jm;ep wz;cv nl;mf yh;mm
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴尾奈央	jm;ep wz;cv nl;mf yh;mm  acs=['cv', 'mf', 'mm'] sps=['jm', 'wz', 'nl', 'yh']  acs=['cv', 'mf', 'mm'] sps=['jm', 'wz', 'nl', 'yh', '', 'acs']  acs=['cv', 'mf', 'mm'] sps=['jm', 'wz', 'nl', 'yh', '', 'acs']  acs=['cv', 'mf', 'mm'] sps=['jm', 'wz', 'nl', 'yh', '', 'acs']
 时运天神诺亚	ui;ok yp;bu tm;fm uf;fo no;sl ya;fc
 百濑帆南	bl;fu ll;kx fj;ro nj;nm
 讨厌过年	tk;sk yj;xm go;ku nm;ev
@@ -109701,7 +109701,7 @@ use_preset_vocabulary: false
 布罗迪达德利	bu;nr lo;yl di;du da;mu de;wn li;xp
 请不要忘记渐渐消失的我	qy;sa bu;cb yk;vb wh;fh ji;sv jm;ky jm;ky xc;ky ui;th de;ue wo;tu
 晴雪	qy;oa xt;tb
-东亰舞踏	ds;ry jy;zo wu;el ta;pk
+# BAD2: # BAD2: # BAD2: # BAD2: 东亰舞踏	ds;ry jy;zo wu;el ta;pk  acs=['ry', 'el', 'pk'] sps=['ds', 'jy', 'wu', 'ta']  acs=['ry', 'el', 'pk'] sps=['ds', 'jy', 'wu', 'ta', '', 'acs']  acs=['ry', 'el', 'pk'] sps=['ds', 'jy', 'wu', 'ta', '', 'acs']  acs=['ry', 'el', 'pk'] sps=['ds', 'jy', 'wu', 'ta', '', 'acs']
 主题歌	vu;in ti;ot ge;zz
 梦与现实	mg;ee yu;fa xm;ne ui;ww
 皋月蕾昂	gk;um yt;vy lz;lt ah;ob
@@ -109729,7 +109729,7 @@ use_preset_vocabulary: false
 花雨纷飞如你残留	hw;lj yu;tv ff;ih fz;cf ru;bd ni;jx cj;gf lq;bq
 吉宪	ji;gd xm;wq
 在梦中	zl;ng mg;ee vs;dg
-独攀	du;mc pj;bb
+独攀	du;mc pj;eb
 转角遇到爱	vr;ym jc;xt yu;qv dk;yp ai;yw
 全世界陷入恋爱的夜晚	qr;jn ui;la jx;qj xm;tx ru;ju lm;zc ai;yw de;ue ye;zj wj;ow
 箱象	xd;re xd;wx
@@ -110113,7 +110113,7 @@ use_preset_vocabulary: false
 流行的冰淇淋	lq;kb xy;px de;ue by;wk qi;kz ln;ke
 雪蜕	xt;tb tv;ch
 虎鼠	hu;zh uu;ps
-帯化	dl;lw hw;jv
+# BAD2: # BAD2: # BAD2: # BAD2: 帯化	dl;lw hw;jv  acs=['jv'] sps=['dl', 'hw']  acs=['jv'] sps=['dl', 'hw', '', 'acs']  acs=['jv'] sps=['dl', 'hw', '', 'acs']  acs=['jv'] sps=['dl', 'hw', '', 'acs']
 初始的枪声	iu;tp ui;bk de;ue qd;ej ug;gc
 阿洛伊斯	aa;tz lo;ks yi;jb si;zh
 夏洛特斯可波夫斯加	xw;fo lo;ks te;qg si;zh ke;zk bo;kr fu;hf si;zh jw;sd
@@ -110417,7 +110417,7 @@ use_preset_vocabulary: false
 黑江百合子	hz;ph jd;ku bl;fu he;jd zi;hi
 超限疾驰	ik;pp xm;ti ji;ao ii;ne
 玫诗缇	mz;nh ui;sg ti;io
-怜罠卿	lm;hj mn;yd qy;bi
+# BAD2: # BAD2: # BAD2: # BAD2: 怜罠卿	lm;hj mn;yd qy;bi  acs=['hj', 'bi'] sps=['lm', 'mn', 'qy']  acs=['hj', 'bi'] sps=['lm', 'mn', 'qy', '', 'acs']  acs=['hj', 'bi'] sps=['lm', 'mn', 'qy', '', 'acs']  acs=['hj', 'bi'] sps=['lm', 'mn', 'qy', '', 'acs']
 旅途的路标	lv;le tu;jx de;ue lu;ps bc;ef
 铃城真奈	ly;zj ig;gn vf;nq nl;mf
 上影元竖屏动画	uh;yf yy;og yr;mp uu;pr py;ch ds;bs hw;fq
@@ -110717,7 +110717,7 @@ use_preset_vocabulary: false
 保龄球少女	bk;jd ly;lj qq;nf uk;yt nv;bn
 世界锦标赛	ui;la jx;qj jn;zu bc;ef sl;wq
 死神笔记	si;gv uf;fo bi;rv ji;sv
-粂结菜	vl;xi jx;ig cl;ly
+# BAD2: # BAD2: # BAD2: # BAD2: 粂结菜	vl;xi jx;ig cl;ly  acs=['ig', 'ly'] sps=['vl', 'jx', 'cl']  acs=['ig', 'ly'] sps=['vl', 'jx', 'cl', '', 'acs']  acs=['ig', 'ly'] sps=['vl', 'jx', 'cl', '', 'acs']  acs=['ig', 'ly'] sps=['vl', 'jx', 'cl', '', 'acs']
 连接梦境的雨	lm;yu jx;ui mg;ee jy;gx de;ue yu;tv
 阿莱娜	aa;tz ll;la na;ba
 毒衣千奈美	du;ak yi;ti qm;lq nl;mf mz;gm
@@ -110742,7 +110742,7 @@ use_preset_vocabulary: false
 高崎杜鹃	gk;gg qi;vm du;eg jr;dv
 先岛光	xm;qp dk;xv gd;mg
 银河争锋	yn;zi he;kz vg;xb fg;zh
-四十路峠	si;ys ui;ns lu;ps qw;vy
+# BAD2: # BAD2: # BAD2: # BAD2: 四十路峠	si;ys ui;ns lu;ps qw;vy  acs=['ys', 'ns', 'ps'] sps=['si', 'ui', 'lu', 'qw']  acs=['ys', 'ns', 'ps'] sps=['si', 'ui', 'lu', 'qw', '', 'acs']  acs=['ys', 'ns', 'ps'] sps=['si', 'ui', 'lu', 'qw', '', 'acs']  acs=['ys', 'ns', 'ps'] sps=['si', 'ui', 'lu', 'qw', '', 'acs']
 蓝色保护伞	lj;lp se;xm bk;jd hu;um sj;jh
 樱木花奈	yy;eo mu;em hw;lj nl;mf
 高速公路倒车指南	gk;gg su;xu gs;hk lu;ps dk;jy ie;yc vi;uv nj;nm
@@ -110816,7 +110816,7 @@ use_preset_vocabulary: false
 一起唱	yi;fi qi;pv ih;do
 奥菲丝	ao;tm fz;lr si;ii
 永冈智佳	ys;ik gh;mb vi;od jw;jg
-金𩾇城	jn;zj hu;wz ig;gn
+# BAD2: # BAD2: # BAD2: # BAD2: 金𩾇城	jn;zj hu;wz ig;gn  acs=['zj', 'gn'] sps=['jn', 'hu', 'ig']  acs=['zj', 'gn'] sps=['jn', 'hu', 'ig', '', 'acs']  acs=['zj', 'gn'] sps=['jn', 'hu', 'ig', '', 'acs']  acs=['zj', 'gn'] sps=['jn', 'hu', 'ig', '', 'acs']
 恐啡肽骇龙领域	ks;uo fz;dr tl;vm hl;nk ls;tl ly;jk yu;gp
 单色身份	dj;hq se;xm uf;zs ff;jh
 大爆炸之星	da;md bk;co va;cw vi;ri xy;ol
@@ -110873,7 +110873,7 @@ use_preset_vocabulary: false
 赛宁	sl;wq ny;wa
 拘束少女	ju;ug uu;xs uk;yt nv;bn
 见回组	jm;ej hv;rd zu;if
-脳天	nk;vk tm;fm
+# BAD2: # BAD2: # BAD2: # BAD2: 脳天	nk;vk tm;fm  acs=['fm'] sps=['nk', 'tm']  acs=['fm'] sps=['nk', 'tm', '', 'acs']  acs=['fm'] sps=['nk', 'tm', '', 'acs']  acs=['fm'] sps=['nk', 'tm', '', 'acs']
 新圣域	xn;ie ug;rg yu;gp
 王耀祖	wh;nw yk;mz zu;ff
 落雷兽	lo;lk lz;tq ub;hq
@@ -110924,7 +110924,7 @@ use_preset_vocabulary: false
 梅捷缇克缇	mz;ee jx;uf ti;io ke;cp ti;io
 火狐狸	ho;ch hu;my li;md
 空中城市	ks;eu vs;dg ig;gn ui;zr
-㭴井笙人	jm;ep jy;qj ug;rl rf;jr
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴井笙人	jm;ep jy;qj ug;rl rf;jr  acs=['qj', 'rl', 'jr'] sps=['jm', 'jy', 'ug', 'rf']  acs=['qj', 'rl', 'jr'] sps=['jm', 'jy', 'ug', 'rf', '', 'acs']  acs=['qj', 'rl', 'jr'] sps=['jm', 'jy', 'ug', 'rf', '', 'acs']  acs=['qj', 'rl', 'jr'] sps=['jm', 'jy', 'ug', 'rf', '', 'acs']
 橘芽依	ju;ei ya;ll yi;jt
 烙印之教导法则	lk;cs yn;bf vi;ri jc;qh dk;vk fa;kg ze;op
 本间如烟	bf;ef jm;ao ru;bd yj;cr
@@ -110970,7 +110970,7 @@ use_preset_vocabulary: false
 哀歌	ai;td ge;zz
 元海	yr;mp hl;ke
 异象回声	yi;vl xd;wx hv;rd ug;gc
-八重㭴雫	ba;hb is;ld jm;ep na;tf
+# BAD2: # BAD2: # BAD2: # BAD2: 八重㭴雫	ba;hb is;ld jm;ep na;tf  acs=['hb', 'ld', 'tf'] sps=['ba', 'is', 'jm', 'na']  acs=['hb', 'ld', 'tf'] sps=['ba', 'is', 'jm', 'na', '', 'acs']  acs=['hb', 'ld', 'tf'] sps=['ba', 'is', 'jm', 'na', '', 'acs']  acs=['hb', 'ld', 'tf'] sps=['ba', 'is', 'jm', 'na', '', 'acs']
 梅尔菲	mz;ee er;xy fz;lr
 地府	di;ge fu;xj
 堆堆袜	dv;gu dv;gu wa;tf
@@ -110981,7 +110981,7 @@ use_preset_vocabulary: false
 想要触碰青野君所以我想死	xd;eq yk;vb iu;xt pg;mh qy;av ye;di jp;bt so;mt yi;vj wo;tu xd;eq si;gv
 彩星利维坦	cl;ye xy;ol li;xp wz;iu tj;go
 不良状态	bu;cb ld;ii vd;am tl;mi
-咲良筿	xc;dh ld;ii xc;rh
+# BAD2: # BAD2: # BAD2: # BAD2: 咲良筿	xc;dh ld;ii xc;rh  acs=['dh', 'ii'] sps=['xc', 'ld', 'xc']  acs=['dh', 'ii'] sps=['xc', 'ld', 'xc', '', 'acs']  acs=['dh', 'ii'] sps=['xc', 'ld', 'xc', '', 'acs']  acs=['dh', 'ii'] sps=['xc', 'ld', 'xc', '', 'acs']
 大岛四叶草	da;md dk;xv si;ys ye;dn ck;lo
 菲泽斯的副歌	fz;lr ze;kr si;zh de;ue fu;fd ge;zz
 牢大	lk;wq da;md
@@ -111008,7 +111008,7 @@ use_preset_vocabulary: false
 丝塔夏	si;ii ta;gl xw;fo
 童话动物	ts;id hw;sa ds;bs wu;qn
 绿妙莹	lv;ib mc;by yy;lw
-大冒険	da;md mk;oq xm;tj
+# BAD2: # BAD2: # BAD2: # BAD2: 大冒険	da;md mk;oq xm;tj  acs=['md', 'oq'] sps=['da', 'mk', 'xm']  acs=['md', 'oq'] sps=['da', 'mk', 'xm', '', 'acs']  acs=['md', 'oq'] sps=['da', 'mk', 'xm', '', 'acs']  acs=['md', 'oq'] sps=['da', 'mk', 'xm', '', 'acs']
 超人栗瑞明	ik;pp rf;jr li;ve rv;nv my;ov
 盗火行者	dk;we ho;ch xy;px ve;qo
 夏与海与失恋歌	xw;fo yu;fa hl;ke yu;fa ui;th lm;zc ge;zz
@@ -111132,7 +111132,7 @@ use_preset_vocabulary: false
 哈日查盖	ha;dj ri;or ia;eo gl;ga
 奈月	nl;mf yt;vy
 直到凌晨也无法安眠	vi;nq dk;yp ly;wg if;of ye;ey wu;du fa;kg an;wb mm;qd
-戦闘	vj;kq db;az
+# BAD2: # BAD2: # BAD2: # BAD2: 戦闘	vj;kq db;az  acs=[] sps=['vj', 'db']  acs=[] sps=['vj', 'db', '', 'acs']  acs=[] sps=['vj', 'db', '', 'acs']  acs=[] sps=['vj', 'db', '', 'acs']
 空心戏偶	ks;eu xn;hx xi;rp ou;jq
 藤沢柚子	tg;lv ze;kc yb;ed zi;hi
 白雪公主映照者	bl;ub xt;tb gs;hk vu;in yy;om vk;op ve;qo
@@ -111257,7 +111257,7 @@ use_preset_vocabulary: false
 赤月回旋曲	ii;gc yt;vy hv;rd xr;le qu;yq
 沉没自杀	if;kw mo;kr zi;oi ua;be
 米雪儿	mi;pm xt;tb er;pe
-灿然燃焼	cj;cv rj;vm rj;cv uk;cn
+# BAD2: # BAD2: # BAD2: # BAD2: 灿然燃焼	cj;cv rj;vm rj;cv uk;cn  acs=['cv', 'vm', 'cv'] sps=['cj', 'rj', 'rj', 'uk']  acs=['cv', 'vm', 'cv'] sps=['cj', 'rj', 'rj', 'uk', '', 'acs']  acs=['cv', 'vm', 'cv'] sps=['cj', 'rj', 'rj', 'uk', '', 'acs']  acs=['cv', 'vm', 'cv'] sps=['cj', 'rj', 'rj', 'uk', '', 'acs']
 梅黄天琛	mz;ee hd;nh tm;fm if;nw
 双子菜园	ud;rr zi;hi cl;ly yr;rm
 高峰莲夜	gk;gg fg;vh lm;ly ye;zj
@@ -111269,7 +111269,7 @@ use_preset_vocabulary: false
 响咲莉欧娜	xd;dt xc;dh li;lx ou;nb na;ba
 猫村春香	mk;ml cp;ek ip;ai xd;xo
 哈尔福德	ha;dj er;xy fu;ff de;wn
-水筿旬	uv;ks xc;rh xp;no
+# BAD2: # BAD2: # BAD2: # BAD2: 水筿旬	uv;ks xc;rh xp;no  acs=['ks', 'no'] sps=['uv', 'xc', 'xp']  acs=['ks', 'no'] sps=['uv', 'xc', 'xp', '', 'acs']  acs=['ks', 'no'] sps=['uv', 'xc', 'xp', '', 'acs']  acs=['ks', 'no'] sps=['uv', 'xc', 'xp', '', 'acs']
 龙女仆休息	ls;tl nv;bn pu;jy xq;je xi;oh
 潜水花	qm;kh uv;ks hw;lj
 想摆脱公主教育的我	xd;eq bl;uy to;vh gs;hk vu;in jc;qh yu;bv de;ue wo;tu
@@ -111376,7 +111376,7 @@ use_preset_vocabulary: false
 疯狂嘉年华	fg;ao kd;mn jw;hs nm;ev hw;jv
 机械装置作响之夜	ji;eo xx;ep vd;ag vi;yn zo;jw xd;dt vi;ri ye;zj
 去梦幻岛	qu;gk mg;ee hr;ia dk;xv
-非実在中高年	fz;rf ui;wa zl;ng vs;dg gk;gg nm;ev
+# BAD2: # BAD2: # BAD2: # BAD2: 非実在中高年	fz;rf ui;wa zl;ng vs;dg gk;gg nm;ev  acs=['rf', 'ng', 'dg', 'gg', 'ev'] sps=['fz', 'ui', 'zl', 'vs', 'gk', 'nm']  acs=['rf', 'ng', 'dg', 'gg', 'ev'] sps=['fz', 'ui', 'zl', 'vs', 'gk', 'nm', '', 'acs']  acs=['rf', 'ng', 'dg', 'gg', 'ev'] sps=['fz', 'ui', 'zl', 'vs', 'gk', 'nm', '', 'acs']  acs=['rf', 'ng', 'dg', 'gg', 'ev'] sps=['fz', 'ui', 'zl', 'vs', 'gk', 'nm', '', 'acs']
 念咎	nm;ja jq;hy
 鳍游龙	qi;wq yb;kl ls;tl
 维普蕾	wz;iu pu;hc lz;lt
@@ -111436,7 +111436,7 @@ use_preset_vocabulary: false
 警员	jy;lg yr;do
 跨越黑夜	kw;pm yt;pn hz;ph ye;zj
 雷电兽	lz;tq dm;oa ub;hq
-章㭴公寓	vh;xn jm;ep gs;hk yu;wq
+# BAD2: # BAD2: # BAD2: # BAD2: 章㭴公寓	vh;xn jm;ep gs;hk yu;wq  acs=['xn', 'hk', 'wq'] sps=['vh', 'jm', 'gs', 'yu']  acs=['xn', 'hk', 'wq'] sps=['vh', 'jm', 'gs', 'yu', '', 'acs']  acs=['xn', 'hk', 'wq'] sps=['vh', 'jm', 'gs', 'yu', '', 'acs']  acs=['xn', 'hk', 'wq'] sps=['vh', 'jm', 'gs', 'yu', '', 'acs']
 造名梗	zk;qd my;ld gg;ef
 玛露西尔多纳托	ma;nn lu;tp xi;vx er;xy do;ll na;im to;ut
 类魂游戏	lz;pm hp;ba yb;kl xi;rp
@@ -111707,7 +111707,7 @@ use_preset_vocabulary: false
 枫叶国	fg;eo ye;dn go;rn
 笨蛋妹妹	bf;re dj;tc mz;ba mz;ba
 阿玛迪乌斯	aa;tz ma;nn di;du wu;xu si;zh
-㭴春告	jm;ep ip;ai gk;qd
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴春告	jm;ep ip;ai gk;qd  acs=['ai', 'qd'] sps=['jm', 'ip', 'gk']  acs=['ai', 'qd'] sps=['jm', 'ip', 'gk', '', 'acs']  acs=['ai', 'qd'] sps=['jm', 'ip', 'gk', '', 'acs']  acs=['ai', 'qd'] sps=['jm', 'ip', 'gk', '', 'acs']
 幻棱	hr;ia lg;eg
 黑濑航平	hz;ph ll;kx hh;iz py;eh
 纸盒子	vi;ib he;jd zi;hi
@@ -111772,11 +111772,11 @@ use_preset_vocabulary: false
 槐天裴	hy;ea tm;fm pz;rt
 三波春香	sj;ts bo;kr ip;ai xd;xo
 拉郎	la;ui lh;ii
-施荣埈	ui;le rs;lw jp;gk
+# BAD2: # BAD2: # BAD2: # BAD2: 施荣埈	ui;le rs;lw jp;gk  acs=['le', 'lw'] sps=['ui', 'rs', 'jp']  acs=['le', 'lw'] sps=['ui', 'rs', 'jp', '', 'acs']  acs=['le', 'lw'] sps=['ui', 'rs', 'jp', '', 'acs']  acs=['le', 'lw'] sps=['ui', 'rs', 'jp', '', 'acs']
 千岁鹫介	qm;lq sv;vl jq;gy jx;jp
 失去的三十年	ui;th qu;gk de;ue sj;ts ui;ns nm;ev
 早安大森林	zk;on an;wb da;md sf;ee ln;ee
-㞸亗	sv;vc sv;vm
+# BAD2: # BAD2: # BAD2: # BAD2: 㞸亗	sv;vc sv;vm  acs=[] sps=['sv', 'sv']  acs=[] sps=['sv', 'sv', '', 'acs']  acs=[] sps=['sv', 'sv', '', 'acs']  acs=[] sps=['sv', 'sv', '', 'acs']
 陈杰	if;tr jx;ec
 棋盘游戏人生	qi;ez pj;ia yb;kl xi;rp rf;jr ug;ls
 青泯邑	qy;av mn;kd yi;dm
@@ -111808,7 +111808,7 @@ use_preset_vocabulary: false
 恐惧爪特赖希哈忒	ks;uo ju;hq vk;ya te;qg ll;xx xi;bn ha;dj te;ph
 弃神	qi;bl uf;fo
 池上茜	ii;ke uh;yf qm;lv
-不会飞的蝴蝶与天空之𩾇	bu;cb hv;jb fz;cf de;ue hu;cc dx;cl yu;fa tm;fm ks;eu vi;ri hu;wz
+# BAD2: # BAD2: # BAD2: # BAD2: 不会飞的蝴蝶与天空之𩾇	bu;cb hv;jb fz;cf de;ue hu;cc dx;cl yu;fa tm;fm ks;eu vi;ri hu;wz  acs=['cb', 'jb', 'cf', 'un', 'cc', 'cl', 'fa', 'fm', 'eu', 'ri'] sps=['bu', 'hv', 'fz', 'de', 'hu', 'dx', 'yu', 'tm', 'ks', 'vi', 'hu']  acs=['cb', 'jb', 'cf', 'un', 'cc', 'cl', 'fa', 'fm', 'eu', 'ri'] sps=['bu', 'hv', 'fz', 'de', 'hu', 'dx', 'yu', 'tm', 'ks', 'vi', 'hu', '', 'acs']  acs=['cb', 'jb', 'cf', 'ue', 'cc', 'cl', 'fa', 'fm', 'eu', 'ri'] sps=['bu', 'hv', 'fz', 'de', 'hu', 'dx', 'yu', 'tm', 'ks', 'vi', 'hu', '', 'acs']  acs=['cb', 'jb', 'cf', 'ue', 'cc', 'cl', 'fa', 'fm', 'eu', 'ri'] sps=['bu', 'hv', 'fz', 'de', 'hu', 'dx', 'yu', 'tm', 'ks', 'vi', 'hu', '', 'acs']
 乡下大叔成为剑圣	xd;ix xw;fy da;md uu;yf ig;na wz;is jm;jk ug;rg
 画上句号	hw;fq uh;yf ju;gj hk;df
 看我不给你整的头冒金星	kj;uq wo;tu bu;cb gz;ij ni;jx vg;xh de;ue tb;wm mk;oq jn;zj xy;ol
@@ -111869,7 +111869,7 @@ use_preset_vocabulary: false
 柑橘杀手	gj;ez ju;ei ua;be ub;us
 股间强打	gu;vr jm;ao qd;bd da;ua
 罗宾汉泰菲	lo;yl bn;wt hj;kr tl;ai fz;lr
-喷射𫚉鱼	pf;dn ue;zk hs;wu yu;wv
+# BAD2: # BAD2: # BAD2: # BAD2: 喷射𫚉鱼	pf;dn ue;zk hs;wu yu;wv  acs=['dn', 'zk', 'wv'] sps=['pf', 'ue', 'hs', 'yu']  acs=['dn', 'zk', 'wv'] sps=['pf', 'ue', 'hs', 'yu', '', 'acs']  acs=['dn', 'zk', 'wv'] sps=['pf', 'ue', 'hs', 'yu', '', 'acs']  acs=['dn', 'zk', 'wv'] sps=['pf', 'ue', 'hs', 'yu', '', 'acs']
 花瓣们的游行	hw;lj bj;ny mf;ja de;ue yb;kl xy;px
 机械之声	ji;eo xx;ep vi;ri ug;gc
 甜风的报春花	tm;az fg;ob de;ue bk;uz ip;ai hw;lj
@@ -112017,7 +112017,7 @@ use_preset_vocabulary: false
 马本在	ma;nm bf;ef zl;ng
 香织的主题曲	xd;xo vi;id de;ue vu;in ti;ot qu;yq
 一夜爱	yi;fi ye;zj ai;yw
-深渊的电击𫚉	uf;kw yr;kp de;ue dm;oa ji;um hs;wu
+# BAD2: # BAD2: # BAD2: # BAD2: 深渊的电击𫚉	uf;kw yr;kp de;ue dm;oa ji;um hs;wu  acs=['kw', 'kp', 'un', 'oa', 'um'] sps=['uf', 'yr', 'de', 'dm', 'ji', 'hs']  acs=['kw', 'kp', 'un', 'oa', 'um'] sps=['uf', 'yr', 'de', 'dm', 'ji', 'hs', '', 'acs']  acs=['kw', 'kp', 'ue', 'oa', 'um'] sps=['uf', 'yr', 'de', 'dm', 'ji', 'hs', '', 'acs']  acs=['kw', 'kp', 'ue', 'oa', 'um'] sps=['uf', 'yr', 'de', 'dm', 'ji', 'hs', '', 'acs']
 沙哈塔的遇难日	ua;ky ha;dj ta;gl de;ue yu;qv nj;ru ri;or
 亚修多蓝	ya;fc xq;jg do;ll lj;lp
 怜也	lm;hj ye;ey
@@ -112029,7 +112029,7 @@ use_preset_vocabulary: false
 治愈天堂	vi;kk yu;jv tm;fm th;sg
 双铃莱特	ud;rr ly;zj ll;la te;qg
 空牙团	ks;eu ya;ly tr;rn
-轮転回廊	lp;yj vr;yb hv;rd lh;xi
+# BAD2: # BAD2: # BAD2: # BAD2: 轮転回廊	lp;yj vr;yb hv;rd lh;xi  acs=['yj', 'rd', 'xi'] sps=['lp', 'vr', 'hv', 'lh']  acs=['yj', 'rd', 'xi'] sps=['lp', 'vr', 'hv', 'lh', '', 'acs']  acs=['yj', 'rd', 'xi'] sps=['lp', 'vr', 'hv', 'lh', '', 'acs']  acs=['yj', 'rd', 'xi'] sps=['lp', 'vr', 'hv', 'lh', '', 'acs']
 浮生为卿歌	fu;ky ug;ls wz;is qy;bi ge;zz
 革命道中	ge;tg my;jd dk;ho vs;dg
 羽柴昌平	yu;zv il;sv ih;oo py;eh
@@ -112203,7 +112203,7 @@ use_preset_vocabulary: false
 东方锦上京	ds;ry fh;lf jn;zu uh;yf jy;gy
 贺阳燐羽	he;sd yh;to ln;cp yu;zv
 记忆缝线	ji;sv yi;ha fg;ih xm;if
-筿仓	xc;rh ch;jz
+# BAD2: # BAD2: # BAD2: # BAD2: 筿仓	xc;rh ch;jz  acs=['jz'] sps=['xc', 'ch']  acs=['jz'] sps=['xc', 'ch', '', 'acs']  acs=['jz'] sps=['xc', 'ch', '', 'acs']  acs=['jz'] sps=['xc', 'ch', '', 'acs']
 爱娜萨哈林	ai;yw na;ba sa;lt ha;dj ln;ee
 居理阿斯	ju;cc li;nd aa;tz si;zh
 抓住迷路的少女	vw;uy vu;ji mi;pu lu;ps de;ue uk;yt nv;bn
@@ -112303,7 +112303,7 @@ use_preset_vocabulary: false
 广西科目三	gd;xg xi;vx ke;xj mu;qm sj;ts
 亚洲黑熊	ya;fc vb;ko hz;ph xs;kv
 雏桃	iu;xb tk;ep
-鍜治洸太朗	xw;zc vi;kk gd;km tl;mi lh;ii
+# BAD2: # BAD2: # BAD2: # BAD2: 鍜治洸太朗	xw;zc vi;kk gd;km tl;mi lh;ii  acs=['kk', 'km', 'mi', 'ii'] sps=['xw', 'vi', 'gd', 'tl', 'lh']  acs=['kk', 'km', 'mi', 'ii'] sps=['xw', 'vi', 'gd', 'tl', 'lh', '', 'acs']  acs=['kk', 'km', 'mi', 'ii'] sps=['xw', 'vi', 'gd', 'tl', 'lh', '', 'acs']  acs=['kk', 'km', 'mi', 'ii'] sps=['xw', 'vi', 'gd', 'tl', 'lh', '', 'acs']
 玛利亚德安洁莉斯	ma;nn li;xp ya;fc de;wn an;wb jx;kg li;lx si;zh
 跃迁	yt;pt qm;lu
 生命倒数	ug;ls my;jd dk;jy uu;pb
@@ -112371,7 +112371,7 @@ use_preset_vocabulary: false
 库雷赛兹莫亚	ku;xy lz;tq sl;wq zi;hi mo;lo ya;fc
 重生千金正在攻略龙帝陛下	is;ld ug;ls qm;lq jn;zj vg;fs zl;ng gs;uh lt;qs ls;tl di;iw bi;tv xw;fy
 弦者	xm;bz ve;qo
-绝対	jt;ix dv;vk
+# BAD2: # BAD2: # BAD2: # BAD2: 绝対	jt;ix dv;vk  acs=['ix'] sps=['jt', 'dv']  acs=['ix'] sps=['jt', 'dv', '', 'acs']  acs=['ix'] sps=['jt', 'dv', '', 'acs']  acs=['ix'] sps=['jt', 'dv', '', 'acs']
 独特技能	du;mc te;qg ji;uc ng;kv
 紫水兽	zi;sv uv;ks ub;hq
 园崎阿魉	yr;rm qi;vm aa;tz ld;am
@@ -112593,7 +112593,7 @@ use_preset_vocabulary: false
 果然是天使	go;qe rj;vm ui;ot tm;fm ui;jf
 凯瑟琳沃伦	kl;vv se;nn ln;ne wo;kt lp;jj
 心形记号	xn;hx xy;fl ji;sv hk;df
-高耳毘卖命	gk;gg er;qe pi;qv ml;na my;jd
+# BAD2: # BAD2: # BAD2: # BAD2: 高耳毘卖命	gk;gg er;qe pi;qv ml;na my;jd  acs=['gg', 'qe', 'na', 'jd'] sps=['gk', 'er', 'pi', 'ml', 'my']  acs=['gg', 'qe', 'na', 'jd'] sps=['gk', 'er', 'pi', 'ml', 'my', '', 'acs']  acs=['gg', 'qe', 'na', 'jd'] sps=['gk', 'er', 'pi', 'ml', 'my', '', 'acs']  acs=['gg', 'qe', 'na', 'jd'] sps=['gk', 'er', 'pi', 'ml', 'my', '', 'acs']
 埃尔达	ai;gk er;xy da;mu
 秒杀	mc;xy ua;be
 沟子文学	gb;kn zi;hi wf;vw xt;kw
@@ -112788,7 +112788,7 @@ use_preset_vocabulary: false
 摘星鱼	vl;ui xy;ol yu;wv
 一无所有	yi;fi wu;du so;mt yb;nv
 波尔卡卡卡目	bo;kr er;xy ka;yf ka;yf ka;yf mu;qm
-𫚉人	hs;wu rf;jr
+# BAD2: # BAD2: # BAD2: # BAD2: 𫚉人	hs;wu rf;jr  acs=['jr'] sps=['hs', 'rf']  acs=['jr'] sps=['hs', 'rf', '', 'acs']  acs=['jr'] sps=['hs', 'rf', '', 'acs']  acs=['jr'] sps=['hs', 'rf', '', 'acs']
 狼堡	lh;mi bk;jd
 终幕欢宴	vs;ih mu;lo hr;re yj;wo
 苏尔露伊	su;ls er;xy lu;tp yi;jb
@@ -112960,7 +112960,7 @@ use_preset_vocabulary: false
 演剧星世界	yj;kw ju;cc xy;ol ui;la jx;qj
 即使遭殃	ji;iz ui;jf zk;fy yh;gm
 利科尔内	li;xp ke;xj er;xy nz;mj
-㭴原教子	jm;ep yr;xu jc;qh zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴原教子	jm;ep yr;xu jc;qh zi;hi  acs=['xu', 'qh', 'hi'] sps=['jm', 'yr', 'jc', 'zi']  acs=['xu', 'qh', 'hi'] sps=['jm', 'yr', 'jc', 'zi', '', 'acs']  acs=['xu', 'qh', 'hi'] sps=['jm', 'yr', 'jc', 'zi', '', 'acs']  acs=['xu', 'qh', 'hi'] sps=['jm', 'yr', 'jc', 'zi', '', 'acs']
 樱色车辙	yy;eo se;xm ie;yc ve;yb
 森久保由那	sf;ee jq;xi bk;jd yb;dy na;au
 眼泪的香味	yj;qi lz;kq de;ue xd;xo wz;da
@@ -113210,7 +113210,7 @@ use_preset_vocabulary: false
 下石井千夏	xw;fy ui;ms jy;qj qm;lq xw;fo
 阿瓦罗鲁库雷尔	aa;tz wa;rw lo;yl lu;wo ku;xy lz;tq er;xy
 光驱子	gd;mg qu;nn zi;hi
-筿原健太	xc;rh yr;xu jm;jb tl;mi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原健太	xc;rh yr;xu jm;jb tl;mi  acs=['xu', 'jb', 'mi'] sps=['xc', 'yr', 'jm', 'tl']  acs=['xu', 'jb', 'mi'] sps=['xc', 'yr', 'jm', 'tl', '', 'acs']  acs=['xu', 'jb', 'mi'] sps=['xc', 'yr', 'jm', 'tl', '', 'acs']  acs=['xu', 'jb', 'mi'] sps=['xc', 'yr', 'jm', 'tl', '', 'acs']
 迷你裙圣诞老人	mi;pu ni;jx qp;tb ug;rg dj;st lk;ql rf;jr
 莲妈	lm;ly ma;bn
 春别	ip;ai bx;ds
@@ -113269,7 +113269,7 @@ use_preset_vocabulary: false
 苍之纪元	ch;lj vi;ri ji;iv yr;mp
 红宝石之爱	hs;iu bk;wn ui;ms vi;ri ai;yw
 车臣	ie;yc if;qc
-稲叶昙	dk;xy ye;dn tj;ob
+# BAD2: # BAD2: # BAD2: # BAD2: 稲叶昙	dk;xy ye;dn tj;ob  acs=['dn', 'ob'] sps=['dk', 'ye', 'tj']  acs=['dn', 'ob'] sps=['dk', 'ye', 'tj', '', 'acs']  acs=['dn', 'ob'] sps=['dk', 'ye', 'tj', '', 'acs']  acs=['dn', 'ob'] sps=['dk', 'ye', 'tj', '', 'acs']
 诗织诺薇拉	ui;sg vi;id no;sl wz;lw la;ui
 暗黑同步怪兽	an;ox hz;ph ts;mf bu;ss gy;hr ub;hq
 元宫千秋	yr;mp gs;wd qm;lq qq;xc
@@ -113384,7 +113384,7 @@ use_preset_vocabulary: false
 的迷子集会	de;ue mi;pu zi;hi ji;ue hv;jb
 桐生叶月	ts;em ug;ls ye;dn yt;vy
 赵威	vk;pb wz;nf
-八重㭴莉奈	ba;hb is;ld jm;ep li;lx nl;mf
+# BAD2: # BAD2: # BAD2: # BAD2: 八重㭴莉奈	ba;hb is;ld jm;ep li;lx nl;mf  acs=['hb', 'ld', 'lx', 'mf'] sps=['ba', 'is', 'jm', 'li', 'nl']  acs=['hb', 'ld', 'lx', 'mf'] sps=['ba', 'is', 'jm', 'li', 'nl', '', 'acs']  acs=['hb', 'ld', 'lx', 'mf'] sps=['ba', 'is', 'jm', 'li', 'nl', '', 'acs']  acs=['hb', 'ld', 'lx', 'mf'] sps=['ba', 'is', 'jm', 'li', 'nl', '', 'acs']
 靠废材技能	kk;qd fz;xs cl;en ji;uc ng;kv
 罗咤	lo;yl va;dw
 偷窃这颗钻石	tb;jj qx;er ve;vu ke;qe zr;zy ui;ms
@@ -113407,7 +113407,7 @@ use_preset_vocabulary: false
 桃草	tk;ep ck;lo
 圆环折光	yr;rd hr;nc ve;ut gd;mg
 哈朵王国	ha;dj do;oe wh;nw go;rn
-落噺	lo;lk xn;di
+# BAD2: # BAD2: # BAD2: # BAD2: 落噺	lo;lk xn;di  acs=['lk'] sps=['lo', 'xn']  acs=['lk'] sps=['lo', 'xn', '', 'acs']  acs=['lk'] sps=['lo', 'xn', '', 'acs']  acs=['lk'] sps=['lo', 'xn', '', 'acs']
 桥本麻由美	qc;et bf;ef ma;zm yb;dy mz;gm
 火狱骑行	ho;ch yu;ms qi;nm xy;px
 常住战阵	ih;sr vu;ji vj;yd vf;ty
@@ -113554,7 +113554,7 @@ use_preset_vocabulary: false
 关原合战	gr;hm yr;xu he;jd vj;yd
 战队红战士在异世界当冒险者	vj;yd dv;tj hs;iu vj;yd ui;gs zl;ng yi;vl ui;la jx;qj dh;yb mk;oq xm;tj ve;qo
 仲夏夜灵药	vs;jd xw;fo ye;zj ly;bc yk;li
-真侍伝	vf;nq ui;jg yp;jb
+# BAD2: # BAD2: # BAD2: # BAD2: 真侍伝	vf;nq ui;jg yp;jb  acs=['nq', 'jg'] sps=['vf', 'ui', 'yp']  acs=['nq', 'jg'] sps=['vf', 'ui', 'yp', '', 'acs']  acs=['nq', 'jg'] sps=['vf', 'ui', 'yp', '', 'acs']  acs=['nq', 'jg'] sps=['vf', 'ui', 'yp', '', 'acs']
 爱呗	ai;yw bz;do
 一颗螺丝轰然落下	yi;fi ke;qe lo;cq si;ii hs;yr rj;vm la;lk xw;fy
 樋口橘	ts;ek kb;dk ju;ei
@@ -113682,7 +113682,7 @@ use_preset_vocabulary: false
 冈本真夜	gh;mb bf;ef vf;nq ye;zj
 圣女蒂雅娜	ug;rg nv;bn di;li ya;lu na;ba
 掺杂体	ij;uk za;ke ti;je
-悪梦	ee;fc mg;ee
+# BAD2: # BAD2: # BAD2: # BAD2: 悪梦	ee;fc mg;ee  acs=['ee'] sps=['ee', 'mg']  acs=['ee'] sps=['ee', 'mg', '', 'acs']  acs=['ee'] sps=['ee', 'mg', '', 'acs']  acs=['ee'] sps=['ee', 'mg', '', 'acs']
 栗芝	li;ve vi;lr
 黑与蔷薇与血与赤	hz;ph yu;fa qd;lg wz;lw yu;fa xt;ta yu;fa ii;gc
 欧杰伦	ou;nb jx;ec lp;jj
@@ -113844,7 +113844,7 @@ use_preset_vocabulary: false
 你所思念的星星	ni;jx so;mt si;qh nm;ja de;ue xy;ol xy;ol
 月之罗盘	yt;vy vi;ri lo;yl pj;ia
 奇想力	qi;mz xd;eq li;sl
-黄椙煐	hd;nh ih;eo yy;cl
+# BAD2: # BAD2: # BAD2: # BAD2: 黄椙煐	hd;nh ih;eo yy;cl  acs=['nh'] sps=['hd', 'ih', 'yy']  acs=['nh'] sps=['hd', 'ih', 'yy', '', 'acs']  acs=['nh'] sps=['hd', 'ih', 'yy', '', 'acs']  acs=['nh'] sps=['hd', 'ih', 'yy', '', 'acs']
 五日天峰	wu;wu ri;or tm;fm fg;vh
 牛丼嘉年华	nq;qn jy;qi jw;hs nm;ev hw;jv
 牛丼嘉年华	nq;qn ds;qi jw;hs nm;ev hw;jv
@@ -113967,7 +113967,7 @@ use_preset_vocabulary: false
 超维视界	ik;pp wz;iu ui;fe jx;qj
 敖光	ao;ap gd;mg
 蛇眼原罪龙	ue;cw yj;qi yr;xu zv;yr ls;tl
-㭴野真	jm;ep ye;di vf;nq
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴野真	jm;ep ye;di vf;nq  acs=['di', 'nq'] sps=['jm', 'ye', 'vf']  acs=['di', 'nq'] sps=['jm', 'ye', 'vf', '', 'acs']  acs=['di', 'nq'] sps=['jm', 'ye', 'vf', '', 'acs']  acs=['di', 'nq'] sps=['jm', 'ye', 'vf', '', 'acs']
 无尽的循环	wu;du jn;ci de;ue xp;wx hr;nc
 合欢宗	he;jd hr;re zs;wf
 曹腾	ck;fy tg;vh
@@ -114022,7 +114022,7 @@ use_preset_vocabulary: false
 突袭升华器	tu;em xi;tt ug;tl hw;jv qi;dd
 布津凛太朗	bu;nr jn;kb ln;wz tl;mi lh;ii
 重甲战队	vs;ld jw;sj vj;yd dv;tj
-白桵	bl;ub rv;ey
+# BAD2: # BAD2: # BAD2: # BAD2: 白桵	bl;ub rv;ey  acs=['ub'] sps=['bl', 'rv']  acs=['ub'] sps=['bl', 'rv', '', 'acs']  acs=['ub'] sps=['bl', 'rv', '', 'acs']  acs=['ub'] sps=['bl', 'rv', '', 'acs']
 阿泽尔诺顿海姆	aa;tz ze;kr er;xy no;sl dp;fs hl;ke mu;bk
 春之雫	ip;ai vi;ri na;tf
 急性恋爱中毒	ji;xb xy;hl lm;zc ai;yw vs;dg du;ak
@@ -114109,7 +114109,7 @@ use_preset_vocabulary: false
 井上京	jy;qj uh;yf jy;gy
 梦疾风	mg;ee ji;ao fg;ob
 岁月流逝饭菜依旧美味	sv;vl yt;vy lq;kb ui;ut fj;qx cl;ly yi;jt jq;go mz;gm wz;da
-仮装狂騒曲	fj;jx vd;ag kd;mn sk;nr qu;yq
+# BAD2: # BAD2: # BAD2: # BAD2: 仮装狂騒曲	fj;jx vd;ag kd;mn sk;nr qu;yq  acs=['ag', 'mn', 'yq'] sps=['fj', 'vd', 'kd', 'sk', 'qu']  acs=['ag', 'mn', 'yq'] sps=['fj', 'vd', 'kd', 'sk', 'qu', '', 'acs']  acs=['ag', 'mn', 'yq'] sps=['fj', 'vd', 'kd', 'sk', 'qu', '', 'acs']  acs=['ag', 'mn', 'yq'] sps=['fj', 'vd', 'kd', 'sk', 'qu', '', 'acs']
 叙吕厄斯罗曼尼康帝	xu;jx lv;dd ee;xz si;zh lo;yl mj;oy ni;cv kh;xb di;iw
 颂乐人偶	ss;hk le;by rf;jr ou;jq
 根本没有中之人	gf;ei bf;ef mz;kr yb;nv vs;dg vi;ri rf;jr
@@ -114254,7 +114254,7 @@ use_preset_vocabulary: false
 耽凌	dj;qw ly;wg
 夏洛特的忧郁	xw;fo lo;ks te;qg de;ue yb;ho yu;nv
 大灾变	da;md zl;wc bm;zc
-戦车道恋呗	vj;kq ie;yc dk;ho lm;zc bz;do
+# BAD2: # BAD2: # BAD2: # BAD2: 戦车道恋呗	vj;kq ie;yc dk;ho lm;zc bz;do  acs=['yc', 'ho', 'zc', 'do'] sps=['vj', 'ie', 'dk', 'lm', 'bz']  acs=['yc', 'ho', 'zc', 'do'] sps=['vj', 'ie', 'dk', 'lm', 'bz', '', 'acs']  acs=['yc', 'ho', 'zc', 'do'] sps=['vj', 'ie', 'dk', 'lm', 'bz', '', 'acs']  acs=['yc', 'ho', 'zc', 'do'] sps=['vj', 'ie', 'dk', 'lm', 'bz', '', 'acs']
 治愈男性的机器人	vi;kk yu;jv nj;qs xy;hl de;ue ji;eo qi;dd rf;jr
 骇灾	hl;nk zl;wc
 花薰凛然	hw;lj xp;ll ln;wz rj;vm
@@ -114709,7 +114709,7 @@ use_preset_vocabulary: false
 行星闪耀之夜	xy;px xy;ol uj;aj yk;mz vi;ri ye;zj
 东方乱乱流	ds;ry fh;lf lr;aa lr;aa lq;kb
 沉醉刺激	if;kw zv;yz ci;em ji;ku
-柳婒	lq;eb tj;bc
+# BAD2: # BAD2: # BAD2: # BAD2: 柳婒	lq;eb tj;bc  acs=['eb'] sps=['lq', 'tj']  acs=['eb'] sps=['lq', 'tj', '', 'acs']  acs=['eb'] sps=['lq', 'tj', '', 'acs']  acs=['eb'] sps=['lq', 'tj', '', 'acs']
 宫野芹	gs;wd ye;di qn;lt
 罗查莉多西芙涅鲁	lo;yl ia;eo li;lx do;ll xi;vx fu;lh nx;ko lu;wo
 步伐	bu;ss fa;jp
@@ -114778,7 +114778,7 @@ use_preset_vocabulary: false
 运命生命共鸣体	yp;bu my;jd ug;ls my;jd gs;lh my;dx ti;je
 流浪狐狸	lq;kb lh;ki hu;my li;md
 卡雷斯卡萨帕	ka;yf lz;tq si;zh ka;yf sa;lt pa;ru
-岛㟢阳介	dk;xv qi;vm yh;to jx;jp
+# BAD2: # BAD2: # BAD2: # BAD2: 岛㟢阳介	dk;xv qi;vm yh;to jx;jp  acs=['xv', 'to', 'jp'] sps=['dk', 'qi', 'yh', 'jx']  acs=['xv', 'to', 'jp'] sps=['dk', 'qi', 'yh', 'jx', '', 'acs']  acs=['xv', 'to', 'jp'] sps=['dk', 'qi', 'yh', 'jx', '', 'acs']  acs=['xv', 'to', 'jp'] sps=['dk', 'qi', 'yh', 'jx', '', 'acs']
 藤野心	tg;lv ye;di xn;hx
 你所有的基地属于我们	ni;jx so;mt yb;nv de;ue ji;zh di;ge uu;ct yu;fn wo;tu mf;ja
 英丽萨	yy;lm li;fv sa;lt
@@ -114914,7 +114914,7 @@ use_preset_vocabulary: false
 湫月	jc;kx yt;vy
 白天高	bl;ub tm;fm gk;gg
 葵梓	kv;lh zi;en
-花埜香澄玲	hw;lj ye;ee xd;xo ig;kh ly;nj
+# BAD2: # BAD2: # BAD2: # BAD2: 花埜香澄玲	hw;lj ye;ee xd;xo ig;kh ly;nj  acs=['lj', 'xo', 'kh', 'nj'] sps=['hw', 'ye', 'xd', 'ig', 'ly']  acs=['lj', 'xo', 'kh', 'nj'] sps=['hw', 'ye', 'xd', 'ig', 'ly', '', 'acs']  acs=['lj', 'xo', 'kh', 'nj'] sps=['hw', 'ye', 'xd', 'ig', 'ly', '', 'acs']  acs=['lj', 'xo', 'kh', 'nj'] sps=['hw', 'ye', 'xd', 'ig', 'ly', '', 'acs']
 杀人的怪物	ua;be rf;jr de;ue gy;hr wu;qn
 闪亮女友	uj;aj ld;go nv;bn yb;nr
 保科昴	bk;jd ke;xj mk;ob
@@ -115010,7 +115010,7 @@ use_preset_vocabulary: false
 罗姆人	lo;yl mu;bk rf;jr
 色叶菜单	se;xm ye;dn cl;ly dj;hq
 暮田公平	mu;lo tm;qt gs;hk py;eh
-自己嫌悪	zi;oi ji;vj xm;bh ee;fc
+# BAD2: # BAD2: # BAD2: # BAD2: 自己嫌悪	zi;oi ji;vj xm;bh ee;fc  acs=['oi', 'vj', 'bh'] sps=['zi', 'ji', 'xm', 'ee']  acs=['oi', 'vj', 'bh'] sps=['zi', 'ji', 'xm', 'ee', '', 'acs']  acs=['oi', 'vj', 'bh'] sps=['zi', 'ji', 'xm', 'ee', '', 'acs']  acs=['oi', 'vj', 'bh'] sps=['zi', 'ji', 'xm', 'ee', '', 'acs']
 侦探团徽章	vf;jy tj;uw tr;rn hv;wv vh;xn
 泪冠哀歌	lz;kq gr;wm ai;td ge;zz
 假花没有枯萎的权利	jw;jc hw;lj mz;kr yb;nv ku;ec wz;lx de;ue qr;er li;xp
@@ -115271,7 +115271,7 @@ use_preset_vocabulary: false
 吹叶记	iv;de ye;dn ji;sv
 拉普拉斯暗黑	la;ui pu;hc la;ui si;zh an;ox hz;ph
 异人町	yi;vl rf;jr ty;qa
-夷守榠樝	yi;mb ub;wk my;ew va;ez
+# BAD2: # BAD2: # BAD2: # BAD2: 夷守榠樝	yi;mb ub;wk my;ew va;ez  acs=['mb', 'wk'] sps=['yi', 'ub', 'my', 'va']  acs=['mb', 'wk'] sps=['yi', 'ub', 'my', 'va', '', 'acs']  acs=['mb', 'wk'] sps=['yi', 'ub', 'my', 'va', '', 'acs']  acs=['mb', 'wk'] sps=['yi', 'ub', 'my', 'va', '', 'acs']
 坏猫之歌	hy;gc mk;ml vi;ri ge;zz
 机械装置作响骑士	ji;eo xx;ep vd;ag vi;yn zo;jw xd;dt qi;nm ui;gs
 门番门前倒下	mf;am fj;tp mf;am qm;hv dk;jy xw;fy
@@ -115292,7 +115292,7 @@ use_preset_vocabulary: false
 难波胡桃	nj;ru bo;kr hu;cv tk;ep
 咂舌	za;dn ue;as
 逻各斯	lo;yl ge;sg si;zh
-㭴野	jm;ep ye;di
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴野	jm;ep ye;di  acs=['di'] sps=['jm', 'ye']  acs=['di'] sps=['jm', 'ye', '', 'acs']  acs=['di'] sps=['jm', 'ye', '', 'acs']  acs=['di'] sps=['jm', 'ye', '', 'acs']
 共笔百科	gs;lh bi;rv bl;fu ke;xj
 拂晓	fu;ut xc;op
 翼彼心苗	yi;zq bi;wr xn;hx mc;lq
@@ -115389,7 +115389,7 @@ use_preset_vocabulary: false
 也就是说	ye;ey jq;gy ui;ot uo;sh
 忍者与杀手的两人生活	rf;pi ve;qo yu;fa ua;be ub;us de;ue ld;ml rf;jr ug;ls ho;ka
 刘兄	lq;vp xs;dp
-苺饴	mz;lk yi;qk
+# BAD2: # BAD2: # BAD2: # BAD2: 苺饴	mz;lk yi;qk  acs=['qk'] sps=['mz', 'yi']  acs=['qk'] sps=['mz', 'yi', '', 'acs']  acs=['qk'] sps=['mz', 'yi', '', 'acs']  acs=['qk'] sps=['mz', 'yi', '', 'acs']
 月空与兔子	yt;vy ks;eu yu;fa tu;wt zi;hi
 橙王	ig;eh wh;nw
 沙特电竞世界杯	ua;ky te;qg dm;oa jy;id ui;la jx;qj bz;ec
@@ -115661,11 +115661,11 @@ use_preset_vocabulary: false
 丽塔菲利普斯	li;fv ta;gl fz;lr li;xp pu;hc si;zh
 高耳大人之歌	gk;gg er;qe da;md rf;jr vi;ri ge;zz
 休眠舱	xq;je mm;qd ch;ij
-富㭴和美	fu;wf jm;ep he;xd mz;gm
+# BAD2: # BAD2: # BAD2: # BAD2: 富㭴和美	fu;wf jm;ep he;xd mz;gm  acs=['wf', 'xd', 'gm'] sps=['fu', 'jm', 'he', 'mz']  acs=['wf', 'xd', 'gm'] sps=['fu', 'jm', 'he', 'mz', '', 'acs']  acs=['wf', 'xd', 'gm'] sps=['fu', 'jm', 'he', 'mz', '', 'acs']  acs=['wf', 'xd', 'gm'] sps=['fu', 'jm', 'he', 'mz', '', 'acs']
 深海铸冕	uf;kw hl;ke vu;za mm;ow
 宿临	su;wj ln;pr
 叶若溪	ye;dn ro;ln xi;ky
-富㭴勇太	fu;wf jm;ep ys;kt tl;mi
+# BAD2: # BAD2: # BAD2: # BAD2: 富㭴勇太	fu;wf jm;ep ys;kt tl;mi  acs=['wf', 'kt', 'mi'] sps=['fu', 'jm', 'ys', 'tl']  acs=['wf', 'kt', 'mi'] sps=['fu', 'jm', 'ys', 'tl', '', 'acs']  acs=['wf', 'kt', 'mi'] sps=['fu', 'jm', 'ys', 'tl', '', 'acs']  acs=['wf', 'kt', 'mi'] sps=['fu', 'jm', 'ys', 'tl', '', 'acs']
 在那间咖啡厅会合	zl;ng na;au jm;ao ka;ds fz;dr ty;xa hv;jb he;jd
 独属你的花朵	du;mc uu;ct ni;jx de;ue hw;lj do;oe
 西陵重工	xi;vx ly;tg vs;ld gs;ug
@@ -115879,7 +115879,7 @@ use_preset_vocabulary: false
 神经质	uf;fo jy;ir vi;xn
 异界豪侠幻魔传	yi;vl jx;qj hk;gj xw;jh hr;ia mo;za ir;jm
 一颗方糖悬滞的时间	yi;fi ke;qe fh;lf th;px xr;fk vi;kl de;ue ui;ok jm;ao
-因㐽	yn;rm fg;jo
+# BAD2: # BAD2: # BAD2: # BAD2: 因㐽	yn;rm fg;jo  acs=['rm'] sps=['yn', 'fg']  acs=['rm'] sps=['yn', 'fg', '', 'acs']  acs=['rm'] sps=['yn', 'fg', '', 'acs']  acs=['rm'] sps=['yn', 'fg', '', 'acs']
 觉醒石像鬼	jt;kw xy;yo ui;ms xd;jw gv;ag
 憨蛋儿	hj;aq dj;tc er;pe
 年度最垃圾伪圣女	nm;ev du;xl zv;oq la;gi ji;gc wz;ji ug;rg nv;bn
@@ -116046,7 +116046,7 @@ use_preset_vocabulary: false
 鸟部杏子	nc;xn bu;id xy;ed zi;hi
 玉木慎太郎	yu;ni mu;em uf;hn tl;mi lh;ii
 洛克王国世界	lo;ks ke;cp wh;nw go;rn ui;la jx;qj
-赤𩾇	ii;gc hu;wz
+# BAD2: # BAD2: # BAD2: # BAD2: 赤𩾇	ii;gc hu;wz  acs=['gc'] sps=['ii', 'hu']  acs=['gc'] sps=['ii', 'hu', '', 'acs']  acs=['gc'] sps=['ii', 'hu', '', 'acs']  acs=['gc'] sps=['ii', 'hu', '', 'acs']
 双头犬社	ud;rr tb;wm qr;mq ue;fg
 青鬼	qy;av gv;ag
 莱米	ll;la mi;pm
@@ -116147,7 +116147,7 @@ use_preset_vocabulary: false
 独占春	du;mc vj;yd ip;ai
 零号空洞	ly;tj hk;df ks;eu ds;km
 烟睿剑狼烟	yj;cr rv;gh jm;jk lh;mi yj;cr
-㭴本理子	jm;ep bf;ef li;nd zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴本理子	jm;ep bf;ef li;nd zi;hi  acs=['ef', 'nd', 'hi'] sps=['jm', 'bf', 'li', 'zi']  acs=['ef', 'nd', 'hi'] sps=['jm', 'bf', 'li', 'zi', '', 'acs']  acs=['ef', 'nd', 'hi'] sps=['jm', 'bf', 'li', 'zi', '', 'acs']  acs=['ef', 'nd', 'hi'] sps=['jm', 'bf', 'li', 'zi', '', 'acs']
 洪兴分部	hs;kl xy;kh ff;hp bu;id
 阿那克萨戈拉斯	aa;tz na;au ke;cp sa;lt ge;pg la;ui si;zh
 托丽诺艾尔	to;ut li;fv no;sl ai;lb er;xy
@@ -116215,7 +116215,7 @@ use_preset_vocabulary: false
 突击地平线	tu;em ji;um di;ge py;eh xm;if
 连尺野初魅	lm;yu ii;ci ye;di iu;tp mz;aa
 边张	bm;su vh;bp
-富㭴梦叶	fu;wf jm;ep mg;ee ye;dn
+# BAD2: # BAD2: # BAD2: # BAD2: 富㭴梦叶	fu;wf jm;ep mg;ee ye;dn  acs=['wf', 'ee', 'dn'] sps=['fu', 'jm', 'mg', 'ye']  acs=['wf', 'ee', 'dn'] sps=['fu', 'jm', 'mg', 'ye', '', 'acs']  acs=['wf', 'ee', 'dn'] sps=['fu', 'jm', 'mg', 'ye', '', 'acs']  acs=['wf', 'ee', 'dn'] sps=['fu', 'jm', 'mg', 'ye', '', 'acs']
 弦乐少女不知何谓放弃	xm;bz yt;by uk;yt nv;bn bu;cb vi;od he;jz wz;sq fh;lh qi;bl
 静夜行	jy;av ye;zj xy;px
 南见小鞠	nj;nm jm;ej xc;yx ju;tn
@@ -116323,7 +116323,7 @@ use_preset_vocabulary: false
 遍智天君	bm;mi vi;od tm;fm jp;bt
 雪佛兰索罗德	xt;tb fu;jt lj;ht so;nw lo;yl de;wn
 超自然武装当哒当	ik;pp zi;oi rj;vm wu;fp vd;ag dh;yb da;dm dh;yb
-富㭴美铃	fu;wf jm;ep mz;gm ly;zj
+# BAD2: # BAD2: # BAD2: # BAD2: 富㭴美铃	fu;wf jm;ep mz;gm ly;zj  acs=['wf', 'gm', 'zj'] sps=['fu', 'jm', 'mz', 'ly']  acs=['wf', 'gm', 'zj'] sps=['fu', 'jm', 'mz', 'ly', '', 'acs']  acs=['wf', 'gm', 'zj'] sps=['fu', 'jm', 'mz', 'ly', '', 'acs']  acs=['wf', 'gm', 'zj'] sps=['fu', 'jm', 'mz', 'ly', '', 'acs']
 顾子尧	gu;xz zi;hi yk;pf
 丹特斯托马克	dj;mz te;qg si;zh to;ut ma;nm ke;cp
 广末凉子	gd;xg mo;fe ld;wg zi;hi
@@ -116341,7 +116341,7 @@ use_preset_vocabulary: false
 旁若无人的魅力	ph;iw ro;ln wu;du rf;jr de;ue mz;aa li;sl
 起司蛋糕危机	qi;pv si;af dj;tc gk;pg wz;xx ji;eo
 贝尔芬戈	bz;ob er;xy ff;lh ge;pg
-樊浩宇	fj;bb hk;kq yu;wf
+樊浩宇	fj;eb hk;kq yu;wf
 虞行邈	yu;zd xy;px mc;mu
 大河原宇昼	da;md he;kz yr;xu yu;wf vb;ci
 夏日童话	xw;fo ri;or ts;id hw;sa
@@ -116575,7 +116575,7 @@ use_preset_vocabulary: false
 尹美娜	yn;bt mz;gm na;ba
 榊伞	uf;ef sj;jh
 急躁	ji;xb zk;pd
-㭴野凪	jm;ep ye;di vi;os
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴野凪	jm;ep ye;di vi;os  acs=['di', 'os'] sps=['jm', 'ye', 'vi']  acs=['di', 'os'] sps=['jm', 'ye', 'vi', '', 'acs']  acs=['di', 'os'] sps=['jm', 'ye', 'vi', '', 'acs']  acs=['di', 'os'] sps=['jm', 'ye', 'vi', '', 'acs']
 诺蕾蒂	no;sl lz;lt di;li
 超级超级超级超级超级讨厌	ik;pp ji;ic ik;pp ji;ic ik;pp ji;ic ik;pp ji;ic ik;pp ji;ic tk;sk yj;xm
 玛蒂	ma;nn di;li
@@ -116775,7 +116775,7 @@ use_preset_vocabulary: false
 鬼魅宴请馆	gv;ag mz;aa yj;wo qy;sa gr;qw
 巴辛姆伊本伊沙克	ba;mb xn;nx mu;bk yi;jb bf;ef yi;jb ua;ky ke;cp
 一毫米天际线	yi;fi hk;gv mi;pm tm;fm ji;tf xm;if
-红兜青熊兽	hs;iu db;bu qy;av xs;kv ub;hq
+红兜青熊兽	hs;iu db;ub qy;av xs;kv ub;hq
 蛇眼梣树灵	ue;cw yj;qi cf;ev uu;er ly;bc
 或真敷剧团	ho;pd vf;nq fu;nl ju;cc tr;rn
 姬野志保	ji;bq ye;di vi;gh bk;jd
@@ -116789,7 +116789,7 @@ use_preset_vocabulary: false
 盖克	gl;ga ke;cp
 毛玉牛乳	mk;vm yu;ni nq;qn ru;yh
 少女与布	uk;yt nv;bn yu;fa bu;nr
-㭴村纱名	jm;ep cp;ek ua;iy my;ld
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴村纱名	jm;ep cp;ek ua;iy my;ld  acs=['ek', 'iy', 'ld'] sps=['jm', 'cp', 'ua', 'my']  acs=['ek', 'iy', 'ld'] sps=['jm', 'cp', 'ua', 'my', '', 'acs']  acs=['ek', 'iy', 'ld'] sps=['jm', 'cp', 'ua', 'my', '', 'acs']  acs=['ek', 'iy', 'ld'] sps=['jm', 'cp', 'ua', 'my', '', 'acs']
 永夜	ys;ik ye;zj
 柳美音	lq;eb mz;gm yn;xy
 玛欧塞蕾	ma;nn ou;nb sl;wq lz;lt
@@ -116845,7 +116845,7 @@ use_preset_vocabulary: false
 伊丽莎白莫斯坦	yi;jb li;fv ua;lk bl;ub mo;lo si;zh tj;go
 童话图书馆	ts;id hw;sa tu;rh uu;aa gr;qw
 元宫千明	yr;mp gs;wd qm;lq my;ov
-㭴木优乃	jm;ep mu;em yb;jo nl;vn
+# BAD2: # BAD2: # BAD2: # BAD2: 㭴木优乃	jm;ep mu;em yb;jo nl;vn  acs=['em', 'jo', 'vn'] sps=['jm', 'mu', 'yb', 'nl']  acs=['em', 'jo', 'vn'] sps=['jm', 'mu', 'yb', 'nl', '', 'acs']  acs=['em', 'jo', 'vn'] sps=['jm', 'mu', 'yb', 'nl', '', 'acs']  acs=['em', 'jo', 'vn'] sps=['jm', 'mu', 'yb', 'nl', '', 'acs']
 凤玲	fg;or ly;nj
 黄昏伯爵的邀请函	hd;nh hp;bo bo;ju jt;yy de;ue yk;ul qy;sa hj;ak
 雨夜燕	yu;tv ye;zj yj;ld
@@ -117130,7 +117130,7 @@ use_preset_vocabulary: false
 风船	fg;ob ir;io
 祭典祭典	ji;hf dm;ih ji;hf dm;ih
 路边草之旅	lu;ps bm;su ck;lo vi;ri lv;le
-八重㭴太一	ba;hb is;ld jm;ep tl;mi yi;fi
+# BAD2: # BAD2: # BAD2: # BAD2: 八重㭴太一	ba;hb is;ld jm;ep tl;mi yi;fi  acs=['hb', 'ld', 'mi', 'fi'] sps=['ba', 'is', 'jm', 'tl', 'yi']  acs=['hb', 'ld', 'mi', 'fi'] sps=['ba', 'is', 'jm', 'tl', 'yi', '', 'acs']  acs=['hb', 'ld', 'mi', 'fi'] sps=['ba', 'is', 'jm', 'tl', 'yi', '', 'acs']  acs=['hb', 'ld', 'mi', 'fi'] sps=['ba', 'is', 'jm', 'tl', 'yi', '', 'acs']
 蜜斯特拉	mi;wh si;zh te;qg la;ui
 露帕	lu;tp pa;ru
 答语枪兵	da;rj yu;sw qd;ej by;th
@@ -117275,7 +117275,7 @@ use_preset_vocabulary: false
 胡安	hu;cv an;wb
 大失败	da;md ui;th bl;oh
 白荆科技	bl;ub jy;lf ke;xj ji;uc
-八重㭴翼	ba;hb is;ld jm;ep yi;zq
+# BAD2: # BAD2: # BAD2: # BAD2: 八重㭴翼	ba;hb is;ld jm;ep yi;zq  acs=['hb', 'ld', 'zq'] sps=['ba', 'is', 'jm', 'yi']  acs=['hb', 'ld', 'zq'] sps=['ba', 'is', 'jm', 'yi', '', 'acs']  acs=['hb', 'ld', 'zq'] sps=['ba', 'is', 'jm', 'yi', '', 'acs']  acs=['hb', 'ld', 'zq'] sps=['ba', 'is', 'jm', 'yi', '', 'acs']
 搁浅的塞壬	ge;ua qm;kf de;ue sl;wq rf;tg
 垃圾思维	la;gi ji;gc si;qh wz;iu
 携春同行	xx;uu ip;ai ts;mf hh;px
@@ -117318,7 +117318,7 @@ use_preset_vocabulary: false
 伊莎蓓尔	yi;jb ua;lk bz;lj er;xy
 奇洛克	qi;mz lo;ks ke;cp
 追寻心灵的边缘	vv;tk xp;bk xn;hx ly;bc de;ue bm;su yr;ib
-石川大観光	ui;ms ir;oc da;md gr;ef gd;mg
+# BAD2: # BAD2: # BAD2: # BAD2: 石川大観光	ui;ms ir;oc da;md gr;ef gd;mg  acs=['ms', 'oc', 'md', 'mg'] sps=['ui', 'ir', 'da', 'gr', 'gd']  acs=['ms', 'oc', 'md', 'mg'] sps=['ui', 'ir', 'da', 'gr', 'gd', '', 'acs']  acs=['ms', 'oc', 'md', 'mg'] sps=['ui', 'ir', 'da', 'gr', 'gd', '', 'acs']  acs=['ms', 'oc', 'md', 'mg'] sps=['ui', 'ir', 'da', 'gr', 'gd', '', 'acs']
 青绵鸟	qy;av mm;iu nc;xn
 誓言之剑	ui;ut yj;sy vi;ri jm;jk
 五濑陆	wu;wu ll;kx lu;tu
@@ -117330,7 +117330,7 @@ use_preset_vocabulary: false
 绽放笑容	vj;iw fh;lh xc;rt rs;wh
 四六时啾啾	si;ys lq;al ui;ok jq;dx jq;dx
 必看时间	bi;ht kj;uq ui;ok jm;ao
-桃枼	tk;ep ye;la
+# BAD2: # BAD2: # BAD2: # BAD2: 桃枼	tk;ep ye;la  acs=['ep'] sps=['tk', 'ye']  acs=['ep'] sps=['tk', 'ye', '', 'acs']  acs=['ep'] sps=['tk', 'ye', '', 'acs']  acs=['ep'] sps=['tk', 'ye', '', 'acs']
 暴论	bk;ol lp;sj
 斯卡娅	si;zh ka;yf ya;bf
 莫特斐	mo;lo te;qg fz;rv
@@ -117433,7 +117433,7 @@ use_preset_vocabulary: false
 李振宇	li;eh vf;uf yu;wf
 大歪	da;md wl;cf
 新唐伯虎点秋香	xn;ie th;xb bo;ju hu;zh dm;yd qq;xc xd;xo
-䀐浅毋	uj;qe qm;kf wu;ku
+# BAD2: # BAD2: # BAD2: # BAD2: 䀐浅毋	uj;qe qm;kf wu;ku  acs=['kf', 'ku'] sps=['uj', 'qm', 'wu']  acs=['kf', 'ku'] sps=['uj', 'qm', 'wu', '', 'acs']  acs=['kf', 'ku'] sps=['uj', 'qm', 'wu', '', 'acs']  acs=['kf', 'ku'] sps=['uj', 'qm', 'wu', '', 'acs']
 仇薄旋	qq;jk bk;lk xr;le
 达米安布莱克伍德	da;mu mi;pm an;wb bu;nr ll;la ke;cp wu;jw de;wn
 脑内大扫除代办服务	nk;vz nz;mj da;md sk;ub iu;tj dl;jp bj;sh fu;vz wu;hs
@@ -117465,7 +117465,7 @@ use_preset_vocabulary: false
 小川瞳	xc;yx ir;oc ts;qi
 机械女仆玛丽	ji;eo xx;ep nv;bn pu;jy ma;nn li;fv
 饭丝	fj;qx si;ii
-黒魔	hz;ph mo;za
+# BAD2: # BAD2: # BAD2: # BAD2: 黒魔	hz;ph mo;za  acs=['za'] sps=['hz', 'mo']  acs=['za'] sps=['hz', 'mo', '', 'acs']  acs=['za'] sps=['hz', 'mo', '', 'acs']  acs=['za'] sps=['hz', 'mo', '', 'acs']
 新截教	xn;ie jx;np jc;qh
 黄眉大王	hd;nh mz;cq dl;md wh;nw
 丰田坦途	fg;af tm;qt tj;go tu;jx
@@ -117686,7 +117686,7 @@ use_preset_vocabulary: false
 珍妮迪拉多	vf;nj ni;bc di;du la;ui do;ll
 马上轮回	ma;nm uh;yf lp;yj hv;rd
 龙女仆的无微不至	ls;tl nv;bn pu;jy de;ue wu;du wz;wv bu;cb vi;yi
-告白実行委员会	gk;qd bl;ub ui;wa xy;px wz;xb yr;do hv;jb
+# BAD2: # BAD2: # BAD2: # BAD2: 告白実行委员会	gk;qd bl;ub ui;wa xy;px wz;xb yr;do hv;jb  acs=['qd', 'ub', 'px', 'xb', 'do', 'jb'] sps=['gk', 'bl', 'ui', 'xy', 'wz', 'yr', 'hv']  acs=['qd', 'ub', 'px', 'xb', 'do', 'jb'] sps=['gk', 'bl', 'ui', 'xy', 'wz', 'yr', 'hv', '', 'acs']  acs=['qd', 'ub', 'px', 'xb', 'do', 'jb'] sps=['gk', 'bl', 'ui', 'xy', 'wz', 'yr', 'hv', '', 'acs']  acs=['qd', 'ub', 'px', 'xb', 'do', 'jb'] sps=['gk', 'bl', 'ui', 'xy', 'wz', 'yr', 'hv', '', 'acs']
 掌中之吻	vh;su vs;dg vi;ri wf;dn
 一星露米娜	yi;fi xy;ol lu;tp mi;pm na;ba
 梅奔娘	mz;ee bf;mn nd;bi
@@ -117886,7 +117886,7 @@ use_preset_vocabulary: false
 有期徒刑三年级	yb;nv qi;zh tu;wp xy;fl sj;ts nm;ev ji;ic
 自鸣迷宫	zi;oi my;dx mi;pu gs;wd
 方程式同步士	fh;lf ig;xd ui;pu ts;mf bu;ss ui;gs
-獓𤝱	ao;ma ye;mr
+# BAD2: # BAD2: # BAD2: # BAD2: 獓𤝱	ao;ma ye;mr  acs=[] sps=['ao', 'ye']  acs=[] sps=['ao', 'ye', '', 'acs']  acs=[] sps=['ao', 'ye', '', 'acs']  acs=[] sps=['ao', 'ye', '', 'acs']
 偷摸零	tb;jj mo;ul ly;tj
 猛爆碎龙	mg;mh bk;co sv;mz ls;tl
 闲来无事只好来深究魔法	xm;ae ll;ah wu;du ui;fd vi;dh hk;bh ll;ah uf;kw jq;ek mo;za fa;kg
@@ -117986,7 +117986,7 @@ use_preset_vocabulary: false
 赵焕金	vk;pb hr;cx jn;zj
 叶山达也	ye;dn uj;vs da;mu ye;ey
 片刻也是永恒	pm;ap ke;kp ye;ey ui;ot ys;ik hg;hf
-程暻宇	ig;xd jy;oo yu;wf
+# BAD2: # BAD2: # BAD2: # BAD2: 程暻宇	ig;xd jy;oo yu;wf  acs=['xd', 'wf'] sps=['ig', 'jy', 'yu']  acs=['xd', 'wf'] sps=['ig', 'jy', 'yu', '', 'acs']  acs=['xd', 'wf'] sps=['ig', 'jy', 'yu', '', 'acs']  acs=['xd', 'wf'] sps=['ig', 'jy', 'yu', '', 'acs']
 炸弹魔	va;cw dj;bh mo;za
 矢野同学的普通日常	ui;os ye;di ts;mf xt;kw de;ue pu;hc ts;kt ri;or ih;sr
 麦克的乐园	ml;ah ke;cp de;ue le;by yr;rm
@@ -118019,7 +118019,7 @@ use_preset_vocabulary: false
 清妍	qy;ka yj;bf
 中务椿	vs;dg wu;hs ip;ea
 多彩角色扮演	do;ll cl;ye jt;xt se;xm bj;uh yj;kw
-六道畳	lq;al dk;ho dx;qw
+# BAD2: # BAD2: # BAD2: # BAD2: 六道畳	lq;al dk;ho dx;qw  acs=['al', 'ho'] sps=['lq', 'dk', 'dx']  acs=['al', 'ho'] sps=['lq', 'dk', 'dx', '', 'acs']  acs=['al', 'ho'] sps=['lq', 'dk', 'dx', '', 'acs']  acs=['al', 'ho'] sps=['lq', 'dk', 'dx', '', 'acs']
 无音区	wu;du yn;xy qu;nb
 杂炒	za;ke ik;cy
 求真会	qq;fk vf;nq hv;jb
@@ -118105,7 +118105,7 @@ use_preset_vocabulary: false
 美丽宝石	mz;gm li;fv bk;wn ui;ms
 从零开始的逆袭	cs;jj ly;tj kl;fl ui;bk de;ue ni;hs xi;tt
 太阳暖洋洋的草	tl;mi yh;to nr;oy yh;kg yh;kg de;ue ck;lo
-𥐟部花凛	il;mi bu;id hw;lj ln;wz
+# BAD2: # BAD2: # BAD2: # BAD2: 𥐟部花凛	il;mi bu;id hw;lj ln;wz  acs=['id', 'lj', 'wz'] sps=['il', 'bu', 'hw', 'ln']  acs=['id', 'lj', 'wz'] sps=['il', 'bu', 'hw', 'ln', '', 'acs']  acs=['id', 'lj', 'wz'] sps=['il', 'bu', 'hw', 'ln', '', 'acs']  acs=['id', 'lj', 'wz'] sps=['il', 'bu', 'hw', 'ln', '', 'acs']
 普鲁托	pu;hc lu;wo to;ut
 苏州市	su;ls vb;oo ui;zr
 一缕	yi;fi lv;ip
@@ -118193,7 +118193,7 @@ use_preset_vocabulary: false
 田边美弥	tm;qt bm;su mz;gm mi;bx
 刺刺	ci;em ci;em
 唐同璧	th;xb ts;mf bi;cd
-无职転生	wu;du vi;qd vr;yb ug;ls
+# BAD2: # BAD2: # BAD2: # BAD2: 无职転生	wu;du vi;qd vr;yb ug;ls  acs=['du', 'qd', 'ls'] sps=['wu', 'vi', 'vr', 'ug']  acs=['du', 'qd', 'ls'] sps=['wu', 'vi', 'vr', 'ug', '', 'acs']  acs=['du', 'qd', 'ls'] sps=['wu', 'vi', 'vr', 'ug', '', 'acs']  acs=['du', 'qd', 'ls'] sps=['wu', 'vi', 'vr', 'ug', '', 'acs']
 真红眼暗铁龙	vf;nq hs;iu yj;qi an;ox tx;zt ls;tl
 靳少严	jn;tt uk;yt yj;fc
 石匠克莱娅	ui;ms jd;nt ke;cp ll;la ya;bf
@@ -118352,7 +118352,7 @@ use_preset_vocabulary: false
 王者梦梦	wh;nw ve;qo mg;ee mg;ee
 张献忠	vh;bp xm;nm vs;dg
 修心修身	xq;jg xn;hx xq;jg uf;zs
-筿原美南	xc;rh yr;xu mz;gm nj;nm
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原美南	xc;rh yr;xu mz;gm nj;nm  acs=['xu', 'gm', 'nm'] sps=['xc', 'yr', 'mz', 'nj']  acs=['xu', 'gm', 'nm'] sps=['xc', 'yr', 'mz', 'nj', '', 'acs']  acs=['xu', 'gm', 'nm'] sps=['xc', 'yr', 'mz', 'nj', '', 'acs']  acs=['xu', 'gm', 'nm'] sps=['xc', 'yr', 'mz', 'nj', '', 'acs']
 神树残响	uf;fo uu;er cj;gf xd;dt
 曲观玄	qu;yq gr;re xr;zi
 饭人	fj;qx rf;jr
@@ -118383,7 +118383,7 @@ use_preset_vocabulary: false
 刘成文	lq;vp ig;na wf;vw
 纸本瞬	vi;ib bf;ef up;qy
 玄剑	xr;zi jm;jk
-姊母娞摩	zi;bt mu;km nz;by mo;zu
+# BAD2: # BAD2: # BAD2: # BAD2: 姊母娞摩	zi;bt mu;km nz;by mo;zu  acs=['bt', 'km', 'zu'] sps=['zi', 'mu', 'nz', 'mo']  acs=['bt', 'km', 'zu'] sps=['zi', 'mu', 'nz', 'mo', '', 'acs']  acs=['bt', 'km', 'zu'] sps=['zi', 'mu', 'nz', 'mo', '', 'acs']  acs=['bt', 'km', 'zu'] sps=['zi', 'mu', 'nz', 'mo', '', 'acs']
 黄色缎带	hd;nh se;xm dr;iu dl;lw
 心中的永无岛	xn;hx vs;dg de;ue ys;ik wu;du dk;xv
 咕噜咕噜转不停	gu;dc lu;dw gu;dc lu;dw vr;ym bu;cb ty;jg
@@ -118446,7 +118446,7 @@ use_preset_vocabulary: false
 人与人体质不同不能一概而论	rf;jr yu;fa rf;jr ti;je vi;xn bu;cb ts;mf bu;cb ng;kv yi;fi gl;ei er;le lp;sj
 呜哇宇宙作曲营	wu;dx wa;dg yu;wf vb;wd zo;jw qu;yq yy;lw
 绫野光希	ly;ig ye;di gd;mg xi;bn
-歌合戦	ge;zz he;jd vj;kq
+# BAD2: # BAD2: # BAD2: # BAD2: 歌合戦	ge;zz he;jd vj;kq  acs=['zz', 'jd'] sps=['ge', 'he', 'vj']  acs=['zz', 'jd'] sps=['ge', 'he', 'vj', '', 'acs']  acs=['zz', 'jd'] sps=['ge', 'he', 'vj', '', 'acs']  acs=['zz', 'jd'] sps=['ge', 'he', 'vj', '', 'acs']
 末世二轮之旅	mo;fe ui;la er;me lp;yj vi;ri lv;le
 男人中的女人	nj;qs rf;jr vs;dg de;ue nv;bn rf;jr
 岬百合子	jw;vs bl;fu he;jd zi;hi
@@ -118793,7 +118793,7 @@ use_preset_vocabulary: false
 控制中心	ks;ue vi;qr vs;dg xn;hx
 我以灵魂注视你的心	wo;tu yi;vj ly;bc hp;ba vu;ki ui;fe ni;jx de;ue xn;hx
 向远方	xd;tm yr;mp fh;lf
-取扱注意	qu;qr xi;uc vu;ki yi;xh
+# BAD2: # BAD2: # BAD2: # BAD2: 取扱注意	qu;qr xi;uc vu;ki yi;xh  acs=['qr', 'ki', 'xh'] sps=['qu', 'xi', 'vu', 'yi']  acs=['qr', 'ki', 'xh'] sps=['qu', 'xi', 'vu', 'yi', '', 'acs']  acs=['qr', 'ki', 'xh'] sps=['qu', 'xi', 'vu', 'yi', '', 'acs']  acs=['qr', 'ki', 'xh'] sps=['qu', 'xi', 'vu', 'yi', '', 'acs']
 阿奈里斯基尼奥内斯	aa;tz nl;mf li;dl si;zh ji;zh ni;cv ao;tm nz;mj si;zh
 特里诺兰	te;qg li;dl no;sl lj;ht
 几星霜	ji;oj xy;ol ud;te
@@ -119271,7 +119271,7 @@ use_preset_vocabulary: false
 伪装魔种	wz;ji vd;ag mo;za vs;xd
 阴沉书呆魔术师	yn;tv if;kw uu;aa dl;de mo;za uu;ei ui;pf
 成为了德古拉的男人的故事	ig;na wz;is le;rl de;wn gu;cg la;ui de;ue nj;qs rf;jr de;ue gu;ch ui;fd
-糀谷智司	hw;pl gu;hg vi;od si;af
+# BAD2: # BAD2: # BAD2: # BAD2: 糀谷智司	hw;pl gu;hg vi;od si;af  acs=['hg', 'od', 'af'] sps=['hw', 'gu', 'vi', 'si']  acs=['hg', 'od', 'af'] sps=['hw', 'gu', 'vi', 'si', '', 'acs']  acs=['hg', 'od', 'af'] sps=['hw', 'gu', 'vi', 'si', '', 'acs']  acs=['hg', 'od', 'af'] sps=['hw', 'gu', 'vi', 'si', '', 'acs']
 旗见绘里香	qi;le jm;ej hv;ij li;dl xd;xo
 你所向往的原野	ni;jx so;mt xd;tm wh;wi de;ue yr;xu ye;di
 松田安气	ss;eh tm;qt an;wb qi;vq
@@ -119693,7 +119693,7 @@ use_preset_vocabulary: false
 藏里见	ch;ln li;dl jm;ej
 假面骑士铠	jw;jc mm;bm qi;nm ui;gs kl;zv
 新干线超硬冰淇淋	xn;ie gj;eg xm;if ik;pp yy;mf by;wk qi;kz ln;ke
-向峠和喜	xd;tm qw;vy he;xd xi;hd
+# BAD2: # BAD2: # BAD2: # BAD2: 向峠和喜	xd;tm qw;vy he;xd xi;hd  acs=['tm', 'xd', 'hd'] sps=['xd', 'qw', 'he', 'xi']  acs=['tm', 'xd', 'hd'] sps=['xd', 'qw', 'he', 'xi', '', 'acs']  acs=['tm', 'xd', 'hd'] sps=['xd', 'qw', 'he', 'xi', '', 'acs']  acs=['tm', 'xd', 'hd'] sps=['xd', 'qw', 'he', 'xi', '', 'acs']
 注射	vu;ki ue;zk
 极具自我色彩的回复	ji;ec ju;qh zi;oi wo;tu se;xm cl;ye de;ue da;rd fu;eo
 土气又不起眼的我从今天起就要结束了	tu;gt qi;vq yb;ry bu;cb qi;pv yj;qi de;ue wo;tu cs;jj jn;ja tm;fm qi;pv jq;gy yk;vb jx;ig uu;xs le;rl
@@ -119929,7 +119929,7 @@ use_preset_vocabulary: false
 沁心浓茶	qn;kh xn;hx ns;kw ia;lj
 黎觞羽	li;xp uh;xt yu;zv
 皇俄酱	hd;un ee;jt jd;al
-徐妏	xu;wj wf;bv
+# BAD2: # BAD2: # BAD2: # BAD2: 徐妏	xu;wj wf;bv  acs=['wj'] sps=['xu', 'wf']  acs=['wj'] sps=['xu', 'wf', '', 'acs']  acs=['wj'] sps=['xu', 'wf', '', 'acs']  acs=['wj'] sps=['xu', 'wf', '', 'acs']
 皆城总士	jx;vv ig;gn zs;hd ui;gs
 薄叶律	bk;lk ye;dn lv;wb
 建筑物图鉴	jm;bu vu;ru wu;qn tu;rh jm;pr
@@ -120464,7 +120464,7 @@ use_preset_vocabulary: false
 奎良	kv;mg ld;ii
 优绩主义败者	yb;jo ji;ia vu;in yi;ib bl;oh ve;qo
 天手古舞	tm;fm ub;us gu;cg wu;el
-目撃	mu;qm ji;yr
+# BAD2: # BAD2: # BAD2: # BAD2: 目撃	mu;qm ji;yr  acs=['qm'] sps=['mu', 'ji']  acs=['qm'] sps=['mu', 'ji', '', 'acs']  acs=['qm'] sps=['mu', 'ji', '', 'acs']  acs=['qm'] sps=['mu', 'ji', '', 'acs']
 底色理论	di;xb se;xm li;nd lp;sj
 数学之战	uu;pb xt;kw vi;ri vj;yd
 谒见	ye;so jm;ej
@@ -121844,7 +121844,7 @@ use_preset_vocabulary: false
 喜羊羊与灰太狼之古古怪界有古怪	xi;hd yh;gy yh;gy yu;fa hv;nc tl;mi lh;mi vi;ri gu;cg gu;cg gy;hr jx;qj yb;nv gu;cg gy;hr
 西格德斯蒂比约恩森	xi;vx ge;es de;wn si;zh di;li bi;vv yt;in en;rm sf;ee
 樱花绽放未来恋爱梦	yy;eo hw;lj vj;iw fh;lh wz;aw ll;ah lm;zc ai;yw mg;ee
-陆奥驹絽	lu;tu ao;tm ju;ng lv;id
+# BAD2: # BAD2: # BAD2: # BAD2: 陆奥驹絽	lu;tu ao;tm ju;ng lv;id  acs=['tu', 'tm', 'ng'] sps=['lu', 'ao', 'ju', 'lv']  acs=['tu', 'tm', 'ng'] sps=['lu', 'ao', 'ju', 'lv', '', 'acs']  acs=['tu', 'tm', 'ng'] sps=['lu', 'ao', 'ju', 'lv', '', 'acs']  acs=['tu', 'tm', 'ng'] sps=['lu', 'ao', 'ju', 'lv', '', 'acs']
 雪姑娘	xt;tb gu;bc nd;bi
 马顿	ma;nm dp;fs
 盘古终端	pj;ia gu;cg vs;ih dr;iv
@@ -122223,7 +122223,7 @@ use_preset_vocabulary: false
 塔卫二	ta;gl wz;zf er;me
 伪阳角	wz;ji yh;to jc;xt
 阿尔比娜	aa;tz er;xy bi;vv na;ba
-一家団栾	yi;fi jw;wj tr;rk lr;zc
+# BAD2: # BAD2: # BAD2: # BAD2: 一家団栾	yi;fi jw;wj tr;rk lr;zc  acs=['fi', 'wj', 'zc'] sps=['yi', 'jw', 'tr', 'lr']  acs=['fi', 'wj', 'zc'] sps=['yi', 'jw', 'tr', 'lr', '', 'acs']  acs=['fi', 'wj', 'zc'] sps=['yi', 'jw', 'tr', 'lr', '', 'acs']  acs=['fi', 'wj', 'zc'] sps=['yi', 'jw', 'tr', 'lr', '', 'acs']
 李舜臣	li;eh up;yw if;qc
 伦理之棺	lp;jj li;nd vi;ri gr;ew
 萨姆斯亚兰	sa;lt mu;bk si;zh ya;fc lj;ht
@@ -122402,7 +122402,7 @@ use_preset_vocabulary: false
 索拉里斯星	so;nw la;ui li;dl si;zh xy;ol
 星宫云	xy;ol gs;wd yp;by
 猫系	mk;ml xi;ti
-染谷燿	rj;kk gu;hg yk;cz
+# BAD2: # BAD2: # BAD2: # BAD2: 染谷燿	rj;kk gu;hg yk;cz  acs=['kk', 'hg'] sps=['rj', 'gu', 'yk']  acs=['kk', 'hg'] sps=['rj', 'gu', 'yk', '', 'acs']  acs=['kk', 'hg'] sps=['rj', 'gu', 'yk', '', 'acs']  acs=['kk', 'hg'] sps=['rj', 'gu', 'yk', '', 'acs']
 斗篷与匕首	db;jd pg;rh yu;fa bi;vb ub;ho
 致有朝一日的你	vi;yh yb;nv vk;no yi;fi ri;or de;ue ni;jx
 小动物系	xc;yx ds;bs wu;qn xi;ti
@@ -122514,7 +122514,7 @@ use_preset_vocabulary: false
 柔和地相恋	rb;it he;xd di;ge xd;eq lm;zc
 闪耀的季节	uj;aj yk;mz de;ue ji;xh jx;lz
 诸位再	vu;sq wz;ji zl;fm
-姉川诚	zi;bf ir;oc ig;sn
+# BAD2: # BAD2: # BAD2: # BAD2: 姉川诚	zi;bf ir;oc ig;sn  acs=['oc', 'sn'] sps=['zi', 'ir', 'ig']  acs=['oc', 'sn'] sps=['zi', 'ir', 'ig', '', 'acs']  acs=['oc', 'sn'] sps=['zi', 'ir', 'ig', '', 'acs']  acs=['oc', 'sn'] sps=['zi', 'ir', 'ig', '', 'acs']
 绝影	jt;ix yy;og
 爱丝卡与罗吉的炼金工房	ai;yw si;ii ka;yf yu;fa lo;yl ji;gd de;ue lm;cr jn;zj gs;ug fh;ml
 胡蝶绮	hu;cv dx;cl qi;im
@@ -122581,7 +122581,7 @@ use_preset_vocabulary: false
 从今天开始的自由职人生活	cs;jj jn;ja tm;fm kl;fl ui;bk de;ue zi;oi yb;dy vi;qd rf;jr ug;ls ho;ka
 这个祭品都不听人说话	ve;vu ge;jg ji;hf pn;dd db;qo bu;cb ty;dt rf;jr uo;sh hw;sa
 治愈魔法的错误使用法	vi;kk yu;jv mo;za fa;kg de;ue co;zl wu;sd ui;jf ys;ty fa;kg
-论苺	lp;sj mz;lk
+# BAD2: # BAD2: # BAD2: # BAD2: 论苺	lp;sj mz;lk  acs=['sj'] sps=['lp', 'mz']  acs=['sj'] sps=['lp', 'mz', '', 'acs']  acs=['sj'] sps=['lp', 'mz', '', 'acs']  acs=['sj'] sps=['lp', 'mz', '', 'acs']
 下北篇	xw;fy bz;av pm;rm
 没有日期的墓碑	mz;kr yb;nv ri;or qi;zh de;ue mu;lo bz;mu
 钉钉棒暴力团的日常	dy;za dy;za bh;ea bk;ol li;sl tr;rn de;ue ri;or ih;sr
@@ -122705,7 +122705,7 @@ use_preset_vocabulary: false
 植愈之旅	vi;en yu;jv vi;ri lv;le
 魅惑的妈妈与甜蜜的榨取	mz;aa ho;pd de;ue ma;bn ma;bn yu;fa tm;az mi;wh de;ue va;ee qu;qr
 等级提升改变人生命运	dg;rg ji;ic ti;uo ug;tl gl;vh bm;zc rf;jr ug;ls my;jd yp;bu
-犇木実留久	bf;qq mu;em ui;wa lq;bq jq;xi
+# BAD2: # BAD2: # BAD2: # BAD2: 犇木実留久	bf;qq mu;em ui;wa lq;bq jq;xi  acs=['qq', 'em', 'bq', 'xi'] sps=['bf', 'mu', 'ui', 'lq', 'jq']  acs=['qq', 'em', 'bq', 'xi'] sps=['bf', 'mu', 'ui', 'lq', 'jq', '', 'acs']  acs=['qq', 'em', 'bq', 'xi'] sps=['bf', 'mu', 'ui', 'lq', 'jq', '', 'acs']  acs=['qq', 'em', 'bq', 'xi'] sps=['bf', 'mu', 'ui', 'lq', 'jq', '', 'acs']
 新大地之炼金工房	xn;ie da;md di;ge vi;ri lm;cr jn;zj gs;ug fh;ml
 伊莉斯的工作室	yi;jb li;lx si;zh de;ue gs;ug zo;jw ui;wy
 自由的天空	zi;oi yb;dy de;ue tm;fm ks;eu
@@ -122752,8 +122752,8 @@ use_preset_vocabulary: false
 早潮	zk;on ik;kn
 弗雷斯贝尔古的少女	fu;tf lz;tq si;zh bz;ob er;xy gu;cg de;ue uk;yt nv;bn
 的世界自由过活	de;ue ui;la jx;qj zi;oi yb;dy go;ku ho;ka
-基沃托斯晄轮大祭	ji;zh wo;kt to;ut si;zh hd;om lp;yj da;md ji;hf
-転结	vr;yb jx;ig
+# BAD2: # BAD2: # BAD2: # BAD2: 基沃托斯晄轮大祭	ji;zh wo;kt to;ut si;zh hd;om lp;yj da;md ji;hf  acs=['zh', 'kt', 'ut', 'zh', 'yj', 'md', 'hf'] sps=['ji', 'wo', 'to', 'si', 'hd', 'lp', 'da', 'ji']  acs=['zh', 'kt', 'ut', 'zh', 'yj', 'md', 'hf'] sps=['ji', 'wo', 'to', 'si', 'hd', 'lp', 'da', 'ji', '', 'acs']  acs=['zh', 'kt', 'ut', 'zh', 'yj', 'md', 'hf'] sps=['ji', 'wo', 'to', 'si', 'hd', 'lp', 'da', 'ji', '', 'acs']  acs=['zh', 'kt', 'ut', 'zh', 'yj', 'md', 'hf'] sps=['ji', 'wo', 'to', 'si', 'hd', 'lp', 'da', 'ji', '', 'acs']
+# BAD2: # BAD2: # BAD2: # BAD2: 転结	vr;yb jx;ig  acs=['ig'] sps=['vr', 'jx']  acs=['ig'] sps=['vr', 'jx', '', 'acs']  acs=['ig'] sps=['vr', 'jx', '', 'acs']  acs=['ig'] sps=['vr', 'jx', '', 'acs']
 在与你相伴的地方	zl;ng yu;fa ni;jx xd;eq bj;jh de;ue di;ge fh;lf
 龙姬混	ls;tl ji;bq hp;ko
 欢迎来到铭治馆	hr;re yy;bz ll;ah dk;yp my;zl vi;kk gr;qw
@@ -122928,7 +122928,7 @@ use_preset_vocabulary: false
 夏季大会篇	xw;fo ji;xh da;md hv;jb pm;rm
 不连续存在	bu;cb lm;yu xu;in cp;ng zl;ng
 天翊	tm;fm yi;iz
-吸血女王伝	xi;dc xt;ta nv;bn wh;nw yp;jb
+# BAD2: # BAD2: # BAD2: # BAD2: 吸血女王伝	xi;dc xt;ta nv;bn wh;nw yp;jb  acs=['dc', 'ta', 'bn', 'nw'] sps=['xi', 'xt', 'nv', 'wh', 'yp']  acs=['dc', 'ta', 'bn', 'nw'] sps=['xi', 'xt', 'nv', 'wh', 'yp', '', 'acs']  acs=['dc', 'ta', 'bn', 'nw'] sps=['xi', 'xt', 'nv', 'wh', 'yp', '', 'acs']  acs=['dc', 'ta', 'bn', 'nw'] sps=['xi', 'xt', 'nv', 'wh', 'yp', '', 'acs']
 可爱小女孩被人间最强呵护长大	ke;zk ai;yw xc;yx nv;bn hl;hk bz;tr rf;jr jm;ao zv;oq qd;bd he;dz hu;um vh;pc da;md
 阿丽侧	aa;tz li;fv ce;jo
 今晚也来追求你	jn;ja wj;ow ye;ey ll;ah vv;tk qq;fk ni;jx
@@ -123060,7 +123060,7 @@ use_preset_vocabulary: false
 三年级亮相舞台	sj;ts nm;ev ji;ic ld;go xd;eq wu;el tl;kd
 蚂蚁竞走十年了	ma;cn yi;ci jy;id zb;pz ui;ns nm;ev le;rl
 永远之扉	ys;ik yr;mp vi;ri fz;mr
-筿崎丙	xc;rh qi;vm by;fm
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎丙	xc;rh qi;vm by;fm  acs=['vm', 'fm'] sps=['xc', 'qi', 'by']  acs=['vm', 'fm'] sps=['xc', 'qi', 'by', '', 'acs']  acs=['vm', 'fm'] sps=['xc', 'qi', 'by', '', 'acs']  acs=['vm', 'fm'] sps=['xc', 'qi', 'by', '', 'acs']
 玉米加农炮	yu;ni mi;pm jw;sd ns;wt pk;cn
 园崎组长	yr;rm qi;vm zu;if vh;pc
 帆羽来爱	fj;ro yu;zv ll;ah ai;yw
@@ -123072,13 +123072,13 @@ use_preset_vocabulary: false
 我的花园世界	wo;tu de;ue hw;lj yr;rm ui;la jx;qj
 新艾利都入住指南	xn;ie ai;lb li;xp du;qo ru;ju vu;ji vi;uv nj;nm
 谏山真实	jm;sx uj;vs vf;nq ui;ww
-筿原孝太朗	xc;rh yr;xu xc;qh tl;mi lh;ii
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原孝太朗	xc;rh yr;xu xc;qh tl;mi lh;ii  acs=['xu', 'qh', 'mi', 'ii'] sps=['xc', 'yr', 'xc', 'tl', 'lh']  acs=['xu', 'qh', 'mi', 'ii'] sps=['xc', 'yr', 'xc', 'tl', 'lh', '', 'acs']  acs=['xu', 'qh', 'mi', 'ii'] sps=['xc', 'yr', 'xc', 'tl', 'lh', '', 'acs']  acs=['xu', 'qh', 'mi', 'ii'] sps=['xc', 'yr', 'xc', 'tl', 'lh', '', 'acs']
 虚无魔者	xu;zc wu;du mo;za ve;qo
 石芸	ui;ms yp;lb
 我不会忘记你	wo;tu bu;cb hv;jb wh;fh ji;sv ni;jx
 灵画师	ly;bc hw;fq ui;pf
 花散光士郎	hw;lj sj;lv gd;mg ui;gs lh;ii
-筿咲爱瑠	xc;rh xc;dh ai;yw lq;nb
+# BAD2: # BAD2: # BAD2: # BAD2: 筿咲爱瑠	xc;rh xc;dh ai;yw lq;nb  acs=['dh', 'yw', 'nb'] sps=['xc', 'xc', 'ai', 'lq']  acs=['dh', 'yw', 'nb'] sps=['xc', 'xc', 'ai', 'lq', '', 'acs']  acs=['dh', 'yw', 'nb'] sps=['xc', 'xc', 'ai', 'lq', '', 'acs']  acs=['dh', 'yw', 'nb'] sps=['xc', 'xc', 'ai', 'lq', '', 'acs']
 谢玄	xx;sz xr;zi
 琳浩英雄传	ln;ne hk;kq yy;lm xs;nk vr;jm
 小登厨	xc;yx dg;hz iu;xz
@@ -123143,7 +123143,7 @@ use_preset_vocabulary: false
 你可千万不能变成那样	ni;jx ke;zk qm;lq wj;fp bu;cb ng;kv bm;zc ig;na na;au yh;eg
 灵魂护送船	ly;bc hp;ba hu;um ss;hm ir;io
 潘掌柜	pj;kt vh;su gv;en
-筿田渚王也	xc;rh tm;qt vu;kq wh;nw ye;ey
+# BAD2: # BAD2: # BAD2: # BAD2: 筿田渚王也	xc;rh tm;qt vu;kq wh;nw ye;ey  acs=['qt', 'kq', 'nw', 'ey'] sps=['xc', 'tm', 'vu', 'wh', 'ye']  acs=['qt', 'kq', 'nw', 'ey'] sps=['xc', 'tm', 'vu', 'wh', 'ye', '', 'acs']  acs=['qt', 'kq', 'nw', 'ey'] sps=['xc', 'tm', 'vu', 'wh', 'ye', '', 'acs']  acs=['qt', 'kq', 'nw', 'ey'] sps=['xc', 'tm', 'vu', 'wh', 'ye', '', 'acs']
 成为朋友的地方	ig;na wz;is pg;vv yb;nr de;ue di;ge fh;lf
 黑黑的白描	hz;ph hz;ph de;ue bl;ub mc;ul
 涅普露	nx;ko pu;hc lu;tp
@@ -123162,7 +123162,7 @@ use_preset_vocabulary: false
 心跳加速的约会	xn;hx tc;pp jw;sd su;xu de;ue yt;in hv;jb
 早川直美	zk;on ir;oc vi;nq mz;gm
 摘苹果	vl;ui py;le go;qe
-筿原姬子	xc;rh yr;xu ji;bq zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原姬子	xc;rh yr;xu ji;bq zi;hi  acs=['xu', 'bq', 'hi'] sps=['xc', 'yr', 'ji', 'zi']  acs=['xu', 'bq', 'hi'] sps=['xc', 'yr', 'ji', 'zi', '', 'acs']  acs=['xu', 'bq', 'hi'] sps=['xc', 'yr', 'ji', 'zi', '', 'acs']  acs=['xu', 'bq', 'hi'] sps=['xc', 'yr', 'ji', 'zi', '', 'acs']
 泽田亚希	ze;kr tm;qt ya;fc xi;bn
 下睫毛明显	xw;fy jx;qf mk;vm my;ov xm;oc
 汪大砰	wh;kn da;md pg;me
@@ -123181,7 +123181,7 @@ use_preset_vocabulary: false
 月光碎片	yt;vy gd;mg sv;mz pm;ap
 二次元狂热	er;me ci;we yr;mp kd;mn re;uk
 秋梦是个理科生	qq;xc mg;ee ui;ot ge;jg li;nd ke;xj ug;ls
-筿崎亚织	xc;rh qi;vm ya;fc vi;id
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎亚织	xc;rh qi;vm ya;fc vi;id  acs=['vm', 'fc', 'id'] sps=['xc', 'qi', 'ya', 'vi']  acs=['vm', 'fc', 'id'] sps=['xc', 'qi', 'ya', 'vi', '', 'acs']  acs=['vm', 'fc', 'id'] sps=['xc', 'qi', 'ya', 'vi', '', 'acs']  acs=['vm', 'fc', 'id'] sps=['xc', 'qi', 'ya', 'vi', '', 'acs']
 乌屋茶房	wu;xu wu;cy ia;lj fh;ml
 为闪耀的你	wz;is uj;aj yk;mz de;ue ni;jx
 老爷子	lk;ql ye;hb zi;hi
@@ -123190,16 +123190,16 @@ use_preset_vocabulary: false
 期间限定	qi;zh jm;ao xm;ti dy;wt
 证命赞歌	vg;sf my;jd zj;qp ge;zz
 村田雨月	cp;ek tm;qt yu;tv yt;vy
-闵丞釪	mn;av ig;ak hw;zf
+# BAD2: # BAD2: # BAD2: # BAD2: 闵丞釪	mn;av ig;ak hw;zf  acs=['av', 'ak'] sps=['mn', 'ig', 'hw']  acs=['av', 'ak'] sps=['mn', 'ig', 'hw', '', 'acs']  acs=['av', 'ak'] sps=['mn', 'ig', 'hw', '', 'acs']  acs=['av', 'ak'] sps=['mn', 'ig', 'hw', '', 'acs']
 奥图罗贾尔斯	ao;tm tu;rh lo;yl jw;vo er;xy si;zh
 朔望凝待之庭	uo;hs wh;fv ny;wv dl;wg vi;ri ty;xt
 黄雀问经	hd;nh qt;yu wf;ad jy;ir
-筿原皋月	xc;rh yr;xu gk;um yt;vy
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原皋月	xc;rh yr;xu gk;um yt;vy  acs=['xu', 'um', 'vy'] sps=['xc', 'yr', 'gk', 'yt']  acs=['xu', 'um', 'vy'] sps=['xc', 'yr', 'gk', 'yt', '', 'acs']  acs=['xu', 'um', 'vy'] sps=['xc', 'yr', 'gk', 'yt', '', 'acs']  acs=['xu', 'um', 'vy'] sps=['xc', 'yr', 'gk', 'yt', '', 'acs']
 尼古喵喵	ni;cv gu;cg mc;dl mc;dl
 黎明前	li;xp my;ov qm;hv
 数码宝贝拯救队	uu;pb ma;mn bk;wn bz;ob vg;ua jq;fk dv;tj
 闵珍	mn;av vf;nj
-筿之森弓	xc;rh vi;ri sf;ee gs;bg
+# BAD2: # BAD2: # BAD2: # BAD2: 筿之森弓	xc;rh vi;ri sf;ee gs;bg  acs=['ri', 'ee', 'bg'] sps=['xc', 'vi', 'sf', 'gs']  acs=['ri', 'ee', 'bg'] sps=['xc', 'vi', 'sf', 'gs', '', 'acs']  acs=['ri', 'ee', 'bg'] sps=['xc', 'vi', 'sf', 'gs', '', 'acs']  acs=['ri', 'ee', 'bg'] sps=['xc', 'vi', 'sf', 'gs', '', 'acs']
 电能豌豆射手	dm;oa ng;kv wj;zw db;zd ue;zk ub;us
 灵毓秀	ly;bc yu;ek xq;xv
 骨龙的宝贝	gu;fg ls;tl de;ue bk;wn bz;ob
@@ -123251,7 +123251,7 @@ use_preset_vocabulary: false
 琴音蒙塔涅	qn;nn yn;xy mg;lw ta;gl nx;ko
 薇斯珀	wz;lw si;zh po;nu
 北极星剃刀	bz;av ji;ec xy;ol ti;ht dk;pd
-右原筿生	yb;nd yr;xu xc;rh ug;ls
+# BAD2: # BAD2: # BAD2: # BAD2: 右原筿生	yb;nd yr;xu xc;rh ug;ls  acs=['nd', 'xu', 'ls'] sps=['yb', 'yr', 'xc', 'ug']  acs=['nd', 'xu', 'ls'] sps=['yb', 'yr', 'xc', 'ug', '', 'acs']  acs=['nd', 'xu', 'ls'] sps=['yb', 'yr', 'xc', 'ug', '', 'acs']  acs=['nd', 'xu', 'ls'] sps=['yb', 'yr', 'xc', 'ug', '', 'acs']
 红色梦想	hs;iu se;xm mg;ee xd;eq
 香川英行	xd;xo ir;oc yy;lm xy;px
 不久成为夫妇的二人	bu;cb jq;xi ig;na wz;is fu;hf fu;bb de;ue er;me rf;jr
@@ -123265,7 +123265,7 @@ use_preset_vocabulary: false
 暗川理子	an;ox ir;oc li;nd zi;hi
 你将在我心中	ni;jx jd;al zl;ng wo;tu xn;hx vs;dg
 忆相逢	yi;ha xd;eq fg;ha
-秋筿宫真子	qq;xc xc;rh gs;wd vf;nq zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 秋筿宫真子	qq;xc xc;rh gs;wd vf;nq zi;hi  acs=['xc', 'wd', 'nq', 'hi'] sps=['qq', 'xc', 'gs', 'vf', 'zi']  acs=['xc', 'wd', 'nq', 'hi'] sps=['qq', 'xc', 'gs', 'vf', 'zi', '', 'acs']  acs=['xc', 'wd', 'nq', 'hi'] sps=['qq', 'xc', 'gs', 'vf', 'zi', '', 'acs']  acs=['xc', 'wd', 'nq', 'hi'] sps=['qq', 'xc', 'gs', 'vf', 'zi', '', 'acs']
 幻灯花火	hr;ia dg;ca hw;lj ho;ch
 奇招百出的维多利亚	qi;mz vk;up bl;fu iu;sm de;ue wz;iu do;ll li;xp ya;fc
 占星师	vj;yd xy;ol ui;pf
@@ -123338,7 +123338,7 @@ use_preset_vocabulary: false
 求救者之诗	qq;fk jq;fk ve;qo vi;ri ui;sg
 说谎的马卡龙	uo;sh hd;sl de;ue ma;nm ka;yf ls;tl
 篇章	pm;rm vh;xn
-园部筿	yr;rm bu;id xc;rh
+# BAD2: # BAD2: # BAD2: # BAD2: 园部筿	yr;rm bu;id xc;rh  acs=['rm', 'id'] sps=['yr', 'bu', 'xc']  acs=['rm', 'id'] sps=['yr', 'bu', 'xc', '', 'acs']  acs=['rm', 'id'] sps=['yr', 'bu', 'xc', '', 'acs']  acs=['rm', 'id'] sps=['yr', 'bu', 'xc', '', 'acs']
 勇树奥利维娅	ys;kt uu;er ao;tm li;xp wz;iu ya;bf
 维琳娜	wz;iu ln;ne na;ba
 夏涵	xw;fo hj;ka
@@ -123350,7 +123350,7 @@ use_preset_vocabulary: false
 今夜且贪欢	jn;ja ye;zj qx;fq tj;ja hr;re
 黄眉大王	hd;nh mz;cq da;md wh;nw
 德罗斯桑托斯	de;wn lo;yl si;zh sh;rr to;ut si;zh
-筿山城	xc;rh uj;vs ig;gn
+# BAD2: # BAD2: # BAD2: # BAD2: 筿山城	xc;rh uj;vs ig;gn  acs=['vs', 'gn'] sps=['xc', 'uj', 'ig']  acs=['vs', 'gn'] sps=['xc', 'uj', 'ig', '', 'acs']  acs=['vs', 'gn'] sps=['xc', 'uj', 'ig', '', 'acs']  acs=['vs', 'gn'] sps=['xc', 'uj', 'ig', '', 'acs']
 银琰	yn;zi yj;nc
 拜年纪动画分会场	bl;uf nm;ev ji;iv ds;bs hw;fq ff;hp hv;jb ih;ga
 野马尘埃	ye;di ma;nm if;yg ai;gk
@@ -123364,12 +123364,12 @@ use_preset_vocabulary: false
 奔往琥珀之都	bf;mn wh;wi hu;nz po;nu vi;ri du;qo
 美男王子	mz;gm nj;qs wh;nw zi;hi
 驹泽乃依	ju;ng ze;kr nl;vn yi;jt
-筿目夜鹤	xc;rh mu;qm ye;zj he;wu
+# BAD2: # BAD2: # BAD2: # BAD2: 筿目夜鹤	xc;rh mu;qm ye;zj he;wu  acs=['qm', 'zj', 'wu'] sps=['xc', 'mu', 'ye', 'he']  acs=['qm', 'zj', 'wu'] sps=['xc', 'mu', 'ye', 'he', '', 'acs']  acs=['qm', 'zj', 'wu'] sps=['xc', 'mu', 'ye', 'he', '', 'acs']  acs=['qm', 'zj', 'wu'] sps=['xc', 'mu', 'ye', 'he', '', 'acs']
 喜欢速通游戏的玩家在废设定异世界无双	xi;hd hr;re su;xu ts;kt yb;kl xi;rp de;ue wj;nm jw;wj zl;ng fz;xs ue;sr dy;wt yi;vl ui;la jx;qj wu;du ud;rr
 婚礼蛋糕	hp;bb li;fa dj;tc gk;pg
 朝着各自的未来	ik;no ve;gq ge;sg zi;oi de;ue wz;aw ll;ah
 审判之魂	uf;wo pj;hu vi;ri hp;ba
-筿崎亚由美	xc;rh qi;vm ya;fc yb;dy mz;gm
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎亚由美	xc;rh qi;vm ya;fc yb;dy mz;gm  acs=['vm', 'fc', 'dy', 'gm'] sps=['xc', 'qi', 'ya', 'yb', 'mz']  acs=['vm', 'fc', 'dy', 'gm'] sps=['xc', 'qi', 'ya', 'yb', 'mz', '', 'acs']  acs=['vm', 'fc', 'dy', 'gm'] sps=['xc', 'qi', 'ya', 'yb', 'mz', '', 'acs']  acs=['vm', 'fc', 'dy', 'gm'] sps=['xc', 'qi', 'ya', 'yb', 'mz', '', 'acs']
 元井健雄	yr;mp jy;qj jm;jb xs;nk
 福原多闻	fu;ff yr;xu do;ll wf;aq
 两人迟早会成为夫妻	ld;ml rf;jr ii;ci zk;on hv;jb ig;na wz;is fu;hf qi;fb
@@ -123386,7 +123386,7 @@ use_preset_vocabulary: false
 白鹤	bl;ub he;wu
 兰睿	lj;ht rv;gh
 烦恼	fj;cw nk;hz
-筿原渚	xc;rh yr;xu vu;kq
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原渚	xc;rh yr;xu vu;kq  acs=['xu', 'kq'] sps=['xc', 'yr', 'vu']  acs=['xu', 'kq'] sps=['xc', 'yr', 'vu', '', 'acs']  acs=['xu', 'kq'] sps=['xc', 'yr', 'vu', '', 'acs']  acs=['xu', 'kq'] sps=['xc', 'yr', 'vu', '', 'acs']
 贝洛内	bz;ob lo;ks nz;mj
 足利义昭	zu;pu li;xp yi;ib vk;op
 桧山依子	gv;ej uj;vs yi;jt zi;hi
@@ -123402,7 +123402,7 @@ use_preset_vocabulary: false
 安布罗	an;wb bu;nr lo;yl
 史坦德	ui;db tj;go de;wn
 夏帆	xw;fo fj;ro
-筿原柚香	xc;rh yr;xu yb;ed xd;xo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原柚香	xc;rh yr;xu yb;ed xd;xo  acs=['xu', 'ed', 'xo'] sps=['xc', 'yr', 'yb', 'xd']  acs=['xu', 'ed', 'xo'] sps=['xc', 'yr', 'yb', 'xd', '', 'acs']  acs=['xu', 'ed', 'xo'] sps=['xc', 'yr', 'yb', 'xd', '', 'acs']  acs=['xu', 'ed', 'xo'] sps=['xc', 'yr', 'yb', 'xd', '', 'acs']
 妹物语	mz;ba wu;qn yu;sw
 无畏契约巴黎全球冠军赛	wu;du wz;qf qi;ap yt;in ba;mb li;xp qr;jn qq;nf gr;wm jp;wy sl;wq
 中华急行	vs;dg hw;jv ji;xb xy;px
@@ -123411,7 +123411,7 @@ use_preset_vocabulary: false
 编号	bm;im hk;df
 真深	vf;nq uf;kw
 四月八日	si;ys yt;vy ba;hb ri;or
-筿原世以子	xc;rh yr;xu ui;la yi;vj zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原世以子	xc;rh yr;xu ui;la yi;vj zi;hi  acs=['xu', 'la', 'vj', 'hi'] sps=['xc', 'yr', 'ui', 'yi', 'zi']  acs=['xu', 'la', 'vj', 'hi'] sps=['xc', 'yr', 'ui', 'yi', 'zi', '', 'acs']  acs=['xu', 'la', 'vj', 'hi'] sps=['xc', 'yr', 'ui', 'yi', 'zi', '', 'acs']  acs=['xu', 'la', 'vj', 'hi'] sps=['xc', 'yr', 'ui', 'yi', 'zi', '', 'acs']
 魔法之音	mo;za fa;kg vi;ri yn;xy
 提玛欧斯之眼光	ti;uo ma;nn ou;nb si;zh vi;ri yj;qi gd;mg
 吉罗德	ji;gd lo;yl de;wn
@@ -123427,14 +123427,14 @@ use_preset_vocabulary: false
 薇儿	wz;lw er;pe
 生姜蛋包饭	ug;ls jd;gb dj;tc bk;nv fj;qx
 詹姆斯华莱士	vj;xx mu;bk si;zh hw;jv ll;la ui;gs
-筿川文香	xc;rh ir;oc wf;vw xd;xo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿川文香	xc;rh ir;oc wf;vw xd;xo  acs=['oc', 'vw', 'xo'] sps=['xc', 'ir', 'wf', 'xd']  acs=['oc', 'vw', 'xo'] sps=['xc', 'ir', 'wf', 'xd', '', 'acs']  acs=['oc', 'vw', 'xo'] sps=['xc', 'ir', 'wf', 'xd', '', 'acs']  acs=['oc', 'vw', 'xo'] sps=['xc', 'ir', 'wf', 'xd', '', 'acs']
 官方账号	gr;wk fh;lf vh;op hk;df
 不虐待我的继母与继姐	bu;cb nt;zb dl;wg wo;tu de;ue ji;ip mu;km yu;fa ji;ip jx;bf
 亥班	hl;kh bj;np
 枪客	qd;ej ke;ws
 玛蕾	ma;nn lz;lt
 双野马	ud;rr ye;di ma;nm
-秋筿姬香	qq;xc xc;rh ji;bq xd;xo
+# BAD2: # BAD2: # BAD2: # BAD2: 秋筿姬香	qq;xc xc;rh ji;bq xd;xo  acs=['xc', 'bq', 'xo'] sps=['qq', 'xc', 'ji', 'xd']  acs=['xc', 'bq', 'xo'] sps=['qq', 'xc', 'ji', 'xd', '', 'acs']  acs=['xc', 'bq', 'xo'] sps=['qq', 'xc', 'ji', 'xd', '', 'acs']  acs=['xc', 'bq', 'xo'] sps=['qq', 'xc', 'ji', 'xd', '', 'acs']
 田沼要	tm;qt vk;kp yk;vb
 惊天雷	jy;hg tm;fm lz;tq
 方清雪	fh;lf qy;ka xt;tb
@@ -123452,7 +123452,7 @@ use_preset_vocabulary: false
 段林希	dr;uf ln;ee xi;bn
 那些花儿	na;au xx;sv hw;lj er;pe
 兔毛手袋	tu;wt mk;vm ub;us dl;jp
-薗部筿	yr;lr bu;id xc;rh
+# BAD2: # BAD2: # BAD2: # BAD2: 薗部筿	yr;lr bu;id xc;rh  acs=['id'] sps=['yr', 'bu', 'xc']  acs=['id'] sps=['yr', 'bu', 'xc', '', 'acs']  acs=['id'] sps=['yr', 'bu', 'xc', '', 'acs']  acs=['id'] sps=['yr', 'bu', 'xc', '', 'acs']
 幻场	hr;ia ih;ga
 席上风花落	xi;xl uh;yf fg;ob hw;lj lo;lk
 哦齁爱	oo;dt hb;oq ai;yw
@@ -123525,7 +123525,7 @@ use_preset_vocabulary: false
 阿尔法蓝宝石	aa;tz er;xy fa;kg lj;lp bk;wn ui;ms
 叫吧	jc;di ba;dm
 远方的樱	yr;mp fh;lf de;ue yy;eo
-柊筿娅	vs;eh xc;rh ya;bf
+# BAD2: # BAD2: # BAD2: # BAD2: 柊筿娅	vs;eh xc;rh ya;bf  acs=['eh', 'bf'] sps=['vs', 'xc', 'ya']  acs=['eh', 'bf'] sps=['vs', 'xc', 'ya', '', 'acs']  acs=['eh', 'bf'] sps=['vs', 'xc', 'ya', '', 'acs']  acs=['eh', 'bf'] sps=['vs', 'xc', 'ya', '', 'acs']
 贫穷贵公子	pn;hp qs;es gv;co gs;hk zi;hi
 秋月信彦	qq;xc yt;vy xn;js yj;ix
 闫宝华	yj;at bk;wn hw;jv
@@ -123545,12 +123545,12 @@ use_preset_vocabulary: false
 叶安燃	ye;dn an;wb rj;cv
 望永艾玛	wh;fv ys;ik ai;lb ma;nn
 哈夫丹拉格纳森	ha;dj fu;hf dj;mz la;ui ge;es na;im sf;ee
-筿田源五郎	xc;rh tm;qt yr;kx wu;wu lh;ii
+# BAD2: # BAD2: # BAD2: # BAD2: 筿田源五郎	xc;rh tm;qt yr;kx wu;wu lh;ii  acs=['qt', 'kx', 'wu', 'ii'] sps=['xc', 'tm', 'yr', 'wu', 'lh']  acs=['qt', 'kx', 'wu', 'ii'] sps=['xc', 'tm', 'yr', 'wu', 'lh', '', 'acs']  acs=['qt', 'kx', 'wu', 'ii'] sps=['xc', 'tm', 'yr', 'wu', 'lh', '', 'acs']  acs=['qt', 'kx', 'wu', 'ii'] sps=['xc', 'tm', 'yr', 'wu', 'lh', '', 'acs']
 君上卿	jp;bt uh;yf qy;bi
 藤林奈绪江	tg;lv ln;ee nl;mf xu;iq jd;ku
 兰蒂斯	lj;ht di;li si;zh
 义堂亚美	yi;ib th;sg ya;fc mz;gm
-筿宫绫濑	xc;rh gs;wd ly;ig ll;kx
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫绫濑	xc;rh gs;wd ly;ig ll;kx  acs=['wd', 'ig', 'kx'] sps=['xc', 'gs', 'ly', 'll']  acs=['wd', 'ig', 'kx'] sps=['xc', 'gs', 'ly', 'll', '', 'acs']  acs=['wd', 'ig', 'kx'] sps=['xc', 'gs', 'ly', 'll', '', 'acs']  acs=['wd', 'ig', 'kx'] sps=['xc', 'gs', 'ly', 'll', '', 'acs']
 太极传奇	tl;mi ji;ec ir;jm qi;mz
 佐佐城信子	zo;jn zo;jn ig;gn xn;js zi;hi
 齐藤未莉依	qi;qq tg;lv wz;aw li;lx yi;jt
@@ -123570,7 +123570,7 @@ use_preset_vocabulary: false
 新芽萌动时	xn;ie ya;ll mg;lo ds;bs ui;ok
 唯独爱你	wz;du du;mc ai;yw ni;jx
 维诺姆之剑	wz;iu no;sl mu;bk vi;ri jm;jk
-筿田南	xc;rh tm;qt nj;nm
+# BAD2: # BAD2: # BAD2: # BAD2: 筿田南	xc;rh tm;qt nj;nm  acs=['qt', 'nm'] sps=['xc', 'tm', 'nj']  acs=['qt', 'nm'] sps=['xc', 'tm', 'nj', '', 'acs']  acs=['qt', 'nm'] sps=['xc', 'tm', 'nj', '', 'acs']  acs=['qt', 'nm'] sps=['xc', 'tm', 'nj', '', 'acs']
 盐渍蛞蝓	yj;gy zi;ka ko;ca yu;cj
 魔剑客	mo;za jm;jk ke;ws
 清明节	qy;ka my;ov jx;lz
@@ -123591,7 +123591,7 @@ use_preset_vocabulary: false
 星奈奈奈	xy;ol nl;mf nl;mf nl;mf
 木下宴	mu;em xw;fy yj;wo
 叫啊	jc;di aa;dt
-筿原侑	xc;rh yr;xu yb;jn
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原侑	xc;rh yr;xu yb;jn  acs=['xu', 'jn'] sps=['xc', 'yr', 'yb']  acs=['xu', 'jn'] sps=['xc', 'yr', 'yb', '', 'acs']  acs=['xu', 'jn'] sps=['xc', 'yr', 'yb', '', 'acs']  acs=['xu', 'jn'] sps=['xc', 'yr', 'yb', '', 'acs']
 绝美癫公死蟑螂	jt;ix mz;gm dm;an gs;hk si;gv vh;cx lh;ci
 孙悟天	sp;hy wu;hw tm;fm
 被抛弃圣女的美食异世界之旅	bz;tr pk;uk qi;bl ug;rg nv;bn de;ue mz;gm ui;qs yi;vl ui;la jx;qj vi;ri lv;le
@@ -123601,7 +123601,7 @@ use_preset_vocabulary: false
 荒川稔久	hd;lf ir;oc rf;xj jq;xi
 双子星	ud;rr zi;hi xy;ol
 新三国梗	xn;ie sj;ts go;rn gg;ef
-筿冢理子	xc;rh vs;wj li;nd zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿冢理子	xc;rh vs;wj li;nd zi;hi  acs=['wj', 'nd', 'hi'] sps=['xc', 'vs', 'li', 'zi']  acs=['wj', 'nd', 'hi'] sps=['xc', 'vs', 'li', 'zi', '', 'acs']  acs=['wj', 'nd', 'hi'] sps=['xc', 'vs', 'li', 'zi', '', 'acs']  acs=['wj', 'nd', 'hi'] sps=['xc', 'vs', 'li', 'zi', '', 'acs']
 陆万象	lq;tu wj;fp xd;wx
 烟雨时行	yj;cr yu;tv ui;ok xy;px
 色鬼	se;xm gv;ag
@@ -123631,14 +123631,14 @@ use_preset_vocabulary: false
 出血樱	iu;sm xx;ta yy;eo
 绿毛虫	lv;ib mk;vm is;cc
 语希尔	yu;sw xi;bn er;xy
-筿崎咲世子	xc;rh qi;vm xc;dh ui;la zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎咲世子	xc;rh qi;vm xc;dh ui;la zi;hi  acs=['vm', 'dh', 'la', 'hi'] sps=['xc', 'qi', 'xc', 'ui', 'zi']  acs=['vm', 'dh', 'la', 'hi'] sps=['xc', 'qi', 'xc', 'ui', 'zi', '', 'acs']  acs=['vm', 'dh', 'la', 'hi'] sps=['xc', 'qi', 'xc', 'ui', 'zi', '', 'acs']  acs=['vm', 'dh', 'la', 'hi'] sps=['xc', 'qi', 'xc', 'ui', 'zi', '', 'acs']
 大卫奇姆	da;md wz;zf qi;mz mu;bk
 莉莉丝巴尔德尔德	li;lx li;lx si;ii ba;mb er;xy de;wn er;xy de;wn
 岩元前辈的推荐	yj;vm yr;mp qm;hv bz;ry de;ue tv;uu jm;ln
 二见原莉莉子	er;me jm;ej yr;xu li;lx li;lx zi;hi
 哥德金麦齐	ge;zz de;wn jn;zj ml;ah qi;qq
 原创动画	yr;xu id;jz ds;bs hw;fq
-筿川栞子	xc;rh ir;oc kj;ee zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿川栞子	xc;rh ir;oc kj;ee zi;hi  acs=['oc', 'ee', 'hi'] sps=['xc', 'ir', 'kj', 'zi']  acs=['oc', 'ee', 'hi'] sps=['xc', 'ir', 'kj', 'zi', '', 'acs']  acs=['oc', 'ee', 'hi'] sps=['xc', 'ir', 'kj', 'zi', '', 'acs']  acs=['oc', 'ee', 'hi'] sps=['xc', 'ir', 'kj', 'zi', '', 'acs']
 沃贝儿火山地带	wo;kt bz;ob er;pe ho;ch uj;vs di;ge dl;lw
 才女的侍从	cl;nt nv;bn de;ue ui;jg cs;jj
 雨季边境	yu;tv ji;xh bm;su jy;gx
@@ -123649,13 +123649,13 @@ use_preset_vocabulary: false
 赌徒银行	du;oq tu;wp yn;zi hh;px
 宇垣瞳	yu;wf yr;gf ts;qi
 秋月白不白	qq;xc yt;vy bl;ub bu;cb bl;ub
-筿原礼	xc;rh yr;xu li;fa
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原礼	xc;rh yr;xu li;fa  acs=['xu', 'fa'] sps=['xc', 'yr', 'li']  acs=['xu', 'fa'] sps=['xc', 'yr', 'li', '', 'acs']  acs=['xu', 'fa'] sps=['xc', 'yr', 'li', '', 'acs']  acs=['xu', 'fa'] sps=['xc', 'yr', 'li', '', 'acs']
 宝宝毕业大集合	bk;wn bk;wn bi;vv ye;cy da;md ji;ue he;jd
 木野薰	mu;em ye;di xp;ll
-天草筿	tm;fm ck;lo xc;rh
+# BAD2: # BAD2: # BAD2: # BAD2: 天草筿	tm;fm ck;lo xc;rh  acs=['fm', 'lo'] sps=['tm', 'ck', 'xc']  acs=['fm', 'lo'] sps=['tm', 'ck', 'xc', '', 'acs']  acs=['fm', 'lo'] sps=['tm', 'ck', 'xc', '', 'acs']  acs=['fm', 'lo'] sps=['tm', 'ck', 'xc', '', 'acs']
 大叔喜欢可爱小玩意	da;md uu;yf xi;hd hr;re ke;zk ai;yw xc;yx wj;nm yi;xh
 猪排盖饭	vu;mq pl;ur gl;ga fj;qx
-筿原千寻	xc;rh yr;xu qm;lq xp;bk
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原千寻	xc;rh yr;xu qm;lq xp;bk  acs=['xu', 'lq', 'bk'] sps=['xc', 'yr', 'qm', 'xp']  acs=['xu', 'lq', 'bk'] sps=['xc', 'yr', 'qm', 'xp', '', 'acs']  acs=['xu', 'lq', 'bk'] sps=['xc', 'yr', 'qm', 'xp', '', 'acs']  acs=['xu', 'lq', 'bk'] sps=['xc', 'yr', 'qm', 'xp', '', 'acs']
 紫阳	zi;sv yh;to
 任亚明	rf;jt ya;fc my;ov
 沐易	mu;ke yi;on
@@ -123711,7 +123711,7 @@ use_preset_vocabulary: false
 路人小鹿	lu;ps rf;jr xc;yx lu;xl
 青之眼精灵	qy;av vi;ri yj;qi jy;pa ly;bc
 一号坦克	yi;fi hk;df tj;go ke;cp
-筿原圣良	xc;rh yr;xu ug;rg ld;ii
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原圣良	xc;rh yr;xu ug;rg ld;ii  acs=['xu', 'rg', 'ii'] sps=['xc', 'yr', 'ug', 'ld']  acs=['xu', 'rg', 'ii'] sps=['xc', 'yr', 'ug', 'ld', '', 'acs']  acs=['xu', 'rg', 'ii'] sps=['xc', 'yr', 'ug', 'ld', '', 'acs']  acs=['xu', 'rg', 'ii'] sps=['xc', 'yr', 'ug', 'ld', '', 'acs']
 小只芋	xc;yx vi;dh yu;lf
 大小姐龙套	da;md xc;yx jx;bf ls;tl tk;mp
 孙柏甫	sp;hy bl;eu fu;nf
@@ -123801,7 +123801,7 @@ use_preset_vocabulary: false
 灯月小夜曲	dg;ca yt;vy xc;yx ye;zj qu;yq
 樱花彼岸	yy;eo hw;lj bi;wr an;vx
 怪博士	gy;hr bo;nn ui;gs
-筿宫明瑠	xc;rh gs;wd my;ov lq;nb
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫明瑠	xc;rh gs;wd my;ov lq;nb  acs=['wd', 'ov', 'nb'] sps=['xc', 'gs', 'my', 'lq']  acs=['wd', 'ov', 'nb'] sps=['xc', 'gs', 'my', 'lq', '', 'acs']  acs=['wd', 'ov', 'nb'] sps=['xc', 'gs', 'my', 'lq', '', 'acs']  acs=['wd', 'ov', 'nb'] sps=['xc', 'gs', 'my', 'lq', '', 'acs']
 天下识君	tm;fm xw;fy ui;sd jp;bt
 久井奈圣	jq;xi jy;qj nl;mf ug;rg
 初恋大战争	iu;tp lm;zc da;md vj;yd vg;xb
@@ -123814,22 +123814,22 @@ use_preset_vocabulary: false
 霜焱	ud;te yj;cc
 黑魔族的帘布	hz;ph mo;za zu;le de;ue lm;er bu;nr
 夫人	fu;hf rf;jr
-筿华茉优	xc;rh hw;jv mo;lf yb;jo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿华茉优	xc;rh hw;jv mo;lf yb;jo  acs=['jv', 'lf', 'jo'] sps=['xc', 'hw', 'mo', 'yb']  acs=['jv', 'lf', 'jo'] sps=['xc', 'hw', 'mo', 'yb', '', 'acs']  acs=['jv', 'lf', 'jo'] sps=['xc', 'hw', 'mo', 'yb', '', 'acs']  acs=['jv', 'lf', 'jo'] sps=['xc', 'hw', 'mo', 'yb', '', 'acs']
 黑风大王	hz;ph fg;ob da;md wh;nw
 檀石槐	tj;ez ui;ms hy;ea
 荒野的武士娘	hd;lf ye;di de;ue wu;fp ui;gs nd;bi
-筿冢弥生	xc;rh vs;wj mi;bx ug;ls
+# BAD2: # BAD2: # BAD2: # BAD2: 筿冢弥生	xc;rh vs;wj mi;bx ug;ls  acs=['wj', 'bx', 'ls'] sps=['xc', 'vs', 'mi', 'ug']  acs=['wj', 'bx', 'ls'] sps=['xc', 'vs', 'mi', 'ug', '', 'acs']  acs=['wj', 'bx', 'ls'] sps=['xc', 'vs', 'mi', 'ug', '', 'acs']  acs=['wj', 'bx', 'ls'] sps=['xc', 'vs', 'mi', 'ug', '', 'acs']
 姬野原铃兰	ji;bq ye;di yr;xu ly;zj lj;ht
 破损服饰	po;mr sp;ud fu;vz ui;qe
 大闹一场吧	da;md nk;az yi;fi ih;ga ba;dm
 拉玛嘲讽富兰克林	la;ui ma;nn ik;dn fg;so fu;wf lj;ht ke;cp ln;ee
-筿宫可怜	xc;rh gs;wd ke;zk lm;hj
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫可怜	xc;rh gs;wd ke;zk lm;hj  acs=['wd', 'zk', 'hj'] sps=['xc', 'gs', 'ke', 'lm']  acs=['wd', 'zk', 'hj'] sps=['xc', 'gs', 'ke', 'lm', '', 'acs']  acs=['wd', 'zk', 'hj'] sps=['xc', 'gs', 'ke', 'lm', '', 'acs']  acs=['wd', 'zk', 'hj'] sps=['xc', 'gs', 'ke', 'lm', '', 'acs']
 看着我	kj;uq ve;gq wo;tu
 程和光	ig;xd he;xd gd;mg
 零太狼	ly;tj tl;mi lh;mi
 梦限大篇	mg;ee xm;ti da;md pm;rm
 幸福风味	xy;gg fu;ff fg;ob wz;da
-筿宫沙弥	xc;rh gs;wd ua;ky mi;bx
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫沙弥	xc;rh gs;wd ua;ky mi;bx  acs=['wd', 'ky', 'bx'] sps=['xc', 'gs', 'ua', 'mi']  acs=['wd', 'ky', 'bx'] sps=['xc', 'gs', 'ua', 'mi', '', 'acs']  acs=['wd', 'ky', 'bx'] sps=['xc', 'gs', 'ua', 'mi', '', 'acs']  acs=['wd', 'ky', 'bx'] sps=['xc', 'gs', 'ua', 'mi', '', 'acs']
 草木	ck;lo mu;em
 熊出没之熊大快跑	xs;kv iu;sm mo;kr vi;ri xs;kv da;md ky;hn pk;pn
 王阳明	wh;nw yh;to my;ov
@@ -123846,7 +123846,7 @@ use_preset_vocabulary: false
 希罗德	xi;bn lo;yl de;wn
 搜神记	sb;up uf;fo ji;sv
 友坂咕咪	yb;nr bj;gx gu;dc mi;dp
-长筿城	vh;pc xc;rh ig;gn
+# BAD2: # BAD2: # BAD2: # BAD2: 长筿城	vh;pc xc;rh ig;gn  acs=['pc', 'gn'] sps=['vh', 'xc', 'ig']  acs=['pc', 'gn'] sps=['vh', 'xc', 'ig', '', 'acs']  acs=['pc', 'gn'] sps=['vh', 'xc', 'ig', '', 'acs']  acs=['pc', 'gn'] sps=['vh', 'xc', 'ig', '', 'acs']
 微光	wz;wv gd;mg
 砾川美玖	li;mb ir;oc mz;gm jq;nx
 神月柚莉爱	uf;fo yt;vy yb;ed li;lx ai;yw
@@ -123904,7 +123904,7 @@ use_preset_vocabulary: false
 单手捏杯子	dj;hq ub;us nx;uo bz;ec zi;hi
 岩田安司	yj;vm tm;qt an;wb si;af
 释天武	ui;tp tm;fm wu;fp
-筿原美优	xc;rh yr;xu mz;gm yb;jo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原美优	xc;rh yr;xu mz;gm yb;jo  acs=['xu', 'gm', 'jo'] sps=['xc', 'yr', 'mz', 'yb']  acs=['xu', 'gm', 'jo'] sps=['xc', 'yr', 'mz', 'yb', '', 'acs']  acs=['xu', 'gm', 'jo'] sps=['xc', 'yr', 'mz', 'yb', '', 'acs']  acs=['xu', 'gm', 'jo'] sps=['xc', 'yr', 'mz', 'yb', '', 'acs']
 起死开战	qi;pv si;gv kl;fl vj;yd
 学问猫	xt;kw wf;ad mk;ml
 哈拉尔德	ha;dj la;ui er;xy de;wn
@@ -123919,7 +123919,7 @@ use_preset_vocabulary: false
 歪特	wl;cf te;qg
 星空界	xy;ol ks;eu jx;qj
 双重畅饮	ud;rr is;ld ih;og yn;qe
-筿原睦雄	xc;rh yr;xu mu;qg xs;nk
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原睦雄	xc;rh yr;xu mu;qg xs;nk  acs=['xu', 'qg', 'nk'] sps=['xc', 'yr', 'mu', 'xs']  acs=['xu', 'qg', 'nk'] sps=['xc', 'yr', 'mu', 'xs', '', 'acs']  acs=['xu', 'qg', 'nk'] sps=['xc', 'yr', 'mu', 'xs', '', 'acs']  acs=['xu', 'qg', 'nk'] sps=['xc', 'yr', 'mu', 'xs', '', 'acs']
 无畏契约武器	wu;du wz;qf qi;ap yt;in wu;fp qi;dd
 奥户阿南	ao;tm hu;mh aa;tz nj;nm
 北美土着	bz;av mz;gm tu;gt vu;gq
@@ -123954,13 +123954,13 @@ use_preset_vocabulary: false
 小林达也	xc;yx ln;ee da;mu ye;ey
 北条玉枝	bz;av tc;he yu;ni vi;ec
 超霸	ik;pp ba;tt
-筿宫舞香樱音	xc;rh gs;wd wu;el xd;xo yy;eo yn;xy
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫舞香樱音	xc;rh gs;wd wu;el xd;xo yy;eo yn;xy  acs=['wd', 'el', 'xo', 'eo', 'xy'] sps=['xc', 'gs', 'wu', 'xd', 'yy', 'yn']  acs=['wd', 'el', 'xo', 'eo', 'xy'] sps=['xc', 'gs', 'wu', 'xd', 'yy', 'yn', '', 'acs']  acs=['wd', 'el', 'xo', 'eo', 'xy'] sps=['xc', 'gs', 'wu', 'xd', 'yy', 'yn', '', 'acs']  acs=['wd', 'el', 'xo', 'eo', 'xy'] sps=['xc', 'gs', 'wu', 'xd', 'yy', 'yn', '', 'acs']
 凌冬橘	ly;wg ds;hw ju;ei
-水筿飒太	uv;ks xc;rh sa;io tl;mi
+# BAD2: # BAD2: # BAD2: # BAD2: 水筿飒太	uv;ks xc;rh sa;io tl;mi  acs=['ks', 'io', 'mi'] sps=['uv', 'xc', 'sa', 'tl']  acs=['ks', 'io', 'mi'] sps=['uv', 'xc', 'sa', 'tl', '', 'acs']  acs=['ks', 'io', 'mi'] sps=['uv', 'xc', 'sa', 'tl', '', 'acs']  acs=['ks', 'io', 'mi'] sps=['uv', 'xc', 'sa', 'tl', '', 'acs']
 稻月奈奈美	dk;xy yt;vy nl;mf nl;mf mz;gm
 蔡明宏	cl;lh my;ov hs;wn
 春日来临	ip;ai ri;or ll;ah ln;pr
-筿宫明日香	xc;rh gs;wd my;ov ri;or xd;xo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫明日香	xc;rh gs;wd my;ov ri;or xd;xo  acs=['wd', 'ov', 'or', 'xo'] sps=['xc', 'gs', 'my', 'ri', 'xd']  acs=['wd', 'ov', 'or', 'xo'] sps=['xc', 'gs', 'my', 'ri', 'xd', '', 'acs']  acs=['wd', 'ov', 'or', 'xo'] sps=['xc', 'gs', 'my', 'ri', 'xd', '', 'acs']  acs=['wd', 'ov', 'or', 'xo'] sps=['xc', 'gs', 'my', 'ri', 'xd', '', 'acs']
 华昂	hw;jv ah;ob
 电竞国家杯	dm;oa jy;id go;rn jw;wj bz;ec
 中国国际航空	vs;dg go;rn go;rn ji;tf hh;iz ks;eu
@@ -123969,15 +123969,15 @@ use_preset_vocabulary: false
 艺人	yi;la rf;jr
 万设万灵	wj;fp ue;sr wj;fp ly;bc
 星核	xy;ol he;ek
-筿原惠美	xc;rh yr;xu hv;nq mz;gm
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原惠美	xc;rh yr;xu hv;nq mz;gm  acs=['xu', 'nq', 'gm'] sps=['xc', 'yr', 'hv', 'mz']  acs=['xu', 'nq', 'gm'] sps=['xc', 'yr', 'hv', 'mz', '', 'acs']  acs=['xu', 'nq', 'gm'] sps=['xc', 'yr', 'hv', 'mz', '', 'acs']  acs=['xu', 'nq', 'gm'] sps=['xc', 'yr', 'hv', 'mz', '', 'acs']
 卡特丽奴德利埃	ka;yf te;qg li;fv nu;br de;wn li;xp ai;gk
 萨尔蒙	sa;lt er;xy mg;lw
-筿田一夏	xc;rh tm;qt yi;fi xw;fo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿田一夏	xc;rh tm;qt yi;fi xw;fo  acs=['qt', 'fi', 'fo'] sps=['xc', 'tm', 'yi', 'xw']  acs=['qt', 'fi', 'fo'] sps=['xc', 'tm', 'yi', 'xw', '', 'acs']  acs=['qt', 'fi', 'fo'] sps=['xc', 'tm', 'yi', 'xw', '', 'acs']  acs=['qt', 'fi', 'fo'] sps=['xc', 'tm', 'yi', 'xw', '', 'acs']
 爱的梦限	ai;yw de;ue mg;ee xm;ti
 鹰宫神社	yy;xj gs;wd uf;fo ue;fg
-筿螺悠那	xc;rh lo;cq yb;jg na;au
+# BAD2: # BAD2: # BAD2: # BAD2: 筿螺悠那	xc;rh lo;cq yb;jg na;au  acs=['cq', 'jg', 'au'] sps=['xc', 'lo', 'yb', 'na']  acs=['cq', 'jg', 'au'] sps=['xc', 'lo', 'yb', 'na', '', 'acs']  acs=['cq', 'jg', 'au'] sps=['xc', 'lo', 'yb', 'na', '', 'acs']  acs=['cq', 'jg', 'au'] sps=['xc', 'lo', 'yb', 'na', '', 'acs']
 陈家豪	if;tr jw;wj hk;gj
-筿崎步美	xc;rh qi;vm bu;ss mz;gm
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎步美	xc;rh qi;vm bu;ss mz;gm  acs=['vm', 'ss', 'gm'] sps=['xc', 'qi', 'bu', 'mz']  acs=['vm', 'ss', 'gm'] sps=['xc', 'qi', 'bu', 'mz', '', 'acs']  acs=['vm', 'ss', 'gm'] sps=['xc', 'qi', 'bu', 'mz', '', 'acs']  acs=['vm', 'ss', 'gm'] sps=['xc', 'qi', 'bu', 'mz', '', 'acs']
 牛肉	nq;qn rb;mj
 波多江妙花	bo;kr do;ll jd;ku mc;by hw;lj
 梦限大编	mg;ee xm;ti da;md bm;im
@@ -123992,10 +123992,10 @@ use_preset_vocabulary: false
 茨茨米米琪琪	ci;lw ci;lw mi;pm mi;pm qi;nz qi;nz
 花开的少女们	hw;lj kl;fl de;ue uk;yt nv;bn mf;ja
 爆兽猎人	bk;co ub;hq lx;ml rf;jr
-筿田初	xc;rh tm;qt iu;tp
+# BAD2: # BAD2: # BAD2: # BAD2: 筿田初	xc;rh tm;qt iu;tp  acs=['qt', 'tp'] sps=['xc', 'tm', 'iu']  acs=['qt', 'tp'] sps=['xc', 'tm', 'iu', '', 'acs']  acs=['qt', 'tp'] sps=['xc', 'tm', 'iu', '', 'acs']  acs=['qt', 'tp'] sps=['xc', 'tm', 'iu', '', 'acs']
 数码宝贝合体战争	uu;pb ma;mn bk;wn bz;ob he;jd ti;je vj;yd vg;xb
 飞行雪绒	fz;cf xy;px xt;tb rs;ip
-筿原俊哉	xc;rh yr;xu jp;jk zl;np
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原俊哉	xc;rh yr;xu jp;jk zl;np  acs=['xu', 'jk', 'np'] sps=['xc', 'yr', 'jp', 'zl']  acs=['xu', 'jk', 'np'] sps=['xc', 'yr', 'jp', 'zl', '', 'acs']  acs=['xu', 'jk', 'np'] sps=['xc', 'yr', 'jp', 'zl', '', 'acs']  acs=['xu', 'jk', 'np'] sps=['xc', 'yr', 'jp', 'zl', '', 'acs']
 芷清	vi;ls qy;ka
 飨宴团结	xd;iq yj;wo tr;rn jx;ig
 橘太狼	ju;ei tl;mi lh;mi
@@ -124009,7 +124009,7 @@ use_preset_vocabulary: false
 一柳和	yi;fi lq;eb he;xd
 月见八千代	yt;vy jm;ej ba;hb qm;lq dl;jp
 艾诺森	ai;lb no;sl sf;ee
-筿之之束	xc;rh vi;ri vi;ri uu;xs
+# BAD2: # BAD2: # BAD2: # BAD2: 筿之之束	xc;rh vi;ri vi;ri uu;xs  acs=['ri', 'ri', 'xs'] sps=['xc', 'vi', 'vi', 'uu']  acs=['ri', 'ri', 'xs'] sps=['xc', 'vi', 'vi', 'uu', '', 'acs']  acs=['ri', 'ri', 'xs'] sps=['xc', 'vi', 'vi', 'uu', '', 'acs']  acs=['ri', 'ri', 'xs'] sps=['xc', 'vi', 'vi', 'uu', '', 'acs']
 鹿岛柊	lu;xl dk;xv vs;eh
 天上飞琼	tm;fm uh;yf fz;cf qs;ng
 作弊技能果实大师	zo;jw bi;fh ji;uc ng;kv go;qe ui;ww da;md ui;pf
@@ -124022,7 +124022,7 @@ use_preset_vocabulary: false
 兰卡	lj;ht ka;yf
 小仁	xc;yx rf;jm
 把心跳变成节奏	ba;um xn;hx tc;pp bm;zc ig;na jx;lz zb;ai
-筿泽百世	xc;rh ze;kr bl;fu ui;la
+# BAD2: # BAD2: # BAD2: # BAD2: 筿泽百世	xc;rh ze;kr bl;fu ui;la  acs=['kr', 'fu', 'la'] sps=['xc', 'ze', 'bl', 'ui']  acs=['kr', 'fu', 'la'] sps=['xc', 'ze', 'bl', 'ui', '', 'acs']  acs=['kr', 'fu', 'la'] sps=['xc', 'ze', 'bl', 'ui', '', 'acs']  acs=['kr', 'fu', 'la'] sps=['xc', 'ze', 'bl', 'ui', '', 'acs']
 大不韪	da;md bu;cb wz;ot
 白泉	bl;ub qr;uk
 可惜夜	ke;zk xi;hl ye;zj
@@ -124031,9 +124031,9 @@ use_preset_vocabulary: false
 申班	uf;og bj;np
 画师猫	hw;fq ui;pf mk;ml
 残月下的梅赛德斯	cj;gf yt;vy xw;fy de;ue mz;ee sl;wq de;wn si;zh
-肚兜	du;vg db;bu
+肚兜	du;vg db;ub
 最弱猎人打造最强队伍	zv;oq ro;bw lx;ml rf;jr da;ua zk;qd zv;oq qd;bd dv;tj wu;jw
-筿宫明留	xc;rh gs;wd my;ov lq;bq
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫明留	xc;rh gs;wd my;ov lq;bq  acs=['wd', 'ov', 'bq'] sps=['xc', 'gs', 'my', 'lq']  acs=['wd', 'ov', 'bq'] sps=['xc', 'gs', 'my', 'lq', '', 'acs']  acs=['wd', 'ov', 'bq'] sps=['xc', 'gs', 'my', 'lq', '', 'acs']  acs=['wd', 'ov', 'bq'] sps=['xc', 'gs', 'my', 'lq', '', 'acs']
 这件事	ve;vu jm;jq ui;fd
 梦胶囊	mg;ee jc;va nh;nd
 太阳和雏菊	tl;mi yh;to he;xd iu;xb ju;ln
@@ -124048,19 +124048,19 @@ use_preset_vocabulary: false
 就算明天见不到今天的你	jq;gy sr;rq my;ov tm;fm jm;ej bu;cb dk;yp jn;ja tm;fm de;ue ni;jx
 辰班	if;fc bj;np
 真实的感情	vf;nq ui;ww de;ue gj;nf qy;ha
-筿原绿	xc;rh yr;xu lv;ib
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原绿	xc;rh yr;xu lv;ib  acs=['xu', 'ib'] sps=['xc', 'yr', 'lv']  acs=['xu', 'ib'] sps=['xc', 'yr', 'lv', '', 'acs']  acs=['xu', 'ib'] sps=['xc', 'yr', 'lv', '', 'acs']  acs=['xu', 'ib'] sps=['xc', 'yr', 'lv', '', 'acs']
 求而不得之物	qq;fk er;le bu;cb de;wo vi;ri wu;qn
 百地三太夫	bl;fu di;ge sj;ts tl;mi fu;hf
 视界共鸣者	ui;fe jx;qj gs;lh my;dx ve;qo
-筿原彰宏	xc;rh yr;xu vh;xn hs;wn
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原彰宏	xc;rh yr;xu vh;xn hs;wn  acs=['xu', 'xn', 'wn'] sps=['xc', 'yr', 'vh', 'hs']  acs=['xu', 'xn', 'wn'] sps=['xc', 'yr', 'vh', 'hs', '', 'acs']  acs=['xu', 'xn', 'wn'] sps=['xc', 'yr', 'vh', 'hs', '', 'acs']  acs=['xu', 'xn', 'wn'] sps=['xc', 'yr', 'vh', 'hs', '', 'acs']
 不灭	bu;cb mx;fc
 白小桃	bl;ub xc;yx tk;ep
 驹泽雷	ju;ng ze;kr lz;tq
-筿片由真	xc;rh pm;ap yb;dy vf;nq
+# BAD2: # BAD2: # BAD2: # BAD2: 筿片由真	xc;rh pm;ap yb;dy vf;nq  acs=['ap', 'dy', 'nq'] sps=['xc', 'pm', 'yb', 'vf']  acs=['ap', 'dy', 'nq'] sps=['xc', 'pm', 'yb', 'vf', '', 'acs']  acs=['ap', 'dy', 'nq'] sps=['xc', 'pm', 'yb', 'vf', '', 'acs']  acs=['ap', 'dy', 'nq'] sps=['xc', 'pm', 'yb', 'vf', '', 'acs']
 椎名纺希	vv;eu my;ld fh;il xi;bn
 铃木隼	ly;zj mu;em sp;un
 西奥武夫	xi;vx ao;tm wu;fp fu;hf
-筿崎幸子	xc;rh qi;vm xy;gg zi;hi
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎幸子	xc;rh qi;vm xy;gg zi;hi  acs=['vm', 'gg', 'hi'] sps=['xc', 'qi', 'xy', 'zi']  acs=['vm', 'gg', 'hi'] sps=['xc', 'qi', 'xy', 'zi', '', 'acs']  acs=['vm', 'gg', 'hi'] sps=['xc', 'qi', 'xy', 'zi', '', 'acs']  acs=['vm', 'gg', 'hi'] sps=['xc', 'qi', 'xy', 'zi', '', 'acs']
 奇幻	qi;mz hr;ia
 润水鸭	rp;ka uv;ks ya;sx
 性格切换	xy;hl ge;es qx;rp hr;ux
@@ -124080,7 +124080,7 @@ use_preset_vocabulary: false
 舒克贝塔之微缩人类	uu;ja ke;cp bz;ob ta;gl vi;ri wz;wv so;iw rf;jr lz;pm
 山涛	uj;vs tk;ka
 秋栗	qq;xc li;ve
-筿原禊	xc;rh yr;xu xi;fa
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原禊	xc;rh yr;xu xi;fa  acs=['xu', 'fa'] sps=['xc', 'yr', 'xi']  acs=['xu', 'fa'] sps=['xc', 'yr', 'xi', '', 'acs']  acs=['xu', 'fa'] sps=['xc', 'yr', 'xi', '', 'acs']  acs=['xu', 'fa'] sps=['xc', 'yr', 'xi', '', 'acs']
 沧曦	ch;kj xi;og
 列娜	lx;gp na;ba
 卢雅那	lu;yc ya;lu na;au
@@ -124098,10 +124098,10 @@ use_preset_vocabulary: false
 李玫红	li;eh mz;nh hs;iu
 姜新春	jd;gb xn;ie ip;ai
 涂山	tu;kj uj;vs
-筿田茜	xc;rh tm;qt qm;lv
+# BAD2: # BAD2: # BAD2: # BAD2: 筿田茜	xc;rh tm;qt qm;lv  acs=['qt', 'lv'] sps=['xc', 'tm', 'qm']  acs=['qt', 'lv'] sps=['xc', 'tm', 'qm', '', 'acs']  acs=['qt', 'lv'] sps=['xc', 'tm', 'qm', '', 'acs']  acs=['qt', 'lv'] sps=['xc', 'tm', 'qm', '', 'acs']
 糖果式冒险	th;px go;qe ui;pu mk;oq xm;tj
 曹豹	ck;fy bk;mn
-筿原友惠	xc;rh yr;xu yb;nr hv;nq
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原友惠	xc;rh yr;xu yb;nr hv;nq  acs=['xu', 'nr', 'nq'] sps=['xc', 'yr', 'yb', 'hv']  acs=['xu', 'nr', 'nq'] sps=['xc', 'yr', 'yb', 'hv', '', 'acs']  acs=['xu', 'nr', 'nq'] sps=['xc', 'yr', 'yb', 'hv', '', 'acs']  acs=['xu', 'nr', 'nq'] sps=['xc', 'yr', 'yb', 'hv', '', 'acs']
 剑宗	jm;jk zs;wf
 寿司散财	ub;ak si;af sj;lv cl;on
 唱诗蓝龙基洛	ih;do ui;sg lj;lp ls;tl ji;zh lo;ks
@@ -124131,7 +124131,7 @@ use_preset_vocabulary: false
 黑钟伊栖未	hz;ph vs;zd yi;jb qi;ev wz;aw
 丑班	ib;ag bj;np
 松饼	ss;eh by;qh
-筿崎里香	xc;rh qi;vm li;dl xd;xo
+# BAD2: # BAD2: # BAD2: # BAD2: 筿崎里香	xc;rh qi;vm li;dl xd;xo  acs=['vm', 'dl', 'xo'] sps=['xc', 'qi', 'li', 'xd']  acs=['vm', 'dl', 'xo'] sps=['xc', 'qi', 'li', 'xd', '', 'acs']  acs=['vm', 'dl', 'xo'] sps=['xc', 'qi', 'li', 'xd', '', 'acs']  acs=['vm', 'dl', 'xo'] sps=['xc', 'qi', 'li', 'xd', '', 'acs']
 复合型腹黑	fu;eo he;jd xy;fl fu;ve hz;ph
 只是个几把	vi;dh ui;ot ge;jg ji;oj ba;um
 哪里有温柔对待阿宅的辣妹	na;da li;dl yb;nv wf;ko rb;it dv;rk dl;wg aa;tz vl;wt de;ue la;nx mz;ba
@@ -124166,9 +124166,9 @@ use_preset_vocabulary: false
 微不足道却授予了爱的日子	wz;wv bu;cb zu;pu dk;ho qt;gk ub;uy yu;iv le;rl ai;yw de;ue ri;or zi;hi
 黑谷清	hz;ph gu;hg qy;ka
 宇宙电台	yu;wf vb;wd dm;oa tl;kd
-筿原绯吕斗	xc;rh yr;xu fz;ir lv;dd db;jd
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原绯吕斗	xc;rh yr;xu fz;ir lv;dd db;jd  acs=['xu', 'ir', 'dd', 'jd'] sps=['xc', 'yr', 'fz', 'lv', 'db']  acs=['xu', 'ir', 'dd', 'jd'] sps=['xc', 'yr', 'fz', 'lv', 'db', '', 'acs']  acs=['xu', 'ir', 'dd', 'jd'] sps=['xc', 'yr', 'fz', 'lv', 'db', '', 'acs']  acs=['xu', 'ir', 'dd', 'jd'] sps=['xc', 'yr', 'fz', 'lv', 'db', '', 'acs']
 向明天	xd;tm my;ov tm;fm
-筿宫由香里	xc;rh gs;wd yb;dy xd;xo li;dl
+# BAD2: # BAD2: # BAD2: # BAD2: 筿宫由香里	xc;rh gs;wd yb;dy xd;xo li;dl  acs=['wd', 'dy', 'xo', 'dl'] sps=['xc', 'gs', 'yb', 'xd', 'li']  acs=['wd', 'dy', 'xo', 'dl'] sps=['xc', 'gs', 'yb', 'xd', 'li', '', 'acs']  acs=['wd', 'dy', 'xo', 'dl'] sps=['xc', 'gs', 'yb', 'xd', 'li', '', 'acs']  acs=['wd', 'dy', 'xo', 'dl'] sps=['xc', 'gs', 'yb', 'xd', 'li', '', 'acs']
 开庭前五分钟	kl;fl ty;xt qm;hv wu;wu ff;hp vs;zd
 复奏	fu;eo zb;ai
 樱花与向日葵	yy;eo hw;lj yu;fa xd;tm ri;or kv;lh
@@ -124197,7 +124197,7 @@ use_preset_vocabulary: false
 忧郁选人界面	yb;ho yu;nv xr;qp rf;jr jx;qj mm;bm
 重生后与前恋人重启魔法学校生活	is;ld ug;ls hb;xf yu;fa qm;hv lm;zc rf;jr is;ld qi;md mo;za fa;kg xt;kw xc;ea ug;ls ho;ka
 身为女性向游戏的女主角挑战最强生存剧	uf;zs wz;is nv;bn xy;hl xd;tm yb;kl xi;rp de;ue nv;bn vu;in jt;xt tc;up vj;yd zv;oq qd;bd ug;ls cp;ng ju;cc
-筿原御影	xc;rh yr;xu yu;wa yy;og
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原御影	xc;rh yr;xu yu;wa yy;og  acs=['xu', 'wa', 'og'] sps=['xc', 'yr', 'yu', 'yy']  acs=['xu', 'wa', 'og'] sps=['xc', 'yr', 'yu', 'yy', '', 'acs']  acs=['xu', 'wa', 'og'] sps=['xc', 'yr', 'yu', 'yy', '', 'acs']  acs=['xu', 'wa', 'og'] sps=['xc', 'yr', 'yu', 'yy', '', 'acs']
 致辉煌的人们	vi;yh hv;mw hd;cu de;ue rf;jr mf;ja
 木系	mu;em xi;ti
 术力口数据库	uu;ei li;sl kb;dk uu;pb ju;uc ku;xy
@@ -124212,7 +124212,7 @@ use_preset_vocabulary: false
 稀里哗啦	xi;xb li;dl hw;dj la;du
 忘却的炼金术与极夜的解放者	wh;fh qt;gk de;ue lm;cr jn;zj uu;ei yu;fa ji;ec ye;zj de;ue jx;xt fh;lh ve;qo
 太好了	tl;mi hk;bh le;rl
-筿原明里	xc;rh yr;xu my;ov li;dl
+# BAD2: # BAD2: # BAD2: # BAD2: 筿原明里	xc;rh yr;xu my;ov li;dl  acs=['xu', 'ov', 'dl'] sps=['xc', 'yr', 'my', 'li']  acs=['xu', 'ov', 'dl'] sps=['xc', 'yr', 'my', 'li', '', 'acs']  acs=['xu', 'ov', 'dl'] sps=['xc', 'yr', 'my', 'li', '', 'acs']  acs=['xu', 'ov', 'dl'] sps=['xc', 'yr', 'my', 'li', '', 'acs']
 世界计划我的世界原声带	ui;la jx;qj ji;sn hw;pp wo;tu de;ue ui;la jx;qj yr;xu ug;gc dl;lw
 库兹马唱歌的话家里哆啰啰	ku;xy zi;hi ma;nm ih;do ge;zz de;ue hw;sa jw;wj li;dl do;dl lo;dy lo;dy
 这是我送予你的最后一支花	ve;vu ui;ot wo;tu ss;hm yu;iv ni;jx de;ue zv;oq hb;xf yi;fi vi;ci hw;lj
@@ -124349,7 +124349,7 @@ use_preset_vocabulary: false
 熊出没之神奇宝物	xs;kv iu;sm mo;kr vi;ri uf;fo qi;mz bk;wn wu;qn
 游骑兵锯齿	yb;kl qi;nm by;th ju;zc ii;lc
 星之鸣奏	xy;ol vi;ri my;dx zb;ai
-灯笼辫	dg;ca ls;rt bm;in
+灯笼辫	dg;ca ls;rt bm;ni
 山下莉樱菜	uj;vs xw;fy li;lx yy;eo cl;ly
 限定温柔	xm;ti dy;wt wf;ko rb;it
 神陨剑史尔特尔	uf;fo yp;td jm;jk ui;db er;xy te;qg er;xy
@@ -124607,7 +124607,7 @@ use_preset_vocabulary: false
 雷刀鬼角	lz;tq dk;pd gv;ag jc;xt
 咻咻	xq;dj xq;dj
 大结局篇	da;md jx;ig ju;ca pm;rm
-影鵺	yy;og ye;zj
+# BAD2: # BAD2: # BAD2: # BAD2: 影鵺	yy;og ye;zj  acs=['og'] sps=['yy', 'ye']  acs=['og'] sps=['yy', 'ye', '', 'acs']  acs=['og'] sps=['yy', 'ye', '', 'acs']  acs=['og'] sps=['yy', 'ye', '', 'acs']
 光的收集方法	gd;mg de;ue ub;ih ji;ue fh;lf fa;kg
 星环漩涡	xy;ol hr;nc xr;kl wo;kd
 柯少峰	ke;ez uk;yt fg;vh
@@ -124730,7 +124730,7 @@ use_preset_vocabulary: false
 夹带私货	jw;hh dl;lw si;xk ho;jv
 圆环双刃	yr;rd hr;nc ud;rr rf;pi
 夫差	fu;hf ia;gu
-合図	he;jd tu;rw
+# BAD2: # BAD2: # BAD2: # BAD2: 合図	he;jd tu;rw  acs=['jd'] sps=['he', 'tu']  acs=['jd'] sps=['he', 'tu', '', 'acs']  acs=['jd'] sps=['he', 'tu', '', 'acs']  acs=['jd'] sps=['he', 'tu', '', 'acs']
 大越	da;md yt;pn
 辉刀经津主	hv;mw dk;pd jy;ir jn;kb vu;in
 蕾米埃尔丹	lz;lt mi;pm ai;gk er;xy dj;mz
@@ -124831,7 +124831,7 @@ use_preset_vocabulary: false
 新罗	xn;ie lo;yl
 真我之钥	vf;nq wo;tu vi;ri yk;zv
 鞋子与指甲	xx;tg zi;hi yu;fa vi;uv jw;sj
-焢煌之钥	hs;ce hd;cu vi;ri yk;zv
+# BAD2: # BAD2: # BAD2: # BAD2: 焢煌之钥	hs;ce hd;cu vi;ri yk;zv  acs=['cu', 'ri', 'zv'] sps=['hs', 'hd', 'vi', 'yk']  acs=['cu', 'ri', 'zv'] sps=['hs', 'hd', 'vi', 'yk', '', 'acs']  acs=['cu', 'ri', 'zv'] sps=['hs', 'hd', 'vi', 'yk', '', 'acs']  acs=['cu', 'ri', 'zv'] sps=['hs', 'hd', 'vi', 'yk', '', 'acs']
 无失之裁	wu;du ui;th vi;ri cl;np
 那是无法飞翔的魔女之歌	na;au ui;ot wu;du fa;kg fz;cf xd;gz de;ue mo;za nv;bn vi;ri ge;zz
 格伦达	ge;es lp;jj da;mu
@@ -125412,7 +125412,7 @@ use_preset_vocabulary: false
 高宫宗一郎	gk;gg gs;wd zs;wf yi;fi lh;ii
 裸腿	lo;tq tv;vi
 比天空更湛蓝的地方	bi;vv tm;fm ks;eu gg;fo vj;kz lj;lp de;ue di;ge fh;lf
-亓麟	qi;fl ln;xp
+亓麟	qi;mp ln;xp
 魔力枯竭的黑暗精灵	mo;za li;sl ku;ec jx;io de;ue hz;ph an;ox jy;pa ly;bc
 奥黛塔	ao;tm dl;jp ta;gl
 罗迪拉莫雷	lo;yl di;du la;ui mo;lo lz;tq

@@ -51,7 +51,9 @@ def main() -> None:
         if decomposition is None:
             codes = select_longest_codes(tiger_codes.get(source_char, ()))
             if not codes:
-                raise ValueError(f"missing Tiger decomposition and code for {char}")
+                # 虎整句裸表不覆盖的极生僻字：无拆分也无码，跳过
+                # （拆分只是注释滤镜，缺行无害）。
+                continue
             decomposition = "".join(f"〔{{{char}}} · {code}〕" for code in codes)
         print(f"{char}\t{decomposition}")
 

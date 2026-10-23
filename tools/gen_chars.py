@@ -74,9 +74,13 @@ def generate_chars(
         fields = line.split('\t')
         if len(fields) >= 2 and len(fields[0]) == 1 and ';' in fields[1]:
             spelling, _, _ = fields[1].partition(';')
-            entry = aux[fields[0]]
+            entry = aux.get(fields[0])
             if isinstance(entry, AuxiliaryEntry):
                 fields[1] = spelling + ';' + entry.normal
+                line = '\t'.join(fields)
+            else:
+                # 虎整句裸表不覆盖的模板字：剥离旧辅码，只留双拼。
+                fields[1] = spelling
                 line = '\t'.join(fields)
         print(line)
     print()
@@ -91,7 +95,12 @@ def generate_chars(
             if on_skip is not None:
                 on_skip(char, py)
             continue
-        entry = aux[char]
+        entry = aux.get(char)
+        if entry is None:
+            # 虎整句裸表不覆盖的字（扩展 G/H 区极生僻字）：只出双拼行，
+            # 无辅码与兼容打法。
+            print(f'{char}\t{sp}\t{w}')
+            continue
         print(f'{char}\t{sp};{entry.normal}\t{w}')
         # 兼容打法（13/14 位）：主表明确保留的目标字使用全权重，其余字低权重，
         # 不与正常辅码的首选竞争。

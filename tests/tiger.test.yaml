@@ -52,16 +52,16 @@ deploy:
         assert: cand[1].text == '的' and cand[2].text == '工作'
       - send: ';'
         assert: has_text(cand, '：')
-      # 2026-10-21 用户码表覆盖后 𩢆 码位 nmga -> nrfa
-      - send: nrfa
-        assert: has_not_text(cand, '𩢆')
-  # 全字集（extended_charset 置 1）：生僻字四码全码可达
+      # 虎整句裸表（2026-10-23）：常用字集外的字（䎣=avjr）隐藏
+      - send: avjr
+        assert: has_not_text(cand, '䎣')
+  # 全字集（extended_charset 置 1）：常用字集外的字可达
   full_charset:
     patch:
       "switches/@4/reset": 1
     tests:
-      - send: nrfa
-        assert: has_text(cand, '𩢆')
+      - send: avjr
+        assert: has_text(cand, '䎣')
   # 整句关（switches/@7 = sentence）：单字顶屏模式配置生效，table 照常出字
   sentence_off:
     patch:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import sys
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import NamedTuple, TextIO
@@ -154,15 +155,28 @@ def load_root_counts(path: Path) -> dict[str, int]:
     return result
 
 
+def select_first_full_code(codes: Iterable[str]) -> str | None:
+    """虎整句裸表口径：每码族行序＝频序——一简(1键)在前、全码（首个
+    ≥2 键行）次之、容错变体（fcxxxz 残留 如 的 uni/unid）在尾。辅码
+    应取全码而非容错码，故选首个 ≥2 键码。"""
+    for code in codes:
+        if len(code) >= 2:
+            return code
+    return None
+
+
 def build_auxiliary_map(
     path: Path,
     required_chars: Iterable[str] = (),
     root_counts: Mapping[str, int] | None = None,
+    primary_selector=None,
 ) -> dict[str, AuxiliaryEntry]:
+    if primary_selector is None:
+        primary_selector = select_primary_code
     tiger_codes = load_tiger_codes(path)
     result: dict[str, AuxiliaryEntry] = {}
     for char, codes in tiger_codes.items():
-        primary = select_primary_code(codes)
+        primary = primary_selector(codes)
         if primary:
             count = root_counts.get(char) if root_counts is not None else None
             result[char] = to_auxiliary_entry(primary, count)
@@ -174,7 +188,10 @@ def build_auxiliary_map(
     required = list(dict.fromkeys(required_chars))
     missing = [char for char in required if char not in result]
     if missing:
-        raise ValueError(f"missing Tiger codes: {' '.join(missing)}")
+        # 2026-10-23 起虎整句裸表（9,794 字）不覆盖扩展 G/H 区生僻字：
+        # 辅码是可选增强，缺字跳过并告警（一行汇总），不再硬失败。
+        print(f"warning: {len(missing)} required chars lack Tiger codes, skipped",
+              file=sys.stderr)
     return result
 
 

@@ -5044,6 +5044,7 @@ columns:
 𩽾	anww
 厂	anxc
 广	anxg
+鼇	aoap
 敖	aoap
 岙	aotm
 隩	aott
@@ -5074,6 +5075,7 @@ columns:
 痹	biaq
 弼	bibf
 妣	bibv
+鼊	bicd
 臂	bicd
 屄	bice
 咇	bidh
@@ -5497,6 +5499,7 @@ columns:
 㽏	gjkj
 泔	gjkz
 玕	gjne
+榦	gjno
 乾	gjno
 旰	gjoe
 秆	gjxe
@@ -5629,6 +5632,7 @@ columns:
 瀚	hjkn
 蔊	hjlc
 琀	hjnj
+榦	hjno
 翰	hjno
 晗	hjoj
 暵	hjol
@@ -5903,6 +5907,7 @@ columns:
 茳	jdlk
 耤	jial
 𪟝	jiao
+瘠	jiav
 冀	jiav
 瘠	jiaw
 嫉	jiba
@@ -6097,6 +6102,7 @@ columns:
 驹	jung
 飓	juob
 踞	jupc
+舉	jupf
 趄	jupf
 踽	jupt
 䴗	juqm
@@ -6275,13 +6281,16 @@ columns:
 蒗	lhlk
 稂	lhxi
 疠	liaf
+氂	liah
 釐	liah
+氂	liax
 疬	liax
 娌	libd
 蠡	libj
 蜊	licx
 唳	lidm
 喱	lidx
+隸	lieb
 栎	lieb
 朸	lies
 枥	liex
@@ -7001,6 +7010,7 @@ columns:
 黇	tmny
 畋	tmqh
 盷	tmqn
+鼉	todd
 鼍	todd
 柝	toet
 柁	toew
@@ -7838,7 +7848,9 @@ columns:
 扆	yimt
 欹	yimz
 匜	yine
+毉	yino
 翳	yino
+毉	yinr
 驿	yinr
 鹝	yinx
 贻	yiok
@@ -7990,6 +8002,7 @@ columns:
 芫	yrlm
 鸳	yrlz
 猿	yrmg
+黿	yrmp
 鼋	yrmp
 𫘪	yrnx
 箢	yrrw
@@ -8138,6 +8151,7 @@ columns:
 嗌	aida
 胺	anvb
 螯	aoac
+鼇	aoah
 鳌	aoah
 獒	aoam
 骜	aoan
@@ -8149,6 +8163,7 @@ columns:
 棓	bhed
 嬖	bicb
 壁	bicg
+鼊	bicn
 辟	bicn
 襞	bict
 臂	bicv
@@ -8422,6 +8437,7 @@ columns:
 眙	yiqd
 挹	yium
 𫖮	yivw
+焰	yjcp
 剡	yjcp
 烻	yjcu
 鄢	yjff
@@ -50355,6 +50371,7 @@ I盘	ipj
 集群	jiqp
 击球	jiqq
 集权	jiqr
+齏	jiqr
 齑	jiqr
 几圈	jiqr
 汲取	jiqu
@@ -50465,6 +50482,7 @@ I盘	ipj
 基础知识	jivu
 屐齿之折	jivv
 脊椎	jivv
+嵴	jivv
 觊	jivv
 鸡爪	jivw
 纠缠之缘	jivy
@@ -151910,7 +151928,6 @@ F11	ofyy
 嵚	qnve
 嵛	yuvp
 嵛	yuvv
-嵴	jivv
 嶂	vhvn
 嶅	aoap
 嶓	bovp
@@ -152288,6 +152305,7 @@ F11	ofyy
 杵	iuen
 枅	jiel
 枍	yiea
+隸	yief
 枍	yief
 枢	uueb
 枥	lies
@@ -152879,7 +152897,6 @@ F11	ofyy
 焯	ikco
 焯	vocn
 焯	voco
-焰	yjcp
 煁	ifca
 煁	ifch
 煁	ifcz
@@ -152949,6 +152966,7 @@ F11	ofyy
 猹	iamf
 猹	iamo
 猺	ykma
+黿	yrmd
 猿	yrmd
 猿	yrmt
 獴	mgmj
@@ -153099,7 +153117,6 @@ F11	ofyy
 瘛	iiah
 瘛	iiap
 瘟	wfaa
-瘠	jiav
 瘢	bjar
 瘤	lqaq
 瘳	ibae
@@ -154113,6 +154130,7 @@ F11	ofyy
 逅	hbxu
 逍	xcyu
 逑	qqfi
+巰	qqfu
 逑	qqfu
 递	dihu
 逞	igdu
@@ -154405,6 +154423,7 @@ F11	ofyy
 靼	datf
 靽	bjtu
 靿	ykts
+喬	qctm
 鞒	qctm
 鞒	qctp
 鞧	qqty
@@ -154654,6 +154673,7 @@ F11	ofyy
 黽	mmdm
 黾	mmdm
 鼋	yrmd
+鼉	todq
 鼍	todq
 鼗	tkpc
 鼢	ffpp
@@ -154670,6 +154690,7 @@ F11	ofyy
 齇	vaoq
 齉	nhol
 齉	nhot
+齏	jiqf
 齑	jiqf
 龁	hela
 龆	tcld
@@ -155137,7 +155158,6 @@ F11	ofyy
 巰	lqfo
 巰	lqfu
 巰	qqfo
-巰	qqfu
 蟗	oaai
 蟗	qqnc
 蟗	qqnd
@@ -155179,7 +155199,6 @@ F11	ofyy
 鄳	mgdt
 舉	oaf
 舉	jupa
-舉	jupf
 舉	jupu
 黼	oafb
 黼	fucn
@@ -155235,29 +155254,19 @@ F11	ofyy
 黽	mgdm
 黽	mndm
 鼉	oakm
-鼉	todd
-鼉	todq
 隸	oal
-隸	lieb
 隸	lief
 隸	liek
 隸	yieb
-隸	yief
 隸	yiek
 榦	oam
 榦	gjne
 榦	gjnn
-榦	gjno
 榦	hjne
 榦	hjnn
-榦	hjno
 鼇	oama
 鼇	aoad
-鼇	aoah
-鼇	aoap
 鼊	oamb
-鼊	bicd
-鼊	bicn
 毓	oami
 毓	yueb
 毓	yueo
@@ -155272,9 +155281,7 @@ F11	ofyy
 橐	tone
 橐	tonw
 氂	oamw
-氂	liah
 氂	liav
-氂	liax
 氂	mkah
 氂	mkav
 氂	mkax
@@ -155344,21 +155351,19 @@ F11	ofyy
 齊	vlqq
 齊	ziqq
 齏	oawa
-齏	jiqf
-齏	jiqr
 齏	jqqf
 齏	jqqr
 齎	oawb
 齎	jiqo
 齎	qiqo
 齎	ziqo
+舝	oawf
 羸	oawf
 蠃	oawf
 臝	oawf
 臝	lofd
 臝	lofi
 臝	lofv
-舝	oawf
 舝	qmvo
 舝	qmvv
 舝	qmvw
@@ -155367,8 +155372,6 @@ F11	ofyy
 舝	xwvw
 毉	oawu
 毉	yinj
-毉	yino
-毉	yinr
 齋	oawx
 齋	vlqy
 齋	ziqy
@@ -155385,11 +155388,8 @@ F11	ofyy
 喬	jctd
 喬	jctm
 喬	qctd
-喬	qctm
 譝	oaym
 黿	oaym
-黿	yrmd
-黿	yrmp
 譝	ugsd
 鱦	oaym
 鱦	ugwd
@@ -156329,6 +156329,7 @@ F11	ofyy
 吱	vidc
 吱	zidc
 吴	wudf
+嗯	wudm
 吴	wudm
 吵	ikdy
 吵	ikdt
@@ -156682,7 +156683,6 @@ F11	ofyy
 嗯	endh
 嗯	endm
 嗯	wudh
-嗯	wudm
 嗵	tsdk
 嗵	tsdt
 嗵	tsdu

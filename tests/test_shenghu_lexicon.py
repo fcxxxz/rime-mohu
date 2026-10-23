@@ -235,8 +235,11 @@ class ShenghuDictArtifactTest(unittest.TestCase):
         # 字频 325 名）抢到 2简 ua，无 uaa/uaag。
         self.assertNotIn("haab", codes_of("慧"))
         self.assertEqual(codes_of("书"), ["ua"])
-        # 全码行＝声母+虎全码前 3 位（熭 aabc → waab/yaab）。
-        self.assertEqual(sorted(codes_of("熭")), ["waab", "yaab"])
+        # 全码行＝声母+虎全码前 3 位（燚 cccc → yccc；多音字螯 ao →
+        # a o 两声母各一行）。2026-10-23 虎整句裸表替换后 熭 不在表，
+        # 样例换新表在码字。
+        self.assertEqual(codes_of("燚"), ["yccc"])
+        self.assertEqual(len(codes_of("螯")), 2)
 
 
 class ShenghuDamaTest(unittest.TestCase):

@@ -13,6 +13,7 @@ from tools.tiger_aux import (
     load_auxiliary_tsv,
     load_root_counts,
     load_tiger_codes,
+    select_first_full_code,
     select_longest_codes,
     select_primary_code,
     to_auxiliary_entry,
@@ -161,13 +162,14 @@ class TigerAuxUnitTest(unittest.TestCase):
 
             self.assertEqual(load_root_counts(path), {"的": 3, "灶": 2, "一": 1})
 
-    def test_missing_required_character_is_an_error(self):
+    def test_missing_required_characters_are_skipped_with_warning(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "tiger.dict.yaml"
             path.write_text("---\n...\n甲\tabcd\t1\n", encoding="utf-8")
 
-            with self.assertRaisesRegex(ValueError, "missing Tiger codes: 乙"):
-                build_auxiliary_map(path, ["甲", "乙"])
+            mapping = build_auxiliary_map(path, ["甲", "乙"])
+            self.assertIn("甲", mapping)
+            self.assertNotIn("乙", mapping)
 
     def test_auxiliary_tsv_round_trip(self):
         output = io.StringIO()
@@ -248,20 +250,20 @@ class TigerAuxRepositoryTest(unittest.TestCase):
             root_counts=load_root_counts(
                 self.root / "tools/data/tiger_chaifen.txt"
             ),
+            primary_selector=select_first_full_code,
         )
 
-        self.assertTrue(set(self.characters).issubset(mapping))
-        # 的=白勹丶（3 根）无 14 位；码=石马、兒=臼儿（2 根）无 13 位；
-        # 高/儿/⺄ 为单根字，本就无兼容位。
-        # 2026-10-21 用户码表（虎整句码制）的=全码 ue，两码无兼容位。
+        # 2026-10-23 虎整句裸表（9,794 字）：必需字要么有辅码、要么码表
+        # 确实无码（扩展区）。全码＝首个 ≥2 键码，容错码不作辅码源。
+        tiger_codes = load_tiger_codes(self.root / "tiger.dict.yaml")
+        missing = set(self.characters) - set(mapping)
+        self.assertTrue(all(char not in tiger_codes for char in missing))
         self.assertEqual(mapping["的"], AuxiliaryEntry("ue"))
         self.assertEqual(mapping["高"], AuxiliaryEntry("gg"))
         self.assertEqual(mapping["码"], AuxiliaryEntry("mn"))
         self.assertEqual(mapping["儿"], AuxiliaryEntry("pe"))
-        self.assertEqual(mapping["兒"], AuxiliaryEntry("pp"))
-        self.assertEqual(mapping["𖿲"], AuxiliaryEntry("pe"))
-        self.assertEqual(mapping["𖿳"], AuxiliaryEntry("pp"))
-        self.assertEqual(mapping["⺄"], AuxiliaryEntry("ae"))
+        self.assertEqual(mapping["皮"], AuxiliaryEntry("rp"))
+        self.assertEqual(mapping["声"], AuxiliaryEntry("gc"))
 
     def test_generated_tsv_matches_repository_map(self):
         generated_path = self.root / "tools/data/tiger_aux.txt"
@@ -273,17 +275,21 @@ class TigerAuxRepositoryTest(unittest.TestCase):
             root_counts=load_root_counts(
                 self.root / "tools/data/tiger_chaifen.txt"
             ),
+            primary_selector=select_first_full_code,
         )
         actual = load_auxiliary_tsv(generated_path)
-        self.assertEqual(actual, {char: expected[char] for char in self.characters})
+        expected_covered = {
+            char: expected[char] for char in self.characters if char in expected
+        }
+        self.assertEqual(actual, expected_covered)
 
     def test_generation_utils_load_the_canonical_auxiliary_table(self):
         from tools import utils
 
         self.assertEqual(utils.aux_table["的"].normal, "ue")
         self.assertEqual(utils.aux_table["码"].normal, "mn")
-        self.assertEqual(utils.aux_table["𖿲"].normal, "pe")
-        self.assertEqual(utils.aux_table["𖿳"].normal, "pp")
+        self.assertEqual(utils.aux_table["皮"].normal, "rp")
+        self.assertEqual(utils.aux_table["声"].normal, "gc")
 
     def test_character_generator_version_includes_master_and_reading_sources(self):
         version_inputs = (
@@ -347,9 +353,9 @@ class TigerDecompositionTest(unittest.TestCase):
         self.assertEqual(auxiliary["的"], AuxiliaryEntry("ue"))
         self.assertEqual(auxiliary["一"], AuxiliaryEntry("fi"))
         self.assertEqual(auxiliary["儿"], AuxiliaryEntry("pe"))
-        self.assertEqual(auxiliary["兒"], AuxiliaryEntry("pp"))
-        self.assertEqual(auxiliary["凿"], AuxiliaryEntry("cg", "", "cm"))
-        self.assertEqual(auxiliary["灶"], AuxiliaryEntry("cg"))
+        self.assertEqual(auxiliary["皮"], AuxiliaryEntry("rp"))
+        self.assertEqual(auxiliary["声"], AuxiliaryEntry("gc"))
+        self.assertNotIn("兒", auxiliary)
 
     def test_tiger_equivalent_aliases_have_decomposition_hints(self):
         decomposition = self.load_mapping(self.root / "opencc/mohu_chaifen.txt")

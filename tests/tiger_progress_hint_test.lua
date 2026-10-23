@@ -82,9 +82,12 @@ do
                 return {
                     truncated = false, early_truncated = false,
                     early = {
-                        { text = "说", segmented = "sh" },
-                        { text = "说", segmented = "sh" },  -- 重复文本应去重
-                        { text = "驶", segmented = "sh" },
+                        { text = "说", segmented = "sh",
+                          raw_lengths = { [3] = 2 } },
+                        { text = "说", segmented = "sh",
+                          raw_lengths = { [3] = 2 } },  -- 重复文本应去重
+                        { text = "驶", segmented = "sh",
+                          raw_lengths = { [3] = 2 } },
                     },
                     items = {},
                 }
@@ -110,6 +113,8 @@ do
     check("prediction comment hints the saved key, progress uses ellipsis",
           out[1].comment == "+a" and out[2].comment == "+m"
           and out[3].comment == "…")
+    check("progress span covers only consumed keys (tail stays editable)",
+          out[3].start == 0 and out[3]._end == 2)
 end
 
 -- 截断的 early 行不补（beam 不完整时宁空勿误）。

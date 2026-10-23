@@ -303,11 +303,14 @@ local function confidence_proposal(rows, raw_length, threshold)
   return nil
 end
 
--- 3 次提案的公共文本前缀。
+-- 最近 HISTORY_SIZE 次提案的公共文本前缀。只看最近 3 次：若要求全史
+-- 一致，模型未收敛期的一条分叉提案（第 5 键 维及 vs 之后稳定的 退化…）
+-- 会把公共前缀永久打成空——逐字收缩无从救起，整句零提交。
 local function common_history_prefix(history)
   if #history == 0 then return "" end
-  local common = utf8_chars(history[1].proposal or "")
-  for index = 2, #history do
+  local base = math.max(1, #history - HISTORY_SIZE + 1)
+  local common = utf8_chars(history[base].proposal or "")
+  for index = base + 1, #history do
     local chars = utf8_chars(history[index].proposal or "")
     local count = math.min(#common, #chars)
     local matched = 0
@@ -320,12 +323,12 @@ local function common_history_prefix(history)
   return table.concat(common)
 end
 
--- 公共前缀在三次提案中的码长边界完全一致才稳定（0=不稳定）。
+-- 公共前缀在最近 HISTORY_SIZE 次提案中的码长边界完全一致才稳定（0=不稳定）。
 local function stable_history_raw_length(history, text)
   if text == "" or #history < HISTORY_SIZE then return 0 end
   local stable = 0
-  for _, entry in ipairs(history) do
-    local raw_length = (entry.lengths or {})[text] or 0
+  for index = math.max(1, #history - HISTORY_SIZE + 1), #history do
+    local raw_length = (history[index].lengths or {})[text] or 0
     if raw_length <= 0 then return 0 end
     if stable == 0 then
       stable = raw_length

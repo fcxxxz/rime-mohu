@@ -160,6 +160,19 @@ do
     check("inconsistent boundary is unstable",
           t.stable_history_raw_length(history, "整句") == 0)
 end
+do
+    -- 超出最近 3 条窗口的早期分叉提案（模型未收敛期）不得污染公共前缀。
+    local history = {
+        { proposal = "维及", lengths = {} },
+        { proposal = "退化", lengths = { ["退化"] = 6 } },
+        { proposal = "退化", lengths = { ["退化"] = 6 } },
+        { proposal = "退化出", lengths = { ["退化"] = 6 } },
+    }
+    check("divergent proposal outside last 3 does not poison prefix",
+          t.common_history_prefix(history) == "退化")
+    check("stability judged on last 3 entries only",
+          t.stable_history_raw_length(history, "退化") == 6)
+end
 
 -- 端到端：模拟连续打字（终态置信源），第 3 个一致提案触发提前上屏。
 -- >4 键门槛下提案史从第 5 键起记录，第 7 键集齐 3 连续；提案 "整句"

@@ -75,11 +75,10 @@ do
   assert(mod.native_ready(), "engine not ready")
 end
 
-local function run_sample(sample, threshold, push_on)
+local function run_sample(sample, threshold)
   local config_values = {}
   for k, v in pairs(config_base) do config_values[k] = v end
   config_values["tiger/early_commit_threshold"] = tostring(threshold)
-  if not push_on then config_values["tiger/push_commit"] = "false" end
   local config = {
     get_string = function(_, key) return config_values[key] end,
     get_int = function() return nil end,
@@ -116,16 +115,15 @@ local function run_sample(sample, threshold, push_on)
 end
 
 local settings = {
-  { thr = 0.995, push = true,  label = "默认: 顶功+0.995" },
-  { thr = 0.98,  push = true,  label = "顶功+0.98" },
-  { thr = 0.95,  push = true,  label = "顶功+0.95" },
-  { thr = 0.93,  push = true,  label = "顶功+0.93" },
-  { thr = 0.90,  push = true,  label = "顶功+0.90" },
-  { thr = 0.995, push = false, label = "对照: 无顶功 0.995" },
+  { thr = 0.995, label = "tracker+0.995" },
+  { thr = 0.98,  label = "tracker+0.98" },
+  { thr = 0.95,  label = "tracker+0.95" },
+  { thr = 0.93,  label = "tracker+0.93" },
+  { thr = 0.90,  label = "tracker+0.90" },
 }
 -- 误上屏明细（默认档）
 for _, smp in ipairs(samples) do
-  local r = run_sample(smp, 0.995, true)
+  local r = run_sample(smp, 0.995)
   if r.wrong > 0 then
     print("WRONG:", smp.word, " raw=", smp.raw, " wrong_commits=", r.wrong)
   end
@@ -134,7 +132,7 @@ for _, s in ipairs(settings) do
   local wrong_sent, wrong_commits, ok_sent, auto_chars, total_chars, commits = 0, 0, 0, 0, 0, 0
   local t0 = os.clock()
   for _, smp in ipairs(samples) do
-    local r = run_sample(smp, s.thr, s.push)
+    local r = run_sample(smp, s.thr)
     if r.wrong > 0 then wrong_sent = wrong_sent + 1 wrong_commits = wrong_commits + r.wrong end
     if r.final_ok then ok_sent = ok_sent + 1 end
     auto_chars = auto_chars + r.auto_chars

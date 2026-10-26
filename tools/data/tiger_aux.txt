@@ -21,7 +21,7 @@
 㗑	du		df
 㗒	dt		dd
 㘄	de	dl	dy
-㘎	da
+㘎	da	dh
 㘗	dq	du
 㘥	ry	ri	ra
 㘰	gj
@@ -41,7 +41,7 @@
 㛃	ap		ab
 㛅	bq
 㛚	bk		bt
-㛹	bj		bf
+㛹	bj	bb	bf
 㜅	bz	bq	bi
 㝀	kh
 㝹	yt		yw
@@ -49,10 +49,10 @@
 㞎	cm
 㞗	cf	ci	ck
 㞘	cj		ci
-㞞	cw		cj
+㞞	cw	cs	cj
 㞢	sf
 㟂	vk
-㟃	va		vf
+㟃	va	vd	vf
 㟖	vn		vl
 㟤	vb		vk
 㠇	vg	vo	vy
@@ -86,7 +86,7 @@
 㬊	oy	or	of
 㬎	oi	oc
 㬚	ob		ov
-㬤	oo		oi
+㬤	oo	oc	oi
 㭎	em		eb
 㭕	eg		ek
 㮙	ed	ea
@@ -105,7 +105,6 @@
 㵲	ke		kl
 㶁	ky		kk
 㶉	ky	kx	ki
-㶲	ct		cy
 㸆	cq		cd
 㸌	ct		cu
 㹢	ms		md
@@ -115,7 +114,6 @@
 㺄	mj		mv
 㺢	mt		mu
 㺭	nh
-㻋	nx		ns
 㻪	nu		nv
 㻬	nt	na	nm
 㽏	kj	kz	kd
@@ -123,14 +121,13 @@
 㿠	um
 㿢	ov		ou
 䀇	ca
-䀦	qc		qg
 䁖	qp		qb
 䂮	ap		am
 䃅	mh		mq
-䃎	mm		ml
-䃰	mw		mh
-䄉	ft		fu
-䅟	xk		xm
+䃎	mm	ml
+䃰	mw	mf	mh
+䄉	ft	fp	fu
+䅟	xk	xe	xm
 䇽	ru		rt
 䌷	id
 䌹	im		id
@@ -142,7 +139,6 @@
 䎜	qq
 䎣	av		aj
 䏝	vm	vi	va
-䏡	vf		vs
 䏲	vh		vt
 䏿	mh		mv
 䐃	vr		vx
@@ -157,20 +153,20 @@
 䓤	ln	lh	le
 䓨	lw		la
 䓫	lm		lz
-䓬	ly		lo
+䓬	ly	ln	lo
 䔽	lk	lf	lo
 䕷	lz		li
 䖋	zj
 䖢	cy		ct
 䗖	cl	cr	cw
-䗛	cj		cg
+䗛	cj	cv	cg
 䗪	xl	xc
 䗴	cr		ct
 䙆	th	tm	tf
 䙌	tc		to
 䛐	af	as	ad
 䜣	st
-䜩	sl	sc	sd
+䜩	sl	sc	sa
 䜺	zl		zo
 䝋	jw		jf
 䝙	mn		mb
@@ -183,7 +179,7 @@
 䣘	sg		st
 䥽	zs		zr
 䦃	zl	zo	zq
-䦆	zq
+䦆	zq	zr
 䦶	ax		ab
 䦷	aj	ag
 䩄	be
@@ -191,7 +187,7 @@
 䯼	pe	pc	pm
 䰀	pe	pb	px
 䲝	wj		wz
-䲟	wb		wf
+䲟	wb	wz	wf
 䲠	wa	wo	wi
 䲢	vh	vw
 䴓	fr		fx
@@ -3776,7 +3772,7 @@
 楷	ev	eu
 楸	ex		ec
 楹	ev		er
-楼	ep		eb
+楼	ep
 榀	ed
 概	ei		ed
 榃	ee		eq
@@ -4697,7 +4693,7 @@
 燏	ci	cd	ct
 燐	cp	cv	cl
 燔	ct		cp
-燕	ld	lc	la
+燕	la	lc	ld
 燚	cc
 燠	ct		cm
 燥	cd
@@ -7673,7 +7669,7 @@
 趔	pg		pp
 趖	pj	pg
 趟	ps
-趣	pq		pr
+趣	pq
 趯	pz		pu
 趱	pq	po	pp
 足	pu
@@ -7797,7 +7793,7 @@
 身	zs
 躬	zb
 躯	zn		zb
-躲	zo		ze
+躲	zo
 躶	zq		ze
 躺	zs
 躾	zg		zm
@@ -9245,7 +9241,6 @@
 鿏	za		zh
 鿔	zz
 鿫	vt	vm
-鿬	mq		mt
 鿭	zx		zy
 鿽	ew
 𖿲	pe
@@ -9257,8 +9252,7 @@
 𠇔	jv
 𠉂	jm		ju
 𠊎	jx		jg
-𠍐	jk		jm
-𠕇	nv		ny
+𠍐	jk	jy	jm
 𠙶	rm
 𠡦	ls	lu
 𠧚	yr		yj
@@ -9287,9 +9281,9 @@
 𡚽	ag		ab
 𡛟	bn
 𡛰	bd		bh
-𡝗	bb		bt
+𡝗	bb	bd	bt
 𡥆	ag		ah
-𡦀	ha		ho
+𡦀	ha	hv	ho
 𡨄	wq		wh
 𡮐	yy
 𡰦	cj
@@ -9300,12 +9294,12 @@
 𢀖	ru
 𢒉	ef
 𢖿	yh
-𢘑	fd		fg
+𢘑	fd	fh	fg
 𢙐	hw		ht
 𢪒	uu
 𢪘	hp		hu
 𢫬	ub		ue
-𢱉	uc		uf
+𢱉	uc	us	uf
 𣎆	fd	fo	fv
 𣐿	et
 𣗋	es		ep
@@ -9317,20 +9311,20 @@
 𣲗	kg
 𣲘	kd
 𣵦	kn		kq
-𣸣	kn		kl
+𣸣	kn	ko	kl
 𣸤	ky		kl
 𤆬	vc
-𤆵	cm		cb
+𤆵	cm	ch	cb
 𤌙	co		cz
 𤘧	qq
 𤙖	jd		jq
 𤛭	qq
 𤞤	mf		mc
 𤞶	mw	me	mh
-𤧛	ni		nw
+𤧛	ni	nr	nw
 𤩽	nn	nm
 𤪌	nz	ni	nh
-𤫉	ns		nc
+𤫉	ns	nr	nc
 𤭢	zj	zr
 𤯔	fl
 𤯕	lb
@@ -9338,12 +9332,12 @@
 𤯦	tp		tl
 𤱙	qe		qf
 𤲶	qs		qq
-𤺥	ar		aj
+𤺥	ar	ad	aj
 𥄨	qa		qg
 𥇢	qy		qt
 𥉳	qb		qq
 𥔲	md
-𥕢	mf		my
+𥕢	mf	mo	my
 𥖄	mg		mw
 𥖨	md	me
 𥤶	ev
@@ -9355,7 +9349,7 @@
 𥹂	pc		pf
 𥻗	pe	pf	po
 𦈖	io		iz
-𦈠	iy		iu
+𦈠	iy	ih	iu
 𦈡	it		il
 𦊞	mb	md
 𦏴	zf		zn
@@ -9369,13 +9363,13 @@
 𦰏	lh		le
 𦰡	la	lt	lu
 𧊅	cd		cs
-𧋡	cr		ca
+𧋡	cr	cg	ca
 𧋱	cq		cs
 𧏾	nl	nc	nn
 𧒽	ct		cq
 𧗩	cp
 𧝁	ty		tz
-𧟄	tt		td
+𧟄	tt	tf	td
 𧿹	pk
 𨂿	pc	ps	pf
 𨃅	pu		pf
@@ -9392,11 +9386,11 @@
 𨱍	zi	zt
 𨱏	zl		zj
 𨱑	zn
-𨱔	zh		zy
+𨱔	zh	zk	zy
 𨺙	tp
 𨻧	tb		tq
 𩉜	to
-𩠍	ql		qe
+𩠍	ql	qt	qe
 𩫇	cg
 𩽾	ww		wb
 𩾃	ww		wp
@@ -9410,7 +9404,7 @@
 𪠽	dy		db
 𪣝	gu		gr
 𪣻	gp		gb
-𪤗	gz		gj
+𪤗	gz	ge	gj
 𪥰	bw		ba
 𪨇	fp	fo	fc
 𪨊	cj
@@ -9425,7 +9419,7 @@
 𪿖	mz		mi
 𫁡	ix
 𫄤	im		iu
-𫄥	if		iv
+𫄥	if	iv
 𫄧	it		is
 𫄨	ib	ir	in
 𫄶	ib		id
@@ -9442,23 +9436,23 @@
 𫍢	sp		sf
 𫍣	sm	sd	sf
 𫍯	sn	sd	sf
-𫍲	sp		sg
+𫍲	sp	sr	sg
 𫍽	sy	st	sf
 𫏋	pt	pp	pm
 𫐄	yf		yp
 𫐐	yp
-𫐓	yi		yt
+𫐓	yi	ye	yt
 𫑡	dt
 𫓧	zh
 𫓩	zj
 𫓯	zg
 𫓶	zd		zv
 𫓹	zz		zh
-𫔍	zt		zp
-𫔎	zi		zt
+𫔍	zt	zq	zp
+𫔎	zi	zd	zt
 𫔶	ao		ae
 𫖃	bc		bo
-𫖔	gl		gt
+𫖔	gl	gt
 𫖘	xk		xl
 𫖮	vv		vw
 𫖯	pw
@@ -9466,7 +9460,7 @@
 𫖹	ny	nw	nf
 𫗧	qx
 𫗫	qc		qv
-𫗰	qt		qk
+𫗰	qt	qu	qk
 𫗴	qz		qr
 𫘜	nv
 𫘝	nn		nj
@@ -9474,11 +9468,11 @@
 𫘦	nn		na
 𫘧	nb		nk
 𫘨	no		nt
-𫘪	nx		nu
-𫘬	ny		ni
+𫘪	nx	ny	nu
+𫘬	ny	nm	ni
 𫚒	wt
 𫚔	wr		wd
-𫚕	wp		wf
+𫚕	wp	wr	wf
 𫚖	sv		sw
 𫚭	wo		wp
 𫛞	xn		xj
@@ -9491,16 +9485,15 @@
 𫞩	nl		nm
 𫟅	ig		iy
 𫟦	yh		yj
-𫟷	zi		zl
 𫟹	zl		zh
 𫟼	zm		zu
 𫠆	cw
 𫠊	nz		ni
 𫠜	lp
 𫠡	fj		fg
-𫢸	jh		jq
+𫢸	jh	jn	jq
 𫣊	jy		jw
-𫧯	yd		ym
+𫧯	yd	yj	ym
 𫩛	dj
 𫪁	da		dh
 𫪘	dn	de	db
@@ -9524,28 +9517,28 @@
 𫼝	ux		ub
 𬀩	og
 𬀪	oe
-𬂁	vb		vt
+𬂁	vb	vd	vt
 𬂉	vh	vo
 𬂩	eh
 𬃊	ex	eo	en
-𬆮	gw	gr	gf
+𬆮	gw	gx	gf
 𬇕	kf		kp
 𬇙	ko
 𬇞	kf	kj	km
-𬇹	kr		kn
+𬇹	kr	ki	kn
 𬉼	cn		cb
 𬊈	cb		ck
 𬊤	ch	cn	cq
-𬊶	cp		cr
+𬊶	cp	ca	cr
 𬌗	lj		ld
 𬍛	nb		ny
 𬍡	ka	ki	ke
 𬍤	nb		nk
-𬎆	nl		nw
+𬎆	nl	ni	nw
 𬑗	qa		qo
 𬒈	kw		km
 𬒔	ms		mv
-𬒗	mp		mr
+𬒗	mp	me	mr
 𬕂	ru		ro
 𬖋	pa
 𬖞	po		pk
@@ -9577,9 +9570,9 @@
 𬣳	si
 𬤇	sv		sg
 𬤊	so		st
-𬤝	sn		sq
+𬤝	sn	sh	sq
 𬤨	sd	se
-𬧀	pa		pl
+𬧀	pa	pk	pl
 𬨂	yb
 𬨎	yh		yy
 𬩽	bk		bt
@@ -9599,24 +9592,23 @@
 𬭁	zk
 𬭊	ze		zg
 𬭍	zo		ze
-𬭎	zw		zn
+𬭎	zw	zk	zn
 𬭚	zg		zh
 𬭛	zk		zr
 𬭣	zu		zk
 𬭤	zj	zo	zn
 𬭨	zt	zu	zk
 𬭩	zh		zk
-𬭬	za
+𬭬	za	zb
 𬭯	zf		zh
 𬭳	zh		zd
 𬭶	zp
 𬭸	zp		zl
-𬭼	zh		zj
+𬭼	zh	zu	zj
 𬮤	aj		ad
 𬮱	av		ag
 𬮴	ax
 𬮿	tv
-𬯀	tq
 𬯎	tc		to
 𬱖	dw
 𬱟	xx	xw	xz
@@ -9627,7 +9619,6 @@
 𬳶	nm		nd
 𬳽	nq		np
 𬳿	nj		nx
-𬴂	nr		nf
 𬴃	na		nm
 𬴊	np	nv	nl
 𬶋	wg
@@ -9651,9 +9642,9 @@
 𬺓	le	lt
 𭎂	gj
 𭚦	bx
-𭣇	un		uq
+𭣇	un	uw	uq
 𭱊	ku		kw
-𮆏	ra		rx
+𮆏	ra	rh	rx
 𮉧	im
 𮉨	id	ij	im
 𮉪	iq		ir
@@ -9669,21 +9660,20 @@
 𮙋	sn	ss	sa
 𮝴	yy
 𮝵	yl
-𮝹	yy		yf
+𮝹	yy	yt	yf
 𮣲	zu
 𮣳	zn		zk
 𮣴	zt		zs
 𮤲	ah		at
 𮧴	gp
 𮧵	gj		gv
-𮩝	qo		qn
-𮩞	qg		qw
+𮩝	qo	qf	qn
+𮩞	qg	qz	qw
 𮪥	ng	nh
 𮬝	wv		wl
 𮬡	wf
 𮭦	vj	vx	va
 𮭨	ow	ox	ob
-𮯙	lz		lk
 𮱡	yh
 𮳺	qn
 𮷛	yy
@@ -9699,11 +9689,11 @@
 𰞇	cr		cu
 𰟘	ca	cp	cx
 𰡘	mj	mo	ma
-𰣊	qs		qn
+𰣊	qs	qr	qn
 𰨖	fo	fw	ft
 𰪭	pp
-𰪿	pl		pw
-𰬪	ik		im
+𰪿	pl	ps	pw
+𰬪	ik	ie	im
 𰯼	pm	po	pf
 𰱱	lw	lo	le
 𰵝	sx
@@ -9713,13 +9703,13 @@
 𰵧	sg		sh
 𰵩	sn
 𰵴	sy	sr	sf
-𰵼	sl		sv
+𰵼	sl	se	sv
 𰷥	wf		wo
 𰹲	yd
-𰻝	es		ei
+𰻝	es	eu	ei
 𰽗	zf		zn
 𰽚	zx
-𰽴	zm
+𰽴	zm	za
 𰽼	zh		zl
 𰽽	zg
 𰾫	zp	za	zr
@@ -9747,25 +9737,25 @@
 𱎼	jt
 𱏱	ja
 𱏿	wd
-𱑞	xl		xw
+𱑞	xl	xr	xw
 𱖇	ge
 𱖎	gt		gm
 𱖒	gf		gp
 𱚦	yb
 𱞍	th
-𱟛	si
+𱟛	si	sh
 𱤏	ee
 𱥂	fs		ff
 𱫉	cp
-𱮒	ml		mj
+𱮒	ml	me	mj
 𱮸	nd		np
-𱯄	nw		nn
+𱯄	nw	ni	nn
 𱯍	nz
 𱰛	lq	ls
 𱰾	qs		qu
 𱳪	mm		mi
 𱸇	rl	rs	rw
-𱸥	ri		rp
+𱸥	ri	rw	rp
 𱹍	pz		pe
 𲀃	cv
 𲂎	su
@@ -9778,5 +9768,5 @@
 𲍭	fs		fx
 𲍿	zj	zx	zv
 𠂉	et
-𠷡	fu		fj
+𠷡	fu	fd	fj
 の	ae

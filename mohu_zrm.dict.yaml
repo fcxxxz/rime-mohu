@@ -348,7 +348,7 @@ columns:
 忒	tz
 是	u
 啥	ua
-收	ub
+受	ub
 双	ud
 设	ue
 深	uf
@@ -394,7 +394,7 @@ columns:
 外	wl
 我	wo
 无	wu
-位	wz
+为	wz
 小	x
 笑	xc
 想	xd
@@ -423,7 +423,7 @@ columns:
 云	yp
 远	yr
 用	ys
-月	yt
+越	yt
 与	yu
 应	yy
 在	z
@@ -433,7 +433,7 @@ columns:
 怎	zf
 增	zg
 脏	zh
-字	zi
+子	zi
 早	zk
 再	zl
 做	zo
@@ -505,7 +505,7 @@ columns:
 疤	baa
 妭	bab
 蚆	bac
-叭	bad
+吧	bad
 朳	bae
 坝	bag
 八	bah
@@ -515,7 +515,7 @@ columns:
 跋	bap
 笆	bar
 霸	bat
-扒	bau
+拔	bau
 岜	bav
 鲅	baw
 罢	bay
@@ -601,7 +601,7 @@ columns:
 般	bji
 伴	bjj
 湴	bjk
-斑	bjn
+班	bjn
 昄	bjo
 班	bjp
 办	bjs
@@ -674,7 +674,7 @@ columns:
 饽	boq
 簸	bor
 艴	bot
-播	bou
+拨	bou
 脖	bov
 鲌	bow
 馞	box
@@ -754,7 +754,7 @@ columns:
 赐	cio
 糍	cip
 词	cis
-瓷	ciw
+次	ciw
 灿	cjc
 蚕	cjf
 残	cjg
@@ -1119,7 +1119,7 @@ columns:
 洱	erk
 耏	erl
 珥	ern
-贰	erp
+儿	erp
 耳	erq
 陑	ert
 鲕	erw
@@ -1229,7 +1229,7 @@ columns:
 菲	fzl
 扉	fzm
 匪	fzn
-斐	fzr
+非	fzr
 诽	fzs
 费	fzt
 肥	fzv
@@ -1959,7 +1959,7 @@ columns:
 豇	jdz
 疾	jia
 姬	jib
-屐	jic
+及	jic
 叽	jid
 机	jie
 吉	jig
@@ -1989,7 +1989,7 @@ columns:
 歼	jmg
 兼	jmh
 舰	jmi
-剑	jmj
+件	jmj
 渐	jmk
 荐	jml
 肩	jmm
@@ -2013,7 +2013,7 @@ columns:
 晋	jnf
 殣	jng
 矜	jni
-仅	jnj
+今	jnj
 津	jnk
 觐	jnl
 瑾	jnn
@@ -2114,7 +2114,7 @@ columns:
 筥	jur
 讵	jus
 鞠	jut
-拒	juu
+据	juu
 岠	juv
 𬶋	juw
 秬	jux
@@ -2133,7 +2133,7 @@ columns:
 珈	jwn
 跏	jwp
 笳	jwr
-架	jws
+加	jws
 袷	jwt
 挟	jwu
 贾	jwv
@@ -2442,7 +2442,7 @@ columns:
 莉	lil
 狸	lim
 理	lin
-粝	lip
+粒	lip
 笠	lir
 力	lis
 雳	lit
@@ -2652,7 +2652,7 @@ columns:
 昤	lyo
 聆	lyq
 囹	lyr
-陵	lyt
+零	lyt
 岭	lyv
 凌	lyw
 铃	lyz
@@ -2868,7 +2868,7 @@ columns:
 酶	mzy
 镁	mzz
 娜	nab
-呐	nad
+哪	nad
 乸	nae
 纳	nai
 拿	naj
@@ -3243,7 +3243,7 @@ columns:
 凄	qiw
 麒	qix
 𬨂	qiy
-期	qiz
+其	qiz
 遣	qmc
 欠	qme
 墘	qmg
@@ -3390,7 +3390,7 @@ columns:
 揉	rbu
 𫐓	rby
 喏	red
-若	rel
+惹	rel
 妊	rfb
 韧	rfg
 纫	rfi
@@ -3398,7 +3398,7 @@ columns:
 荏	rfl
 忍	rfp
 饪	rfq
-讱	rfs
+认	rfs
 壬	rft
 稔	rfx
 轫	rfy
@@ -3590,6 +3590,7 @@ columns:
 睢	svq
 祟	svs
 随	svt
+岁	svv
 穗	svx
 𫟦	svy
 𬭼	svz
@@ -3605,7 +3606,7 @@ columns:
 牠	taq
 褟	tat
 拓	tau
-鳎	taw
+它	taw
 铊	taz
 骰	tbf
 偷	tbj
@@ -3800,6 +3801,7 @@ columns:
 钍	tuz
 魋	tva
 蜕	tvc
+退	tvi
 忒	tvp
 褪	tvt
 腿	tvv
@@ -3837,7 +3839,7 @@ columns:
 瘦	uba
 熟	ubg
 首	ubh
-绶	ubi
+收	ubi
 狩	ubm
 手	ubu
 守	ubw
@@ -4120,14 +4122,14 @@ columns:
 忮	vih
 纸	vii
 值	vij
-汁	vik
+治	vik
 芝	vil
 豸	vim
 直	vin
 知	vio
 趾	vip
 制	viq
-帜	vir
+之	vir
 止	vis
 陟	vit
 指	viu
@@ -4275,7 +4277,7 @@ columns:
 玟	wfn
 璺	wfp
 雯	wft
-紊	wfv
+文	wfv
 鳁	wfw
 稳	wfx
 辒	wfy
@@ -4324,7 +4326,7 @@ columns:
 踒	wop
 卧	woq
 幄	wor
-挝	wou
+握	wou
 肟	wov
 痦	wua
 妩	wub
@@ -4357,7 +4359,7 @@ columns:
 违	wzg
 惟	wzh
 维	wzi
-伟	wzj
+位	wzj
 渭	wzk
 薇	wzl
 猥	wzm
@@ -4368,7 +4370,7 @@ columns:
 谓	wzs
 隗	wzt
 巍	wzv
-鲔	wzw
+微	wzw
 危	wzx
 卫	wzz
 效	xca
@@ -4405,8 +4407,10 @@ columns:
 骧	xdn
 饷	xdq
 箱	xdr
+详	xds
 向	xdt
 项	xdu
+象	xdw
 香	xdx
 镶	xdz
 釐	xia
@@ -4600,6 +4604,7 @@ columns:
 煋	xyc
 杏	xye
 形	xyf
+幸	xyg
 性	xyh
 兴	xyk
 荥	xyl
@@ -4616,6 +4621,7 @@ columns:
 蚜	yac
 吖	yad
 桠	yae
+亚	yaf
 垭	yag
 丫	yah
 伢	yaj
@@ -4848,7 +4854,7 @@ columns:
 籥	ytr
 说	yts
 岳	ytt
-刖	ytv
+月	ytv
 𫐄	yty
 钺	ytz
 瘀	yua
@@ -4945,7 +4951,7 @@ columns:
 笫	zir
 紫	zis
 嵫	ziv
-资	ziw
+字	ziw
 秭	zix
 辎	ziy
 锱	ziz
@@ -4960,6 +4966,7 @@ columns:
 燥	zkc
 噪	zkd
 枣	zke
+遭	zkf
 慥	zkh
 澡	zkk
 藻	zkl
@@ -5121,6 +5128,7 @@ columns:
 佰	bljf
 拜	bluf
 掰	bluh
+掰	bluu
 捭	bluu
 煸	bmcm
 弁	bmkl
@@ -5816,6 +5824,7 @@ columns:
 孱	ijch
 蟾	ijcx
 刬	ijfp
+单	ijhq
 冁	ijhq
 浐	ijki
 瀍	ijkx
@@ -5912,6 +5921,7 @@ columns:
 棘	jiem
 圾	jigc
 悸	jihx
+继	jiia
 绩	jiia
 既	jiid
 给	jiij
@@ -6101,6 +6111,7 @@ columns:
 裾	jutc
 鞫	jutn
 拘	juug
+拒	juun
 掬	juun
 崌	juvc
 車	juyc
@@ -7338,6 +7349,7 @@ columns:
 锺	vszl
 瘃	vuaj
 蛀	vuci
+属	vuct
 蛛	vuct
 蠋	vucy
 柷	vued
@@ -8457,6 +8469,7 @@ columns:
 鹦	yyox
 箦	zero
 鄫	zght
+曾	zghy
 鄫	zghy
 䎖	zghz
 赀	ziso
@@ -120050,6 +120063,7 @@ U盘	upj
 阴沉着脸	yivl
 远程桌面	yivm
 衣着	yivo
+疑	yivo
 肄	yivo
 一准	yivp
 移转	yivr
@@ -130719,7 +130733,7 @@ U盘	upj
 艉	wkic
 纬	wkig
 围产	wkij
-伟	wkj
+位	wkj
 伪	wkji
 偎	wkjq
 渭	wkk
@@ -130763,7 +130777,7 @@ U盘	upj
 嵬	wkva
 崴	wkvn
 峗	wkvx
-鲔	wkw
+微	wkw
 鳚	wkwc
 鳂	wkwq
 𬶏	wkwx
@@ -130780,6 +130794,7 @@ U盘	upj
 
 # 开始飞键 xq -> xo
 馝	bixo
+负	fuxo
 馥	fuxo
 修	xo
 䗛	xoc
@@ -130890,7 +130905,7 @@ U盘	upj
 鞠	jvt
 裾	jvtc
 鞫	jvtn
-拒	jvu
+据	jvu
 拘	jvug
 掬	jvun
 岠	jvv
@@ -151407,6 +151422,7 @@ F11	ofyy
 兽	ubhf
 冀	jiah
 冀	jiaq
+单	ijhn
 冁	ijhn
 冁	ijht
 冏	jsmd
@@ -151911,6 +151927,7 @@ F11	ofyy
 嶦	ujvs
 嶲	xivm
 嶷	yivo
+疑	yivt
 嶷	yivt
 巇	xivp
 巯	qqrb
@@ -151953,6 +151970,7 @@ F11	ofyy
 廒	aoxp
 廙	yixh
 廙	yixl
+解	xxxq
 廨	xxxq
 廨	xxxt
 廪	lnxf
@@ -152133,7 +152151,6 @@ F11	ofyy
 控	ksuu
 掬	juup
 掰	blup
-掰	bluu
 掳	luus
 掷	vium
 掷	viut
@@ -153339,7 +153356,6 @@ F11	ofyy
 绊	bjiu
 绎	yiiu
 绛	jdiv
-继	jiia
 绨	tiit
 绩	jiio
 绪	xuio
@@ -154081,10 +154097,10 @@ F11	ofyy
 辗	nmyt
 辗	vjyl
 辗	vjyt
-辨	bmnn
-辨	bmnx
 辫	bmnn
+辨	bmnn
 辫	bmnx
+辨	bmnx
 辻	uinc
 辻	uins
 迂	yufu
@@ -156083,6 +156099,7 @@ F11	ofyy
 劲	jnrs
 劲	jyrs
 劳	lklw
+落	lkls
 劳	lkls
 劼	jxgd
 劼	jxgs
@@ -156142,11 +156159,9 @@ F11	ofyy
 卒	zuzn
 卓	voyo
 卓	voyn
-单	ijhq
 单	djhq
 单	ujhq
 单	djhn
-单	ijhn
 单	ujhn
 卖	mlna
 卖	mlnm
@@ -157529,7 +157544,6 @@ F11	ofyy
 展	vjct
 属	uuct
 属	vucd
-属	vuct
 属	vucv
 属	uucd
 属	uucv
@@ -158223,6 +158237,7 @@ F11	ofyy
 慷	khhk
 憋	bxfh
 憎	zghh
+曾	zgho
 憎	zgho
 憎	zghr
 憕	ighh
@@ -158395,7 +158410,6 @@ F11	ofyy
 拎	lnuk
 拐	gyud
 拐	gyus
-拒	juun
 拓	taum
 拔	baun
 拔	baui
@@ -159028,8 +159042,6 @@ F11	ofyy
 曾	cghr
 曾	cgho
 曾	cghy
-曾	zgho
-曾	zghy
 替	tihh
 替	tiho
 最	zvoq
@@ -160672,9 +160684,7 @@ F11	ofyy
 疆	jdbf
 疏	uutb
 疏	uuto
-疑	yivo
 疑	yivk
-疑	yivt
 疗	lcar
 疚	jqax
 疚	jqai
@@ -162559,7 +162569,6 @@ F11	ofyy
 落	lalk
 落	lolk
 落	lals
-落	lkls
 落	lols
 葑	fglg
 葑	fglk
@@ -162944,6 +162953,7 @@ F11	ofyy
 蟠	pjcq
 蟹	xxxt
 蟹	xxxc
+解	xxxp
 蟹	xxxp
 蠃	lofd
 蠃	lofi
@@ -163125,8 +163135,6 @@ F11	ofyy
 解	hlxq
 解	jxxp
 解	jxxq
-解	xxxp
-解	xxxq
 觥	gsxt
 觥	gsxm
 触	iuxt
@@ -163395,7 +163403,6 @@ F11	ofyy
 貌	mkmp
 贝	bzob
 贞	vfyo
-负	fuxo
 财	clon
 财	clot
 责	zeao

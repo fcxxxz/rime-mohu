@@ -15,11 +15,15 @@ import_jdhe_3words.py 改了主表后，必须把受影响码组的词行重写�
   ciw 次，见 tools/fix_lexicon_3key_char_first.py）；
 - 字与根词表独有行保留原 freq/reading/canonical 列，新词 freq 用 20001 占位
   （构建期由 build_mohu_lexicons 按整句词频富化）；
+- 三简换主时被换下的单字不删，留作阶梯字按字频排在新主之后（它是让出
+  码位，不是被挤掉的词）；
 - rank 全组重排 1..N。
 
 用法：
     uv run python tools/sync_rootlex_3words.py            # 干跑
     uv run python tools/sync_rootlex_3words.py --apply    # 写回根词表
+    uv run python tools/sync_rootlex_3words.py --base <提交> --apply
+        # 简码换位已经提交、当时没同步根词表时，--base 指到换位之前的提交
 """
 
 from __future__ import annotations
@@ -52,18 +56,40 @@ def load_master(path: Path) -> dict[str, list[str]]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--base", default="HEAD",
+                    help="主表对比基线（提交/修订号，默认 HEAD）；"
+                         "简码换位已提交但没同步根词表时，指到换位之前的提交")
     args = ap.parse_args()
 
     head_text = subprocess.run(
-        ["git", "show", "HEAD:mohu_zrm.dict.yaml"],
+        ["git", "show", f"{args.base}:mohu_zrm.dict.yaml"],
         capture_output=True, text=True, check=True,
     ).stdout
     head_master = load_master_from_text(head_text)
     new_master = load_master(MASTER)
+    # 新主表仍然收录的单字：被换下的简码主留作阶梯字，不随被挤词一起删
+    new_chars = {w for seq in new_master.values() for w in seq if len(w) == 1}
     # 只关心三码位且词序有变化的码组
     changed = {c for c in set(head_master) | set(new_master)
                if len(c) == 3 and head_master.get(c) != new_master.get(c)}
-    print(f"主表三码位词序变化码组: {len(changed):,}")
+    print(f"主表三码位词序变化码组（基线 {args.base}）: {len(changed):,}")
+
+    def is_char_row(line: str) -> bool:
+        return len(line.split("\t")[1]) == 1
+
+    def kept_char_key(line: str):
+        fields = line.split("\t")
+        try:
+            freq = int(fields[3]) if len(fields) > 3 and fields[3] else 20001
+        except ValueError:
+            freq = 20001
+        return (freq if 0 < freq < 20001 else 10**9, int(fields[2] or 1))
+
+    def row_for(code: str, old_rows: dict[str, str], word: str) -> str:
+        if word in old_rows:
+            parts = old_rows[word].split("\t")
+            return "\t".join([code, word, "0", *parts[3:]])
+        return f"{code}\t{word}\t0\t20001"
 
     lines = ROOTLEX.read_text(encoding="utf-8").splitlines()
     # 根词表按码连续分组
@@ -100,31 +126,20 @@ def main() -> None:
         old_rows = {lines[i].split("\t")[1]: lines[i] for i in g}
         old_set = set(head_master.get(code, []))
         new_set = set(new_seq)
-        # 独有行 = 既不在旧主表（被挤词要删）也不在新主表的行（如全读音字）
+        # 独有行 = 既不在旧主表（被挤词要删）也不在新主表的行（如全读音字）；
+        # 三简换主时被换下的单字不删，留作阶梯字按字频排在新主之后。
         kept = [lines[i] for i in g
-                if lines[i].split("\t")[1] not in old_set
-                and lines[i].split("\t")[1] not in new_set]
+                if (lines[i].split("\t")[1] not in old_set
+                    and lines[i].split("\t")[1] not in new_set)
+                or (is_char_row(lines[i])
+                    and lines[i].split("\t")[1] not in new_set
+                    and lines[i].split("\t")[1] in new_chars)]
 
-        def is_char_row(line: str) -> bool:
-            return len(line.split("\t")[1]) == 1
-
-        def kept_char_key(line: str):
-            fields = line.split("\t")
-            try:
-                freq = int(fields[3]) if len(fields) > 3 and fields[3] else 20001
-            except ValueError:
-                freq = 20001
-            return (freq if 0 < freq < 20001 else 10**9, int(fields[2] or 1))
-
-        def row_for(word: str) -> str:
-            if word in old_rows:
-                parts = old_rows[word].split("\t")
-                return "\t".join([code, word, "0", *parts[3:]])
-            return f"{code}\t{word}\t0\t20001"
-
-        body = ([row_for(w) for w in new_seq if is_char_row(row_for(w))]
+        body = ([row_for(code, old_rows, w) for w in new_seq
+                 if is_char_row(row_for(code, old_rows, w))]
                 + sorted((k for k in kept if is_char_row(k)), key=kept_char_key)
-                + [row_for(w) for w in new_seq if not is_char_row(row_for(w))]
+                + [row_for(code, old_rows, w) for w in new_seq
+                   if not is_char_row(row_for(code, old_rows, w))]
                 + [k for k in kept if not is_char_row(k)])
         body = ["\t".join([*row.split("\t")[:2], str(r + 1), *row.split("\t")[3:]])
                 for r, row in enumerate(body)]

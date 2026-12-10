@@ -130,6 +130,7 @@ speller:
       - mohu:/algebra/user_sentence_top?
       - mohu:/algebra/fly_zrm?
       - mohu:/algebra/generate_code
+      - mohu:/algebra/zrm_erase_pp
       - mohu:/algebra/user_sentence_bottom?
       - mohu:/algebra/user_force_bottom?
 

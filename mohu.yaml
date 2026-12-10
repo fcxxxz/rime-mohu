@@ -63,8 +63,14 @@ algebra:
       - abbrev/^(.+);(\w)(\w)$/$1$2$3/  # 降低 YYXX 优先级
       - derive/^(.+);(\w)(\w)$/$1$2/    # 构词可以用 YYX
       - derive/^(.+);(\w)(\w)$/$1/      # 构词可以用 YY
-      - erase/^pp$/                     # ZRM-SPECIFIC
       - erase/^(.+);(.+)$/              # 删除原始编码以加速检索
+
+  # 自然码专属：pp 不是合法双拼音节，擦掉词表的 pp 简词行，
+  # 让两键 PP 落进字根辅码模式。小鹤 pp 是正常音节（撇/批评等），
+  # 不得引用本块。
+  zrm_erase_pp:
+    __append:
+      - erase/^pp$/
 
 # 内置候选的用户级调序与软删除。
 candidate_override:

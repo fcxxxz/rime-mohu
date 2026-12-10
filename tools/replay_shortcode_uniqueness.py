@@ -16,9 +16,17 @@
   （读音落在飞键源码上时，如 wzw→wkw）。
 - 默认干跑；``--apply`` 写回；``--check`` 有偏差时非零退出（写回后幂等）。
 
-写回后运行::
+写回只动主表；引擎根词表与让位行序要跟着同步，缺一步都会让某层还按旧
+归属出字::
 
-    uv run python tools/sync_rootlex_3words.py --apply && make dict
+    uv run python tools/sync_master_yield.py --apply     # 主表出简让全/让位行序
+    uv run python tools/sync_rootlex_3words.py --apply   # 根词表三码组（换主后）
+    uv run python tools/sync_rootlex_aux.py --apply      # 根词表四码组与兼容码
+    make dict
+
+简码换位已经提交、当时没同步根词表时，给 sync_rootlex_3words 加
+``--base <换位之前的提交>``。收尾用 ``make check-code-table check-rootlex-aux
+flykey-check`` 与本工具的 ``--check`` 验收。
 """
 from __future__ import annotations
 

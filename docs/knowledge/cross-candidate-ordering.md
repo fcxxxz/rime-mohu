@@ -464,6 +464,21 @@ Lua 融合：F_k = score_k − rank_penalty×(k−1)，稳定排序，第 k 名�
    sentence-ngram-mobile.bin 与 /tmp 模板（均已不在），重跑前先按
    `research/lm_sentence_compare/run_cross_candidate.py` 头部注释重备
    资产。
+11. **简码归属没人管**（2026-12-10，判例 `ybr`=囿而 `ybrf`=又）：
+   953ca97 把主表并入简码无重时只做了同码去重，没执行输家降级，51 个
+   (字,读音) 失去全部简码。`tools/replay_shortcode_uniqueness.py` 对去重
+   前的主表重放 `_unique_shortcode_pass` 并对齐主表（39 码位）。排查
+   「某码该 X 在前却是 Y」时分三类：四码、三码混合位看本节上方两个
+   fix_lexicon 工具，**一/二/三简的归属看 `replay --check`**——前两个
+   工具报 0 不说明简码归属正确（一个以现任首字为 owner，一个只管四码）。
+   手改简码行后主表与根词表要一起走：
+   `sync_master_yield.py --apply` → `sync_rootlex_3words.py --apply` →
+   `sync_rootlex_aux.py --apply` → `make dict`。
+12. **librime-lua 文件内前向引用是全局查找**：`local function` 定义在
+   后文的函数，在先定义的闭包里解析成未定义全局，提交钩子里一调用就报
+   `attempt to call a nil value`（2026-12-10 `release_hidden_on_commit`）。
+   只直接调导出函数的单测测不到这条路径，要经 `processor.init` 注册的
+   钩子走一遍。
 
 ## 6. 遗留与后续
 

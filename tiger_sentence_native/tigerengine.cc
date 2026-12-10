@@ -1392,7 +1392,7 @@ struct Lexicon {
   bool has_multi_char_entries = false;
   struct AuxiliaryWordSource {
     std::string code;
-    size_t row = 0;
+    std::string text;
   };
   // (node ID, canonical syllable + codepoint) -> child. A single flat hash
   // table avoids a separate allocation/hash table for every trie node.
@@ -1460,10 +1460,20 @@ struct Lexicon {
             node = child;
           } else node = found->second;
         }
-        auxiliary_word_terminals[node].push_back({code, row});
+        auxiliary_word_terminals[node].push_back({code, e.text});
       }
     }
     auxiliary_word_index_ready = true;
+    // 个人词可能在 trie 建立前就已加载（set_personal_lexicon 比首次 decode 早）。
+    // 补充注册所有已加载的纯个人词，确保辅码路径可命中。
+    for (const auto& bucket : codes) {
+      const auto& code = bucket.first;
+      for (size_t row = 0; row < bucket.second.size(); ++row) {
+        const auto& e = bucket.second[row];
+        if (e.personal && !e.from_static && e.personal_full_syllables)
+          register_personal_word_in_aux_trie(code, e.chars, e.text);
+      }
+    }
   }
   // 装载基线键集（code\ttext）：真删词撤销时区分「静态条目复位」与
   // 「纯个人条目擦除」。判错方向是把静态条目整条 erase（数据损毁级），
@@ -1652,6 +1662,10 @@ struct Lexicon {
   std::string personal_payload;
   std::unordered_map<std::string, double> personal_boosts;
   std::unordered_map<std::string, int> personal_counts;
+  // Normalized bare codes that have at least one learned personal word.
+  // The short-input bridge checks this set before deciding whether native
+  // should participate in an otherwise smart-owned four-key query.
+  std::unordered_set<std::string> personal_codes;
   // 上一次负载里实际出现过的键。用来区分两种「键不在本轮负载中」：
   //   - 曾在上一次负载、这次消失 => 用户真实删词，逐键外科撤销（见
   //     undo_personal_key）；
@@ -1756,6 +1770,8 @@ struct Lexicon {
         existing.personal = true;
         existing.personal_static_word = existing.from_static && existing.rank < 90;
         existing.personal_full_syllables = personal_has_full_syllables(row.code, existing.chars);
+        // 静态同码同词命中时个人词可能已在 trie 里（若曾作为纯个人词注册过
+        // 再被静态覆盖），这里不重复注册，trie 条目仍指向其 row 下标。
         return;
       }
     }
@@ -1774,8 +1790,45 @@ struct Lexicon {
     }
     entry.personal_full_syllables = personal_has_full_syllables(row.code, entry.chars);
     if (entry.chars.size() != 1) has_multi_char_entries = true;
+    const size_t new_row = entries.size();
     entries.push_back(std::move(entry));
     note_personal_code(row.code);
+    // 个人词全音节验证通过时，同步注册进辅码词 trie，使带辅码回打可命中。
+    // 仅在 trie 已初始化时注册（延迟初始化语义不变：首次解码前建好）。
+    if (entries.back().personal_full_syllables && auxiliary_word_index_ready) {
+      register_personal_word_in_aux_trie(row.code, entries.back().chars, row.text);
+    }
+  }
+
+  // 把个人词按其裸码字级路径注册进辅码词 trie 的内部函数。
+  // trie 以字为节点，每字 token = canonical_character_token(2字裸码, codepoint)。
+  void register_personal_word_in_aux_trie(const std::string& code,
+                                           const std::vector<uint32_t>& chars,
+                                           const std::string& text) {
+    if (chars.size() < 2 || code.size() != 2 * chars.size()) return;
+    uint32_t node = 0;
+    for (size_t i = 0; i < chars.size(); ++i) {
+      uint32_t token = canonical_character_token(code.substr(2 * i, 2), chars[i]);
+      if (!token) return;
+      const uint64_t key = (static_cast<uint64_t>(node) << 32) | token;
+      auto found = auxiliary_word_children.find(key);
+      if (found == auxiliary_word_children.end()) {
+        const uint32_t child = static_cast<uint32_t>(auxiliary_word_terminals.size());
+        auxiliary_word_terminals.emplace_back();
+        auxiliary_word_has_children.push_back(0);
+        auxiliary_word_has_children[node] = 1;
+        auxiliary_word_children.emplace(key, child);
+        node = child;
+      } else {
+        node = found->second;
+      }
+    }
+    // 避免重复注册同一个 (code, text)。
+    auto& terms = auxiliary_word_terminals[node];
+    for (const auto& src : terms) {
+      if (src.code == code && src.text == text) return;
+    }
+    terms.push_back({code, text});
   }
 
   // 解析负载行到 parsed/index；require_terminated 为 true 时要求块以
@@ -1830,6 +1883,11 @@ struct Lexicon {
           it->personal_static_word = false;
           it->personal_full_syllables = false;
         } else {
+          // 纯个人条目擦除前先从 trie 中移除（静态行一直在 trie 里，不归
+          // 个人层管理）。
+          if (auxiliary_word_index_ready && it->personal_full_syllables) {
+            remove_personal_word_from_aux_trie(code, it->chars, text);
+          }
           bucket->second.erase(it);
           unnote_personal_code(code);
           if (bucket->second.empty()) codes.erase(bucket);
@@ -1839,6 +1897,42 @@ struct Lexicon {
     }
     personal_boosts.erase(key);
     personal_counts.erase(key);
+    const size_t tab_after = key.find('\t');
+    const std::string code_after = key.substr(0, tab_after);
+    bool code_still_used = false;
+    for (const auto& applied : personal_boosts) {
+      if (applied.first.compare(0, code_after.size(), code_after) == 0 &&
+          applied.first.size() > code_after.size() &&
+          applied.first[code_after.size()] == '\t') {
+        code_still_used = true;
+        break;
+      }
+    }
+    if (!code_still_used) personal_codes.erase(code_after);
+  }
+
+  // 从辅码词 trie 中移除指定 (code, text) 的 terminal 条目。
+  // trie 中 children 节点不回收（代价高，且不影响正确性：路径可继续穿过，
+  // 但 terminal 为空时不会产出候选），只清空对应 terminal 槽位。
+  void remove_personal_word_from_aux_trie(const std::string& code,
+                                           const std::vector<uint32_t>& chars,
+                                           const std::string& text) {
+    if (!auxiliary_word_index_ready) return;
+    if (chars.size() < 2 || code.size() != 2 * chars.size()) return;
+    uint32_t node = 0;
+    for (size_t i = 0; i < chars.size(); ++i) {
+      uint32_t token = canonical_character_token(code.substr(2 * i, 2), chars[i]);
+      if (!token) return;
+      const uint64_t key = (static_cast<uint64_t>(node) << 32) | token;
+      auto found = auxiliary_word_children.find(key);
+      if (found == auxiliary_word_children.end()) return;
+      node = found->second;
+    }
+    auto& terms = auxiliary_word_terminals[node];
+    terms.erase(std::remove_if(terms.begin(), terms.end(),
+        [&code, &text](const AuxiliaryWordSource& src) {
+          return src.code == code && src.text == text;
+        }), terms.end());
   }
 
   // 应用已解析的行集（整体替换语义）：先对「上次负载有、本轮消失」的键
@@ -1885,6 +1979,7 @@ struct Lexicon {
       apply_personal_row(row);
       personal_boosts[row.key] = row.boost;
       personal_counts[row.key] = row.commits;
+      personal_codes.insert(row.code);
       *changed = true;
     }
 
@@ -1900,7 +1995,10 @@ struct Lexicon {
   int set_personal(const char* rows) {
     if (!rows) return -1;
     const size_t payload_size = std::strlen(rows);
-    if (personal_payload == std::string(rows, payload_size)) return 0;
+    // adjust_personal 会把 personal_payload 清空（使下次全量刷新重新应用），
+    // 但 personal_boosts 里可能还有即时注入的词。两者都为空时才是真空状态。
+    if (personal_payload == std::string(rows, payload_size) &&
+        personal_boosts.empty()) return 0;
     personal_txn.reset();  // 整体调用与挂起事务互斥：以整体结果为准
     std::vector<PersonalRow> parsed;
     std::unordered_map<std::string, size_t> index;
@@ -1939,8 +2037,13 @@ struct Lexicon {
     }
     personal_boosts[key] = row.boost;
     personal_counts[key] = commits;
+    personal_codes.insert(code);
     personal_payload.clear();
     return 1;
+  }
+
+  bool has_personal_code(const std::string& code) const {
+    return personal_codes.find(code) != personal_codes.end();
   }
 
   // ---- 分片事务：begin / append*(整行块) / commit|abort ----
@@ -2954,8 +3057,11 @@ struct Engine {
         if (next.auxiliary && !bare_syllable_ambiguity) {
           for (const auto& source : lex.auxiliary_word_terminals[next.node]) {
             auto bucket = lex.codes.find(source.code);
-            if (bucket == lex.codes.end() || source.row >= bucket->second.size()) continue;
-            const auto& e = bucket->second[source.row];
+            if (bucket == lex.codes.end()) continue;
+            auto hit = std::find_if(bucket->second.begin(), bucket->second.end(),
+                [&source](const LexEntry& entry) { return entry.text == source.text; });
+            if (hit == bucket->second.end()) continue;
+            const auto& e = *hit;
             const auto literal = lex.codes.find(raw.substr(start, next.end - start));
             if (literal != lex.codes.end() &&
                 std::any_of(literal->second.begin(), literal->second.end(),
@@ -4090,6 +4196,27 @@ int tiger_engine_adjust_personal(int handle, const char* code, const char* text,
     return -1;
   } catch (...) {
     set_error("personal edge update failed");
+    return -1;
+  }
+}
+
+int tiger_engine_has_personal_code(int handle, const char* code) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    if (!code) {
+      set_error("personal edge code is required");
+      return -1;
+    }
+    return g_engines[handle]->lex.has_personal_code(code) ? 1 : 0;
+  } catch (const std::exception&) {
+    set_error("personal code lookup failed");
+    return -1;
+  } catch (...) {
+    set_error("personal code lookup failed");
     return -1;
   }
 }

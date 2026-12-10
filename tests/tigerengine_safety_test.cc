@@ -792,6 +792,8 @@ void expect_personal_edge_deltas_are_immediate() {
 
   assert(tiger_engine_adjust_personal(handle, "jmkyfu", "简快符", 1) == 1);
   assert(tiger_engine_adjust_personal(handle, "jmkyfu", "简快符", 1) == 1);
+  assert(tiger_engine_has_personal_code(handle, "jmkyfu") == 1);
+  assert(tiger_engine_has_personal_code(handle, "abcdef") == 0);
   assert(tiger_decode_full(handle, "jmkyfu", 0, output, sizeof(output)) >= 1);
   assert(std::strstr(output, "简快符") != nullptr);
 
@@ -811,6 +813,7 @@ void expect_personal_incremental_refresh_paths() {
 
   // 基础应用：个人词甲乙可作为完整输入命中。
   assert(tiger_engine_set_personal_lexicon(handle, "abcd\t甲乙\t8\n") == 0);
+  assert(tiger_engine_has_personal_code(handle, "abcd") == 1);
   assert(tiger_decode_full(handle, "abcd", 0, output, sizeof(output)) >= 1);
   assert(std::strstr(output, "甲乙") != nullptr);
 
@@ -852,6 +855,85 @@ void expect_personal_incremental_refresh_paths() {
   tiger_engine_free(handle);
 }
 
+// 个人词的带辅码回打可达性：学习后辅码路径可命中，删除后失效。
+// 词典有 ab→甲、gh→丙、3键辅码行，词典里没有甲丙组合词条，
+// 所以出现甲丙只能来自个人词边。
+void expect_personal_word_reachable_via_auxiliary_code() {
+  const std::string model_path = write_many_candidate_model();
+  const std::string lexicon_path = write_personal_overlay_lexicon();
+  // 追加 gh→丙 单字行与 3 键辅码行；不加 zz→甲丙 词条，确保辅码产出来自个人词。
+  //   丙 = \xe4\xb8\x99
+  {
+    std::ofstream stream(lexicon_path, std::ios::app);
+    stream << "gh\t\xe4\xb8\x99\t1\t1\n";       // 丙 -> gh
+    stream << "abe\t\xe7\x94\xb2\t2\t1\n";       // 甲 辅码形态
+    stream << "ghi\t\xe4\xb8\x99\t2\t1\n";       // 丙 辅码形态
+    stream << "cde\t\xe4\xb8\x81\t2\t1\n";       // 丁 辅码形态
+    // 注：不加 zz→甲丙，使该两字路径只由个人词边产出
+    assert(stream);
+  }
+  char error[512] = {};
+  const int handle = tiger_engine_create(model_path.c_str(), lexicon_path.c_str(), 200, 1,
+                                         error, sizeof(error));
+  assert(handle >= 0);
+  // 辅码词边由 auxiliary_character_spans 计算，该函数以 word_edge_weight > 0
+  // 为前提条件；不设时默认 0，辅码路径整个不走。
+  tiger_engine_set_word_edge_weight(handle, 1.0);
+  char output[8192] = {};
+  const char* jiabing = "\xe7\x94\xb2\xe4\xb8\x99";  // 甲丙
+  const char* dingwu  = "\xe4\xb8\x81\xe6\x88\x8a";  // 丁戊
+
+  // 未学习前：裸码解码无甲丙（词库没有这组合）。
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "abgh", 0, output, sizeof(output));
+  assert(std::strstr(output, jiabing) == nullptr);
+
+  // 快照学习甲丙（裸码 abgh）。
+  std::string payload = "abgh\t";
+  payload += jiabing;
+  payload += "\t8\n";
+  assert(tiger_engine_set_personal_lexicon(handle, payload.c_str()) == 0);
+
+  // 裸码出甲丙。
+  std::memset(output, 0, sizeof(output));
+  assert(tiger_decode_full(handle, "abgh", 0, output, sizeof(output)) >= 1);
+  assert(std::strstr(output, jiabing) != nullptr);
+
+  // 辅码形态 abegh（甲首辅 e + 丙全码 gh）：trie 命中个人词边。
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "abegh", 0, output, sizeof(output));
+  assert(std::strstr(output, jiabing) != nullptr);
+
+  // 辅码形态 abghi（甲全码 ab + 丙末辅 i）。
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "abghi", 0, output, sizeof(output));
+  assert(std::strstr(output, jiabing) != nullptr);
+
+  // adjust_personal 即时注入丁戊（裸码 cdef），辅码形态 cdeef 可命中。
+  assert(tiger_engine_adjust_personal(handle, "cdef", dingwu, 1) == 1);
+  std::memset(output, 0, sizeof(output));
+  assert(tiger_decode_full(handle, "cdef", 0, output, sizeof(output)) >= 1);
+  assert(std::strstr(output, dingwu) != nullptr);
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "cdeef", 0, output, sizeof(output));
+  assert(std::strstr(output, dingwu) != nullptr);
+
+  // 清空后：快照词的裸码与辅码路径全部失效。adjust 注入的丁戊按设计
+  // 保留（它从未进入任何负载，由下一轮真实全量扫描和解）。
+  assert(tiger_engine_set_personal_lexicon(handle, "") == 0);
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "abgh", 0, output, sizeof(output));
+  assert(std::strstr(output, jiabing) == nullptr);
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "abegh", 0, output, sizeof(output));
+  assert(std::strstr(output, jiabing) == nullptr);
+  std::memset(output, 0, sizeof(output));
+  tiger_decode_full(handle, "abghi", 0, output, sizeof(output));
+  assert(std::strstr(output, jiabing) == nullptr);
+
+  tiger_engine_free(handle);
+}
+
 // 行数上限截断不得被误判为「用户删词」：由 adjust_personal 在两次快照之间
 // 即时注入、从未出现在任何负载里的键，在下一次负载仍不含它时不得触发整表
 // 重建，其词边必须保留；而曾经出现在负载里的键消失，仍必须回退重建。
@@ -884,6 +966,7 @@ void expect_personal_truncation_does_not_force_rebuild() {
 
   // 对照：曾经出现在负载里的键消失，必须照旧回退重建（甲乙消失）。
   assert(tiger_engine_set_personal_lexicon(handle, "") == 0);
+  assert(tiger_engine_has_personal_code(handle, "abcd") == 0);
   std::memset(output, 0, sizeof(output));
   assert(tiger_decode_full(handle, "abcd", 0, output, sizeof(output)) >= 1);
   assert(std::strstr(output, "甲乙") == nullptr);
@@ -1189,6 +1272,7 @@ int main() {
   expect_personal_static_hit_undo_resets_fields();
   expect_personal_undo_keeps_adjust_injected_edges();
   expect_personal_transaction_paths();
+  expect_personal_word_reachable_via_auxiliary_code();
   expect_stale_engine_handles_are_rejected();
   expect_null_api_rejected();
 

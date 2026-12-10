@@ -1679,6 +1679,20 @@ local function decode_context_takeover(env)
   return env and env._tiger_decode_context_takeover or false
 end
 
+-- Bare four-key words remain smart-owned for normal dictionary ranking.  A
+-- learned personal word is the exception: native must expose that personal
+-- edge so a word learned through an auxiliary spelling can be found again by
+-- its bare double-pinyin code.  The native lookup is a cheap code-index probe,
+-- so ordinary four-key input avoids a full decode.
+local function has_personal_code(env, code)
+  if tigerengine == nil or engine_handle == nil or
+      type(tigerengine.has_personal_code) ~= "function" then
+    return false
+  end
+  local ok, result = pcall(tigerengine.has_personal_code, engine_handle, code)
+  return ok and result == true
+end
+
 function M.translator.func(input, seg, env)
   sentence_head_evidence = nil
   if not seg:has_tag("abc") then return end
@@ -1699,9 +1713,12 @@ function M.translator.func(input, seg, env)
   -- tiger/decode_context_takeover is enabled: P(首字|上文) outranks learned
   -- frequency.  Default off — the char-level model ranks bare 4-key codes
   -- below the dictionary's learned frequencies.
-  if #context_input <= 4 and not context_input:find("'") and
-      not (has_history_context and decode_context_takeover(env)) then
-    return
+  local bare_word_input = #context_input <= 4 and not context_input:find("'") and
+      not (has_history_context and decode_context_takeover(env))
+  local personal_only = false
+  if bare_word_input then
+    if not has_personal_code(env, context_input) then return end
+    personal_only = true
   end
 
   local segment_start = segment_start_position(seg)
@@ -1730,13 +1747,14 @@ function M.translator.func(input, seg, env)
   -- Two-character finals can only consume a two-syllable input; every key
   -- beyond the bare double pinyin is an auxiliary code the user typed to
   -- disambiguate the characters, so the native LM ordering (not raw char
-  -- frequency) should lead there.  Bare four-key inputs never reach this
-  -- point (early return above), keeping smart's learned frequency
-  -- authoritative for them.
+  -- frequency) should lead there.  A bare four-key input reaches this point
+  -- only when the code-index probe found a personal word, and the filter
+  -- below keeps ordinary smart ranking authoritative otherwise.
   local sentence_items = {}
   for index = 1, #decoded.items do
     local item = decoded.items[index]
-    if type(item.text) == "string" and #utf_chars(item.text) > 1 then
+    if type(item.text) == "string" and #utf_chars(item.text) > 1 and
+        (not personal_only or item.personal) then
       sentence_items[#sentence_items + 1] = item
     end
   end

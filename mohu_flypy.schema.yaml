@@ -310,8 +310,9 @@ tiger:
   # 跨候选调频：contextual_order 开关打开时，上屏历史尾部喂引擎作解码
   # 左上文。窗口为汉字数；V5 字符级三元模型结构窗口=2，大于 2 无增益。
   decode_context_chars: 2
-  # 存在上文时是否让 native 接管 4 键纯双拼词码（默认 false：保留 smart
-  # 已学词频权威；实测字符级模型裸排 4 键低于词库词频约 7pp）。
+  # 存在上文时是否让 native 接管 4 键纯双拼词码（默认 false：普通候选保留
+  # smart 已学词频权威；native 个人词仍会补出，实测字符级模型裸排 4 键低于
+  # 词库词频约 7pp）。
   decode_context_takeover: false
   # 是否允许词序重排功能；实际是否重排还受运行时开关和候选保护规则控制。
   word_order: true

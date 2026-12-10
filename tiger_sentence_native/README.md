@@ -151,7 +151,8 @@ qie=qp、wei=ww 不设飞键），源表中的自然码飞键变体行在小鹤�
   为无上下文。附带配置 `decode_context_takeover`（默认 false）：存在
   上文时是否让 native 接管 4 键纯双拼词码——接管后 `P(首字|上文)`
   优先于已学词频；实测字符级模型裸排 4 键低于词库词频约 7pp，故默认
-  关闭、保留 smart 词频权威；辅码（≥5 键）路径的上下文增益不受影响。
+  关闭、保留 smart 词频权威。已有 native 个人词会单独补出，不改变普通四键
+  候选的所有权；辅码（≥5 键）路径的上下文增益不受影响。
 - `word_order`：词级上下文重排（默认 true，跨候选调频的 4 键与全长度
   词码查询）。`contextual_order` 打开且上屏历史含汉字时，
   `lua/mohu_word_order_filter.lua` 对菜单前 N 个 smart 候选批量取引擎

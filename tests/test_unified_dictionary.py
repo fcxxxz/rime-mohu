@@ -32,6 +32,11 @@ class UnifiedDictionaryTest(unittest.TestCase):
         self.assertNotIn(('试', 'u'), pairs)   # 简码无重：u 位只留「是」
         self.assertIn(('试', 'uisp'), pairs)
         self.assertIn(('师', 'uipf'), pairs)
+        self.assertIn(('大', 'da'), pairs)
+        self.assertNotIn(('打', 'da'), pairs)
+        self.assertIn(('达', 'dam'), pairs)
+        self.assertIn(('打', 'dau'), pairs)
+        self.assertNotIn(('搭', 'dau'), pairs)
         self.assertEqual([r[0] for r in rows if r[1] == 'we'][:2], ['未', '万恶'])
         self.assertEqual([r[0] for r in rows if r[1] == 'wf'][:1], ['问'])
         self.assertNotIn(('文', 'wf'), pairs)  # 简码无重：wf 位只留「问」

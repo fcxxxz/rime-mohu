@@ -134,6 +134,24 @@ int l_adjust_personal(lua_State* L) {
   return 1;
 }
 
+int l_has_personal_code(lua_State* L) {
+  lua_Integer handle_value = luaL_checkinteger(L, 1);
+  luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
+                       handle_value <= std::numeric_limits<int>::max(),
+                1, "engine handle is out of range");
+  const char* code = luaL_checkstring(L, 2);
+  int rc;
+  char error[512] = {0};
+  {
+    std::lock_guard<std::mutex> lock(g_lua_binding_mutex);
+    rc = tiger_engine_has_personal_code((int)handle_value, code);
+    if (rc < 0) std::snprintf(error, sizeof(error), "%s", tiger_last_error());
+  }
+  if (rc < 0) return luaL_error(L, "%s", error[0] ? error : "personal code lookup failed");
+  lua_pushboolean(L, rc == 1);
+  return 1;
+}
+
 int l_personal_begin(lua_State* L) {
   lua_Integer handle_value = luaL_checkinteger(L, 1);
   luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
@@ -706,6 +724,7 @@ int luaopen_tigerengine(lua_State* L) {
       {"decode", l_decode},
       {"set_personal_lexicon", l_set_personal_lexicon},
       {"adjust_personal", l_adjust_personal},
+      {"has_personal_code", l_has_personal_code},
       {"personal_begin", l_personal_begin},
       {"personal_append", l_personal_append},
       {"personal_commit", l_personal_commit},

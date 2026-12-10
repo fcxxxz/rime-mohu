@@ -16,6 +16,9 @@ int tiger_engine_set_personal_lexicon(int handle, const char* rows);
  * double-pinyin; an existing static edge is updated instead of duplicated. */
 int tiger_engine_adjust_personal(int handle, const char* code, const char* text,
                                  int commits_delta);
+/* Return 1 when the native personal lexicon has at least one learned word
+ * under this normalized bare double-pinyin code, 0 otherwise. */
+int tiger_engine_has_personal_code(int handle, const char* code);
 /* Chunked snapshot transaction: begin, append newline-terminated row
  * batches, then commit. Decode keeps the previous snapshot until commit. */
 int tiger_engine_personal_begin(int handle);

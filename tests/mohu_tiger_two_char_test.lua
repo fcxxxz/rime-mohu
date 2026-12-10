@@ -1,7 +1,8 @@
 package.path = "./tiger_sentence_native/?.lua;./lua/?.lua;" .. package.path
 
 -- 两字候选放行测试：带辅码的两音节输入（>4 键）应输出原生两字候选，
--- 裸双拼四键输入仍完全交给 smart 通道（不输出任何候选）；
+-- 没有个人词的裸双拼四键输入仍交给 smart 通道；已有个人词时允许
+-- native 只补出个人候选，覆盖通过带辅码学习后裸双拼找不到词的路径；
 -- native 候选上屏时按 preedit 分段码重建裸双拼写入用户词库。
 
 local root = "/tmp/mohu-tiger-two-char-test"
@@ -27,6 +28,12 @@ local decode_output = table.concat({
   "",
 }, "\n")
 
+local personal_decode_output = table.concat({
+  "0 0 0 0 1 0",
+  "杨娇\tyh jcbt\t-13.37\t-13.37\t1\t0:0,3:4,6:8\t1",
+  "",
+}, "\n")
+
 local function notifier()
   return {
     connections = {},
@@ -42,6 +49,7 @@ end
 -- Memory/DictEntry/ReverseLookup 桩：记录 update_userdict 写入，扫描路径安静跳过。
 local userdb_writes = {}
 local personal_adjusts = {}
+local personal_code_present = false
 Memory = function()
   return {
     update_userdict = function(_, entry, commits, prefix)
@@ -99,9 +107,16 @@ local function fresh()
       return {
         create = function() return 7 end,
         free = function() end,
-        decode = function() return decode_output, 0.1 end,
+        decode = function(_, raw)
+          if raw == "yhjc" then return personal_decode_output, 0.1 end
+          return decode_output, 0.1
+        end,
+        has_personal_code = function(_, code)
+          return personal_code_present and code == "yhjc"
+        end,
         adjust_personal = function(_, code, text, delta)
           personal_adjusts[#personal_adjusts + 1] = { code = code, text = text, delta = delta }
+          if code == "yhjc" then personal_code_present = true end
           return 1
         end,
       }
@@ -138,9 +153,9 @@ candidates = translate("yhejcb")
 assert(#candidates == 3 and candidates[1].text == "杨娇",
   "partial-aux two-syllable input must also yield two-character candidates")
 
--- 裸双拼四键：不参与，交给 smart 通道。
+-- 尚未学习的裸双拼四键：不参与，交给 smart 通道。
 candidates = translate("yhjc")
-assert(#candidates == 0, "bare four-key input must stay with the smart translator")
+assert(#candidates == 0, "unlearned bare four-key input must stay with the smart translator")
 
 -- native 候选上屏：按 preedit 每字一段重建裸双拼写入用户词库。
 local committed = {
@@ -171,6 +186,10 @@ assert(userdb_writes[1].commits == 1 and userdb_writes[1].prefix == "",
 assert(#personal_adjusts == 1 and personal_adjusts[1].code == "yhjc" and
   personal_adjusts[1].text == "杨娇" and personal_adjusts[1].delta == 1,
   "native commit must update the native personal edge immediately")
+
+candidates = translate("yhjc")
+assert(#candidates == 1 and candidates[1].text == "杨娇",
+  "bare four-key input must expose an existing native personal word")
 
 -- Filters may wrap a native candidate in ShadowCandidate before commit.
 -- The genuine native candidate must still be learned, including three-character words.
@@ -242,6 +261,20 @@ for _, connection in ipairs(ctx.commit_notifier.connections) do
 end
 assert(#userdb_writes == 0,
   "foreign candidates and over-limit sentences must not touch the userdb")
+
+-- 学过之后，带辅码形态回打也必须能命中个人词（engine 侧辅码词 trie
+-- 命中后走正常解码路径输出 personal=1 候选，Lua 桥不因 personal_only
+-- 或裸码守卫过滤辅码输入）。mock 的 decode 对辅码形态返回同一条
+-- personal 候选。
+local aux_decode_output = table.concat({
+  "0 0 0 0 1 0",
+  "杨娇\tyhe jcbt\t-13.37\t-13.37\t1\t0:0,3:5,6:9\t1",
+  "",
+}, "\n")
+
+candidates = translate("yhejcb")
+assert(#candidates >= 1 and candidates[1].text == "杨娇",
+  "aux-code input after learning must yield the personal word first")
 
 native.translator.fini(env)
 print("Mohu two-char candidate tests passed")

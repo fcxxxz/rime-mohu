@@ -821,6 +821,78 @@ assert(n3 == 0, "nil store must return 0")
 commit_store:release()
 LevelDb = original_level_db
 
+-- 回归：processor.init 注册的提交钩子必须真能调到 release_hidden_on_commit。
+-- 2026-12-10 实测：把它定义在 init 之后时，钩子处解析成未定义的全局，真机
+-- 一上屏就报 "attempt to call a nil value"，自动放行整条失效；而直接调导出
+-- 函数的用例照样全绿。
+local hook_data = { ["lmjx \t链接"] = "v=1 h=1 r=-1 o=-1 t=60" }
+local hook_db = { is_loaded = false }
+function hook_db:loaded() return self.is_loaded end
+function hook_db:open() self.is_loaded = true end
+function hook_db:close() self.is_loaded = false end
+function hook_db:query(prefix)
+    local entries = {}
+    for key, value in pairs(hook_data) do
+        if key:sub(1, #prefix) == prefix then
+            table.insert(entries, { key, value })
+        end
+    end
+    return {
+        iter = function()
+            local index = 0
+            return function()
+                index = index + 1
+                local e = entries[index]
+                if e == nil then return nil end
+                return e[1], e[2]
+            end
+        end,
+    }
+end
+function hook_db:update(key, value)
+    hook_data[key] = value
+    return true
+end
+LevelDb = function() return hook_db end
+local hook_env
+hook_env = {
+    engine = {
+        schema = {
+            config = {
+                get_bool = function() return true end,
+                get_int = function() return nil end,
+                get_string = function(_, path)
+                    if path == "mohu/candidate_override/db_name" then
+                        return "commit_hook_test"
+                    end
+                    return nil
+                end,
+            },
+        },
+        context = {
+            commit_notifier = {
+                connect = function(_, func)
+                    hook_env.commit_hook = func
+                    return { disconnect = function() end }
+                end,
+            },
+            update_notifier = {
+                connect = function() return { disconnect = function() end } end,
+            },
+        },
+    },
+}
+override.override_processor.init(hook_env)
+assert(type(hook_env.commit_hook) == "function", "init must register the commit hook")
+hook_env.commit_hook({
+    get_commit_text = function() return "链接" end,
+    get_option = function() return false end,
+    set_option = function() end,
+})
+assert(hook_data["lmjx \t链接"]:find("h=0", 1, true), "commit hook must release the hidden word")
+override.override_processor.fini(hook_env)
+LevelDb = original_level_db
+
 local function key(repr, keycode, shifted)
     return {
         keycode = keycode or 0,

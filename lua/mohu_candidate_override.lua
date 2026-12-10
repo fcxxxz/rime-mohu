@@ -862,6 +862,71 @@ local function release(env)
     end
 end
 
+-- 被隐藏的内置词若被用户以其它码形（辅码、全码等）再次打出并上屏：
+-- 提交文本剥掉尾部标点后与隐藏记录的词全等时，清掉该词的全部隐藏
+-- 记录，词恢复可见、管理器「隐藏的内置词」同步减一。长句上屏不会
+-- 误放行——只接受整段文本恰为该词。
+-- 必须定义在 processor.init 之前：提交钩子引用的是这里的 local，
+-- 放在文件后段时钩子处解析成未定义的全局，运行时报 nil 调用。
+local commit_tail_punct = {
+    "。", "，", "、", "；", "：", "！", "？", "”", "’", "）", "】", "》",
+    "…", "—", ".", ",", ";", ":", "!", "?", " ", "　",
+}
+
+local function strip_commit_tail(text)
+    local changed = true
+    while changed do
+        changed = false
+        for _, punct in ipairs(commit_tail_punct) do
+            if #text >= #punct and text:sub(-#punct) == punct then
+                text = text:sub(1, #text - #punct)
+                changed = true
+                break
+            end
+        end
+    end
+    return text
+end
+
+local function unhide_text(store, text)
+    if store == nil or type(text) ~= "string" or text == "" then
+        return 0
+    end
+    local ok, all = pcall(function()
+        return store:list_all()
+    end)
+    if not ok or type(all) ~= "table" then
+        return 0
+    end
+    local released = 0
+    for _, record in ipairs(all) do
+        if record.hidden and record.text == text then
+            local clear_ok, cleared = pcall(store.set_hidden, store, record.code, record.text, false)
+            if clear_ok and cleared then
+                released = released + 1
+            end
+        end
+    end
+    return released
+end
+
+local function release_hidden_on_commit(context, env)
+    if env == nil or env.override_store == nil then
+        return 0
+    end
+    local ok, text = pcall(function()
+        return context:get_commit_text()
+    end)
+    if not ok or type(text) ~= "string" or text == "" then
+        return 0
+    end
+    local stripped = strip_commit_tail(text)
+    if stripped == "" then
+        return 0
+    end
+    return unhide_text(env.override_store, stripped)
+end
+
 local processor = {}
 
 local function refresh_override_memory(env)
@@ -1116,68 +1181,6 @@ local function forget_engine_user_model(text, count)
     end
 end
 
--- 被隐藏的内置词若被用户以其它码形（辅码、全码等）再次打出并上屏：
--- 提交文本剥掉尾部标点后与隐藏记录的词全等时，清掉该词的全部隐藏
--- 记录，词恢复可见、管理器「隐藏的内置词」同步减一。长句上屏不会
--- 误放行——只接受整段文本恰为该词。
-local commit_tail_punct = {
-    "。", "，", "、", "；", "：", "！", "？", "”", "’", "）", "】", "》",
-    "…", "—", ".", ",", ";", ":", "!", "?", " ", "　",
-}
-
-local function strip_commit_tail(text)
-    local changed = true
-    while changed do
-        changed = false
-        for _, punct in ipairs(commit_tail_punct) do
-            if #text >= #punct and text:sub(-#punct) == punct then
-                text = text:sub(1, #text - #punct)
-                changed = true
-                break
-            end
-        end
-    end
-    return text
-end
-
-local function unhide_text(store, text)
-    if store == nil or type(text) ~= "string" or text == "" then
-        return 0
-    end
-    local ok, all = pcall(function()
-        return store:list_all()
-    end)
-    if not ok or type(all) ~= "table" then
-        return 0
-    end
-    local released = 0
-    for _, record in ipairs(all) do
-        if record.hidden and record.text == text then
-            local clear_ok, cleared = pcall(store.set_hidden, store, record.code, record.text, false)
-            if clear_ok and cleared then
-                released = released + 1
-            end
-        end
-    end
-    return released
-end
-
-local function release_hidden_on_commit(context, env)
-    if env == nil or env.override_store == nil then
-        return 0
-    end
-    local ok, text = pcall(function()
-        return context:get_commit_text()
-    end)
-    if not ok or type(text) ~= "string" or text == "" then
-        return 0
-    end
-    local stripped = strip_commit_tail(text)
-    if stripped == "" then
-        return 0
-    end
-    return unhide_text(env.override_store, stripped)
-end
 
 -- 永久删除用户自造词：override 标记 + userdb 扣减 + 隐藏记录补写 +
 -- native 引擎个人词层同步刷新。count 为删除前的提交计数（清权重后

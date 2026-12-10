@@ -97,6 +97,25 @@ deploy:
       - send: '{Escape}{Control+Shift+M}{Down}{Down}{Down}{Down}{Down}{space}'
         assert: eq(cand[1].text, '没有记录')
 
+  hidden_builtin_released_on_retype:
+    # 隐藏的内置词用其它码形（这里是末字辅码）再打出并上屏后自动放行。
+    # 2026-12-10 回归：提交钩子里的 release_hidden_on_commit 曾是未定义的
+    # 全局，真机一上屏就报错、功能整条失效，而只调导出函数的单测全绿。
+    patch:
+      mohu/candidate_override/db_name: mohu_candidate_override_mira_release
+    tests:
+      - send: 'lmjx{Down}{Shift+Delete}{Shift+Delete}'
+        assert: not has_text(cand, '链接')
+      - send: '{Escape}{Control+Shift+M}'
+        assert: eq(cand[1].text, '隐藏的内置词') and eq(cand[1].comment, '1 条')
+      # 辅码形态下该词仍可选；上屏后隐藏记录自动清除。
+      - send: '{Escape}lmjxu{Down}{space}'
+        assert: eq(commit, '链接')
+      - send: '{Escape}{Control+Shift+M}'
+        assert: eq(cand[1].text, '隐藏的内置词') and eq(cand[1].comment, '0 条')
+      - send: '{Escape}lmjx'
+        assert: has_text(cand, '链接')
+
   delete_first_press_keeps_word:
     patch:
       mohu/candidate_override/db_name: mohu_candidate_override_mira_user_phrase_clear

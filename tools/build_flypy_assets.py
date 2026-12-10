@@ -231,7 +231,9 @@ def flypy_schema(zrm_text: str) -> str:
     # 小鹤飞键集合与自然码不同（qx 在小鹤是 qia，且无 wz→wk），装配槽随之替换。
     # user_sentence_top 是空的用户自定义槽，小鹤方案保留引用，
     # 用户可照常在其中配置模糊音等自定义演算式。
-    return text.replace("mohu:/algebra/fly_zrm?", "mohu:/algebra/fly_flypy?")
+    return text.replace("mohu:/algebra/fly_zrm?", "mohu:/algebra/fly_flypy?").replace(
+        "    - mohu:/algebra/zrm_erase_pp\n", ""
+    )
 
 
 def write(path: Path, content: str) -> None:

@@ -89,7 +89,10 @@ deploy:
       # 两段式：两秒内第二按才写隐藏记录。
       - send: 'vsehmcey{Shift+Delete}{Shift+Delete}'
         assert: not has_text(cand, '柊杪')
-      - send: '{Escape}{Control+Shift+M}{space}'
+      # 新行为：全码内置词永久删除后同时写隐藏记录，管理器「隐藏的内置词」1 条。
+      - send: '{Escape}{Control+Shift+M}'
+        assert: eq(cand[1].text, '隐藏的内置词') and eq(cand[1].comment, '1 条')
+      - send: '{space}'
         assert: eq(cand[1].text, '柊杪')
       - send: '{Escape}{Control+Shift+M}{Down}{Down}{Down}{Down}{Down}{space}'
         assert: eq(cand[1].text, '没有记录')

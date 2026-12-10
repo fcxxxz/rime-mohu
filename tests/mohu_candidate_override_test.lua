@@ -245,12 +245,17 @@ assert(#phrase_memory.update_calls == 1)
 assert(phrase_memory.update_calls[1][1] == "Made" and phrase_memory.update_calls[1][3] == -1)
 assert(permanent_env.override_weight_cleared ~= nil)
 assert(permanent_env.override_weight_cleared.text == "Made")
--- 两秒内第二按：永久删除（隐藏记录清理 + 删除标记 + userdb 扣减 + 候选移除）。
+-- 两秒内第二按：永久删除（隐藏记录清理 + 删除标记 + userdb 扣减）。
+-- 不调用 delete_current_selection（会连带反学习同码顶上的内置词）。
+-- user_phrase 类型不补写隐藏记录（smart 自造词靠墓碑拦截，不堵复活路）。
 local second_result = subject.delete_or_restore(permanent_context, permanent_segment, "bb", permanent_env)
 assert(second_result == 1)
-assert(permanent_context.delete_count == 1)
-assert(#permanent_hidden_calls == 2 and permanent_hidden_calls[1][3] == false)
-assert(permanent_hidden_calls[2][1] == "bb" and permanent_hidden_calls[2][3] == 1)
+assert(permanent_context.delete_count == 0, "must not call delete_current_selection")
+-- permanent_hidden_calls: [1]=was_hidden 清理(false), [2]=删除标记(d=1)
+assert(#permanent_hidden_calls == 2, "#permanent_hidden_calls=" .. #permanent_hidden_calls)
+assert(permanent_hidden_calls[1][3] == false, "first must clear was_hidden")
+assert(permanent_hidden_calls[2][1] == "bb" and permanent_hidden_calls[2][3] == 1,
+    "second must be set_user_deleted")
 assert(#phrase_memory.update_calls == 2)
 assert(phrase_memory.update_calls[2][1] == "Made" and phrase_memory.update_calls[2][3] == -1)
 assert(permanent_env.override_weight_cleared == nil)
@@ -317,7 +322,7 @@ assert(native_env.override_weight_cleared ~= nil)
 assert(native_env.override_weight_cleared.entry_code == "budelc")
 local native_second = subject.delete_or_restore(native_context, native_segment, "budelc", native_env)
 assert(native_second == 1)
-assert(native_context.delete_count == 1)
+assert(native_context.delete_count == 0, "must not call delete_current_selection")
 assert(#native_delete_calls == 1 and native_delete_calls[1][1] == "budelc"
     and native_delete_calls[1][3] == 3)
 assert(#native_memory.update_calls == 2 and native_memory.update_calls[2][3] == -1)
@@ -699,6 +704,121 @@ assert(all_store:write_order("ee", { "A", "B" }, { "B", "A" }) == true)
 assert(all_db.data["ee \tA"]:find("r=-1 o=-1", 1, true))
 assert(all_db.data["ee \tB"]:find("r=-1 o=-1", 1, true))
 all_store:release()
+LevelDb = original_level_db
+
+-- strip_commit_tail
+assert(subject.strip_commit_tail("连接") == "连接", subject.strip_commit_tail("连接"))
+assert(subject.strip_commit_tail("连接。") == "连接", subject.strip_commit_tail("连接。"))
+assert(subject.strip_commit_tail("连接，") == "连接", subject.strip_commit_tail("连接，"))
+assert(subject.strip_commit_tail("你好！") == "你好", subject.strip_commit_tail("你好！"))
+assert(subject.strip_commit_tail("") == "", "empty")
+assert(subject.strip_commit_tail("。") == "", "lone punct")
+assert(subject.strip_commit_tail("连接…—") == "连接", subject.strip_commit_tail("连接…—"))
+
+-- unhide_text：只清 h=1 的隐藏记录，h=0 的不动
+local unhide_db_data = {
+    ["aa \tAlpha"] = "v=1 h=1 r=-1 o=-1 t=100",
+    ["bb \tAlpha"] = "v=1 h=1 r=-1 o=-1 t=101",  -- 同词不同码
+    ["cc \tBeta"]  = "v=1 h=0 r=-1 o=-1 t=102",  -- h=0，不应被动
+}
+local unhide_db = {
+    is_loaded = false,
+    updates = {},
+}
+function unhide_db:loaded() return self.is_loaded end
+function unhide_db:open() self.is_loaded = true end
+function unhide_db:close() self.is_loaded = false end
+function unhide_db:query(prefix)
+    local entries = {}
+    for key, value in pairs(unhide_db_data) do
+        if key:sub(1, #prefix) == prefix then
+            table.insert(entries, { key, value })
+        end
+    end
+    table.sort(entries, function(a, b) return a[1] < b[1] end)
+    return {
+        iter = function()
+            local index = 0
+            return function()
+                index = index + 1
+                local e = entries[index]
+                if e == nil then return nil end
+                return e[1], e[2]
+            end
+        end,
+    }
+end
+function unhide_db:update(key, value)
+    unhide_db_data[key] = value
+    table.insert(self.updates, key)
+    return true
+end
+LevelDb = function() return unhide_db end
+local unhide_store = subject.acquire_store("unhide_test")
+local released = subject.unhide_text(unhide_store, "Alpha")
+assert(released == 2, "both Alpha records should be released, got " .. released)
+assert(unhide_db_data["aa \tAlpha"]:find("h=0", 1, true), "aa Alpha must be unhidden")
+assert(unhide_db_data["bb \tAlpha"]:find("h=0", 1, true), "bb Alpha must be unhidden")
+assert(unhide_db_data["cc \tBeta"]:find("h=0", 1, true), "cc Beta must stay h=0")
+assert(#unhide_db.updates == 2, "only 2 updates expected")
+-- 不匹配的词不动
+local released2 = subject.unhide_text(unhide_store, "Gamma")
+assert(released2 == 0, "no records for Gamma")
+unhide_store:release()
+LevelDb = original_level_db
+
+-- release_hidden_on_commit：从 context 拿提交文本、剥标点、调 unhide_text
+local commit_unhide_data = {
+    ["xx \t链接"] = "v=1 h=1 r=-1 o=-1 t=50",
+}
+local commit_unhide_db = {
+    is_loaded = false,
+}
+function commit_unhide_db:loaded() return self.is_loaded end
+function commit_unhide_db:open() self.is_loaded = true end
+function commit_unhide_db:close() self.is_loaded = false end
+function commit_unhide_db:query(prefix)
+    local entries = {}
+    for key, value in pairs(commit_unhide_data) do
+        if key:sub(1, #prefix) == prefix then
+            table.insert(entries, { key, value })
+        end
+    end
+    return {
+        iter = function()
+            local index = 0
+            return function()
+                index = index + 1
+                local e = entries[index]
+                if e == nil then return nil end
+                return e[1], e[2]
+            end
+        end,
+    }
+end
+function commit_unhide_db:update(key, value)
+    commit_unhide_data[key] = value
+    return true
+end
+LevelDb = function() return commit_unhide_db end
+local commit_store = subject.acquire_store("commit_unhide_test")
+-- 上屏"链接。"→剥标点→"链接"→命中隐藏记录
+local commit_ctx = {
+    get_commit_text = function() return "链接。" end,
+}
+local n = subject.release_hidden_on_commit(commit_ctx, { override_store = commit_store })
+assert(n == 1, "release_hidden_on_commit should release 1 record, got " .. n)
+assert(commit_unhide_data["xx \t链接"]:find("h=0", 1, true), "链接 must be unhidden")
+-- 上屏不匹配的词不放行
+local commit_ctx2 = {
+    get_commit_text = function() return "连接" end,
+}
+local n2 = subject.release_hidden_on_commit(commit_ctx2, { override_store = commit_store })
+assert(n2 == 0, "no match for 连接")
+-- store 为 nil 不崩溃
+local n3 = subject.release_hidden_on_commit(commit_ctx, { override_store = nil })
+assert(n3 == 0, "nil store must return 0")
+commit_store:release()
 LevelDb = original_level_db
 
 local function key(repr, keycode, shifted)

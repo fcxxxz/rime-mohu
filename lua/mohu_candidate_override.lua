@@ -914,7 +914,11 @@ function processor.init(env)
             context:set_option(env.override_management_option, false)
         end
     end
-    env.override_commit_notifier = env.engine.context.commit_notifier:connect(reset_management)
+    env.override_commit_notifier = env.engine.context.commit_notifier:connect(function(context)
+        reset_management(context)
+        -- 被隐藏的内置词再打出并上屏时，自动从管理器放行。
+        release_hidden_on_commit(context, env)
+    end)
     env.override_update_notifier = env.engine.context.update_notifier:connect(function(context)
         if context.composition:empty() then
             if not env.override_management_armed then
@@ -1112,11 +1116,84 @@ local function forget_engine_user_model(text, count)
     end
 end
 
--- 永久删除用户自造词：override 标记 + userdb 扣减 + 当前候选移除 +
+-- 被隐藏的内置词若被用户以其它码形（辅码、全码等）再次打出并上屏：
+-- 提交文本剥掉尾部标点后与隐藏记录的词全等时，清掉该词的全部隐藏
+-- 记录，词恢复可见、管理器「隐藏的内置词」同步减一。长句上屏不会
+-- 误放行——只接受整段文本恰为该词。
+local commit_tail_punct = {
+    "。", "，", "、", "；", "：", "！", "？", "”", "’", "）", "】", "》",
+    "…", "—", ".", ",", ";", ":", "!", "?", " ", "　",
+}
+
+local function strip_commit_tail(text)
+    local changed = true
+    while changed do
+        changed = false
+        for _, punct in ipairs(commit_tail_punct) do
+            if #text >= #punct and text:sub(-#punct) == punct then
+                text = text:sub(1, #text - #punct)
+                changed = true
+                break
+            end
+        end
+    end
+    return text
+end
+
+local function unhide_text(store, text)
+    if store == nil or type(text) ~= "string" or text == "" then
+        return 0
+    end
+    local ok, all = pcall(function()
+        return store:list_all()
+    end)
+    if not ok or type(all) ~= "table" then
+        return 0
+    end
+    local released = 0
+    for _, record in ipairs(all) do
+        if record.hidden and record.text == text then
+            local clear_ok, cleared = pcall(store.set_hidden, store, record.code, record.text, false)
+            if clear_ok and cleared then
+                released = released + 1
+            end
+        end
+    end
+    return released
+end
+
+local function release_hidden_on_commit(context, env)
+    if env == nil or env.override_store == nil then
+        return 0
+    end
+    local ok, text = pcall(function()
+        return context:get_commit_text()
+    end)
+    if not ok or type(text) ~= "string" or text == "" then
+        return 0
+    end
+    local stripped = strip_commit_tail(text)
+    if stripped == "" then
+        return 0
+    end
+    return unhide_text(env.override_store, stripped)
+end
+
+-- 永久删除用户自造词：override 标记 + userdb 扣减 + 隐藏记录补写 +
 -- native 引擎个人词层同步刷新。count 为删除前的提交计数（清权重后
 -- userdb 里可能已寻不回条目，armed 路径依赖它补写标记）。
 -- already_forgotten：armed 第二按时为 true —— 第一按已经按同一个 count
 -- 做过一次 trigram 反学习，这里再扣就是 2×count 的过度扣减。
+--
+-- 注意：不调用 context:delete_current_selection()。
+-- delete_current_selection 触发 librime Memory 的 delete_notifier，
+-- 此时高亮已落到顶上的内置词（mark_context_user_deleted 写 set_option
+-- 触发引擎刷新，自造词消失后高亮前移），导致该内置词的所有 Memory 实例
+-- 各写一次 UpdateEntry(-1)，连带把它反学习（2026-12-10 实测茧师→监视、
+-- 晴师→轻视各写 3 次 c=-1）。改为直接 refresh(context)，候选移除靠
+-- mark_context_user_deleted 在 override_filter 侧过滤。
+-- 对所有类型补写隐藏记录（原只补 native），让词条在下次打出之前不会
+-- 因 librime userdb 复活逻辑而重新出现在候选里。
 local function finish_permanent_delete(context, env, selected, text, stored_code, count, code,
                                       already_forgotten)
     local records = env.override_store:query(code)
@@ -1149,24 +1226,16 @@ local function finish_permanent_delete(context, env, selected, text, stored_code
     end
     mark_user_deleted(stored_code, text, count)
     mark_context_user_deleted(context, stored_code, text, count)
-    local ok, deleted = pcall(function()
-        return context:delete_current_selection()
-    end)
-    if not ok or deleted == false then
-        if was_hidden then
-            pcall(function() env.override_store:set_hidden(code, text, true) end)
-        end
-        set_prompt(context, "〔永久删除失败：无法写入用户词典〕")
-        return kAccepted
-    end
     env.override_weight_cleared = nil
     refresh_engine_personal(env.override_memory)
     if not already_forgotten then
         forget_engine_user_model(text, count)
     end
-    -- native 整句候选：删掉个人词条后，组合路径仍会重新生成同一候选
-    -- （vgxju 的「整车」jū——用户词删了、菜单里还在）。对 native 类型
-    -- 补写隐藏记录，让「删了就没了」对组合候选同样成立。
+    -- native 组合候选：引擎组合路径会重新生成同一候选（vgxju 的
+    -- 「整车」jū——用户词删了、菜单里还在），且它不走 userdb 复活，
+    -- 需要隐藏记录挡住。smart 自造词不写：墓碑按提交数拦截，用户
+    -- 重打全码上屏即复活（c = d+1 > 墓碑线），写了隐藏记录反而
+    -- 把"再打回来"堵死。
     local native_type = genuine_candidate(selected).type
     if mohu.is_native_candidate_type(native_type) then
         pcall(function() env.override_store:set_hidden(code, text, true) end)
@@ -1531,8 +1600,11 @@ M._test = {
     parse_record = parse_record,
     order_entries = order_entries,
     record_applies = record_applies,
+    release_hidden_on_commit = release_hidden_on_commit,
     reorder_direction = reorder_direction,
+    strip_commit_tail = strip_commit_tail,
     swap_texts = swap_texts,
+    unhide_text = unhide_text,
 }
 
 return M

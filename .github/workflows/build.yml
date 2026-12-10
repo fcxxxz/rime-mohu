@@ -177,7 +177,10 @@ jobs:
 
   build:
     needs: windows-runtime
-    runs-on: macos-14
+    # GitHub Actions 已于 2026-11-02 停用 macOS 14 镜像，job 起步即被取消。dylib
+    # 的系统下限由 tiger_sentence_native/build.sh 的 MACOSX_DEPLOYMENT_TARGET
+    # 钉在 14.0，不随镜像版本走。
+    runs-on: macos-26
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

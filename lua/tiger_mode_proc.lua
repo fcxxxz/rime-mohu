@@ -7,18 +7,22 @@
 -- 或整句关时整体让位（kNoop），方案退化为纯单字顶屏——单字行为零改动。
 -- ; 快符、` 反查等带非字母前缀的输入不截获；超过 128 键不再追加。
 --
--- ② 提前上屏（early_commit 选项，默认开，仅整句模式）：移植虎整句
--- tiger_sentence.lua 的置信度提前上屏规则（TigerClaw MIT 自用版）：
+-- ② 提前上屏（early_commit 选项，默认开，仅整句模式）：置信度 tracker
+--    规则（对齐虎整句 TigerClaw 原版 1.6 的 evidence 语义）：
 --   - 每次解码用「已提交码串 + 存活码」整串（LM 左上文随码流进入）；
---   - 置信源：有 incomplete tail 时用引擎 early 行，否则用终态候选行
---     （两者都带 pathmap 字数→码长边界）；截断（beam 被裁）即放弃；
---   - 候选行须延伸已提交文本；提案 = 前缀质量（logsumexp）占比
---     ≥0.995 的最长前缀，边界取自 pathmap 切点；
---   - 最近 3 次「严格单键续打」的提案取公共文本前缀，且该前缀在三次
---     提案中的码长边界完全一致才稳定；不稳定则逐字收缩；
---   - 门槛：全句 >4 键、本次提交 >0 字、存活 ≥3 键、边界不超过全串；
+--   - 置信源：有 incomplete tail 时用引擎 early 行，否则终态候选行；
+--     截断时以不含用户学习的独立搜索复核，证据须达强档 0.999；
+--   - 前缀证据 =（前缀文本, 码长边界）二元组：前缀质量占比 ≥ 门槛
+--     （默认 0.99，tiger/early_commit_threshold 可配）且边界封死（同前缀
+--     行在该切点码长上 ≥0.99999 全票）才算达标；
+--   - 达标前缀各建 tracker 连续计票：普通证据 3 键、强证据（占比 ≥0.999）
+--     2 键即可提交；无达标键时 tracker 最多保留 3 键（不计数）；模型未
+--     收敛期的分叉读法只是不形成 tracker，不会污染后续（全史公共前缀
+--     会被单条分叉提案判死整句，1 万句实测 P90 未上屏 14 键）；
+--   - 提交增量须与引擎可见首选前缀一致；门槛：全句 >4 键、增量 ≥1 字、
+--     存活 ≥3 键；
 --   - 触发即 engine:commit_text(增量文本) + clear + push_input(余码)；
---   - BackSpace 清提案史；翻页/方向键浏览挂起本句提前上屏；整句清空
+--   - BackSpace 清 tracker；翻页/方向键浏览挂起本句提前上屏；整句清空
 --     （空格全句上屏/Esc）重置全部状态。
 -- 配置：tiger/sentence_option（默认 "sentence"）、
 -- tiger/early_commit_option（默认 "early_commit"）。
@@ -29,15 +33,17 @@ local kNoop     = 2 -- 無: 請下一個processor繼續看
 
 local M = { processor = {} }
 
-local MAX_RAW_LENGTH = 128
--- 默认置信门槛：0.95（150 句高频词基准零误、覆盖 62.8%；0.995 保守
--- 口径覆盖 60.1%；低于 0.90 进入「不知首领是谁又是谁带他去的」错读
--- 峰值 90.3% 区间，见 docs/reports/2026-10-23-early-commit-benchmark.md）。
-local CONFIDENCE_THRESHOLD = 0.95
-local HISTORY_SIZE = 3
-local MIN_TOTAL_KEYS = 4      -- 全句（含已提交）至少 >4 键才允许提案
+local MAX_RAW_LENGTH = 128-- 前缀证据门槛（对齐虎整句原版：0.99 普通 / 0.999 强档 2 键 / 边界
+-- 封死 0.99999 全票；其 388MB fivegram 下 82 句我方误句全零误顶，
+-- 见 docs/reports/2026-10-23-early-commit-benchmark.md 与对照记录）。
+local DEFAULT_SHARE = 0.99       -- 前缀质量占比门槛（可配，见 init）
+local STRONG_SHARE = 0.999       -- 强证据门槛：连续 2 键即可提交
+local CLOSED_BOUNDARY_SHARE = 0.99999 -- 边界封死：同前缀行切点码长全票
+local REQUIRED_EVIDENCE = 3      -- 普通证据：连续 3 键
+local REQUIRED_STRONG = 2        -- 强证据：连续 2 键
+local MAX_NEUTRAL_GAP = 3        -- 无达标前缀时 tracker 最多保留 3 键
+local MIN_TOTAL_KEYS = 4      -- 全句（含已提交）至少 >4 键才允许证据
 local MIN_LIVE_KEYS = 3       -- 提交时存活码至少 3 键
-local MAX_HISTORY_AGE = 40    -- 提案史最长期数（防长句噪声堆积）
 
 local engine_module
 local engine_module_attempted = false
@@ -52,119 +58,14 @@ local function load_engine_module()
   return engine_module
 end
 
--- 按字节长度取前缀（引擎 text_length/consensus_text_bytes 均为 UTF-8
--- 字节数；边界由引擎保证落在字符边界）。
-local function prefix_by_bytes(text, nbytes)
-  if nbytes <= 0 then return "" end
-  local index = 1
-  while index <= #text and index <= nbytes do
-    local byte = text:byte(index)
-    local width = byte < 0x80 and 1 or byte < 0xE0 and 2 or byte < 0xF0 and 3 or 4
-    if index + width - 1 > nbytes then break end
-    index = index + width
-  end
-  return text:sub(1, index - 1)
-end
-
 -- 提前上屏会话状态（模块级：跨 env 共享一个方案实例的状态）。
 local early = {
-  history = {},      -- { { proposal=文本, raw=全串, lengths={前缀文本→码长} } }
+  trackers = {},     -- { [前缀..码长] = {text,boundary,evidence,strong,gap} }
+  last_seen_raw = "", -- 严格单键续打基准（断裂即清 tracker）
   suspended = false, -- 本句挂起（用户翻页/浏览）
   committed_text = "",
   committed_raw = "", -- 已提交的原始码串（逐次累积）
 }
-
--- 顶功式确定性首字上屏（v4：模型首选 + 封死校验）。
--- 取引擎首选读法（终态行优先；行首码须有常用单字——生僻终态如 rpl=𢂵
--- 让位 early 行的 皮）的首边界 b；b 被更长前缀封死（无常用单字/词表
--- 词延伸——hoi 时 ho 未封死、rpl 时 rp 已封死）且其后还有键时，顶上
--- 该行在 b 处的文本，余键续打。词粒度交给模型：committed_raw 链全串
--- 解码，我 顶上后 们 的组合概率模型自会排前；码表全码词（tuja=我们）
--- 仍挡封死、保持整词读法。模型偏好歧义（dgrn=哼 挡住 中 的封死）时
--- 不顶，交给置信度路径。
-local function push_closed_first_char(module, env)
-  local context = env.engine.context
-  local raw = context.input
-  if type(raw) ~= "string" or #raw < 3 or #raw > 8 then return false end
-  local function boundary_flags(b)
-    if module.probe_common_code then
-      return module.probe_common_code(raw:sub(1, b), 20000)
-    end
-    if module.probe_code then return module.probe_code(raw:sub(1, b)) end
-    return nil
-  end
-  local function extends(b2)
-    local flags = boundary_flags(b2)
-    return flags ~= nil and (flags % 2 == 1 or math.floor(flags / 4) % 2 == 1)
-  end
-
-  local decoded = module.decode_with_early(raw)
-  if not decoded then return false end
-  -- 收集终态/early 前三行（行, 首边界），行首码须有常用单字；生僻
-  -- 专属行（rpl=𢂵）不参与。全部有效行边界必须一致（只看首选两行时
-  -- 排名第 2 的正确读法不参与投票，实测一片哗然 被顶成 一刮/七大姑…
-  -- 被顶成 七大灵）。只认 ≤3 键边界：四码字歧义窗太宽，孤立短前缀上
-  -- 模型易误判，交给置信度路径。
-  local eligible = {}
-  local rows = {}
-  for i = 1, 3 do
-    rows[#rows + 1] = decoded.items and decoded.items[i] or nil
-    rows[#rows + 1] = decoded.early and decoded.early[i] or nil
-  end
-  for _, top in ipairs(rows) do
-    if type(top) == "table" and type(top.text) == "string" then
-      local first_boundary = nil
-      for _, length in pairs(top.raw_lengths or {}) do
-        if type(length) == "number" and length > 0 and
-            (first_boundary == nil or length < first_boundary) then
-          first_boundary = length
-        end
-      end
-      if first_boundary and first_boundary < #raw and first_boundary <= 3 then
-        local flags = boundary_flags(first_boundary)
-        if flags and flags % 2 == 1 then
-          eligible[#eligible + 1] = { row = top, boundary = first_boundary }
-        end
-      end
-    end
-  end
-  if #eligible == 0 then return false end
-  local commit_boundary = eligible[1].boundary
-  for i = 2, #eligible do
-    if eligible[i].boundary ~= commit_boundary then return false end
-  end
-  local closed = true
-  for b2 = commit_boundary + 1, math.min(4, #raw) do
-    if extends(b2) then closed = false break end
-  end
-  if not closed then return false end
-  local commit_text = nil
-  for bytes, length in pairs(eligible[1].row.raw_lengths or {}) do
-    if type(length) == "number" and length == commit_boundary and bytes > 0 then
-      commit_text = prefix_by_bytes(eligible[1].row.text, bytes)
-      break
-    end
-  end
-  if not commit_text or commit_text == "" then return false end
-  -- 同码多字守卫：提交文本是单字且其码下有档位信息时，只顶码表序首选
-  -- （gc=声1/坏2：模型短窗口偶把「坏」排前，顶了就是一整句错——非首选
-  -- 就等窗口变长收敛，或留给置信度/手选）。多字词提交不查（词有词典
-  -- 权重序，且同码词竞争由词频先验处理）。
-  local single_char = #commit_text >= 3 and #commit_text <= 4  -- 单字 UTF-8 字节长
-  if single_char and module.code_char_rank then
-    local rank = module.code_char_rank(raw:sub(1, commit_boundary), commit_text)
-    if rank and rank > 1 then return false end
-  end
-  early.committed_text = early.committed_text .. commit_text
-  early.committed_raw = early.committed_raw .. raw:sub(1, commit_boundary)
-  early.history = {}
-  env.engine:commit_text(commit_text)
-  context:clear()
-  local tail = raw:sub(commit_boundary + 1)
-  if tail ~= "" then context:push_input(tail) end
-  return true
-end
-
 
 local function utf8_chars(text)
   local chars = {}
@@ -222,129 +123,151 @@ local function prefix_by_bytes(text, nbytes)
   return text:sub(1, index - 1)
 end
 
--- 提案前缀的边界表：{ 前缀文本 → 码长 }，从行边界收集（行文本须以该
--- 前缀开头）。对应虎整句 raw_lengths_for_proposal。
-local function raw_lengths_for_proposal(proposal, rows)
-  local lengths = {}
-  local chars = utf8_chars(proposal)
-  local prefix_by_bytes_length = {}
-  local parts = {}
-  for i = 1, #chars do
-    parts[i] = chars[i]
-    prefix_by_bytes_length[#table.concat(parts)] = table.concat(parts)
-  end
-  local found = 0
-  for _, row in ipairs(rows) do
-    local map = row_lengths(row)
-    for byte_count, wanted in pairs(prefix_by_bytes_length) do
-      if map[byte_count] and lengths[wanted] == nil
-          and row.text:sub(1, #wanted) == wanted then
-        lengths[wanted] = map[byte_count]
-        found = found + 1
-      end
-    end
-    if found == #chars then break end
-  end
-  return lengths
-end
-
--- 最长置信前缀：切点取自行 raw_lengths（字节长→码长，不要求整行文本），
--- 按字数降序尝试，前缀质量 = 以该前缀开头的行质量 logsumexp，
--- 占比 ≥ 阈值即稳定。
-local function confidence_proposal(rows, raw_length, threshold)
-  threshold = threshold or CONFIDENCE_THRESHOLD
+-- 前缀证据（虎整句 build_prefix_evidence 对应物）：对每个（前缀文本,
+-- 码长边界）二元组计算 share=以该前缀开头的行质量占全部候选行的比例、
+-- boundary_share=同前缀行中切点码长与该边界一致的比例。share ≥ 门槛且
+-- 边界封死（≥CLOSED_BOUNDARY_SHARE）才算达标。可见行是 200 态束的有界
+-- 视图，此处的边界全票是原版全束证明的近似；误判由连续计票吸收。
+local function build_prefix_evidence(rows, raw_length, threshold)
+  threshold = threshold or DEFAULT_SHARE
   if not rows or #rows == 0 then return nil end
   local masses = {}
-  for _, row in ipairs(rows) do
-    masses[#masses + 1] = row.confidence
-  end
+  for i, row in ipairs(rows) do masses[i] = row.confidence end
   local total = logsumexp(masses)
   if total == -math.huge then return nil end
-
-  local ordered = {}
-  for _, row in ipairs(rows) do ordered[#ordered + 1] = row end
-  table.sort(ordered, function(a, b) return a.confidence > b.confidence end)
-
-  local cuts = {}
-  for _, row in ipairs(ordered) do
-    for byte_count, boundary in pairs(row_lengths(row)) do
-      if type(byte_count) == "number" and type(boundary) == "number"
-          and byte_count > 0 and boundary <= raw_length and not cuts[byte_count] then
-        cuts[byte_count] = {
-          bytes = byte_count,
-          boundary = boundary,
-          sample = row.text,
+  local prefix_masses = {}  -- 前缀文本 → { 行质量 }（每行每前缀只计一次）
+  local cut_masses = {}     -- 前缀文本 \1 边界 → { 行质量 }
+  local prefix_learning = {}  -- 前缀文本 → 该前缀族是否有学习污染行
+  for _, row in ipairs(rows) do
+    local lengths = row_lengths(row)
+    -- 引擎切点通常正好落在 UTF-8 字符边界；每行只扫描一次。
+    -- 非整字切点仍走原取前缀逻辑，保留模拟行及异常边界的截断语义。
+    local ends = {}
+    local index = 1
+    while index <= #row.text do
+      local byte = row.text:byte(index)
+      local width = byte < 0x80 and 1 or byte < 0xE0 and 2 or byte < 0xF0 and 3 or 4
+      index = index + width
+      ends[index - 1] = true
+    end
+    local counted = {}
+    for bytes, boundary in pairs(lengths) do
+      if type(bytes) == "number" and bytes > 0 then
+        local valid_boundary = type(boundary) == "number"
+            and boundary > 0 and boundary <= raw_length
+        if valid_boundary or row.learning_affected then
+          local prefix = ends[bytes] and row.text:sub(1, bytes)
+              or prefix_by_bytes(row.text, bytes)
+          if prefix ~= "" then
+            -- 学习污染也覆盖超出 raw_length 或无效码长的切点。
+            if row.learning_affected then prefix_learning[prefix] = true end
+            if valid_boundary and not counted[prefix] then
+              counted[prefix] = true
+              local list = prefix_masses[prefix]
+              if list then list[#list + 1] = row.confidence
+              else prefix_masses[prefix] = { row.confidence } end
+              local key = prefix .. "\1" .. boundary
+              local clist = cut_masses[key]
+              if clist then clist[#clist + 1] = row.confidence
+              else cut_masses[key] = { row.confidence } end
+            end
+          end
+        end
+      end
+    end
+  end
+  local qualifying = {}
+  local prefix_mass_cache = {}
+  for key, clist in pairs(cut_masses) do
+    local prefix, digits = key:match("^(.-)\1(%d+)$")
+    local pmass = prefix_mass_cache[prefix]
+    if pmass == nil then
+      pmass = logsumexp(prefix_masses[prefix])
+      prefix_mass_cache[prefix] = pmass
+    end
+    local share = math.exp(pmass - total)
+    if share >= threshold then
+      local boundary_share = math.exp(logsumexp(clist) - pmass)
+      if boundary_share >= CLOSED_BOUNDARY_SHARE then
+        qualifying[#qualifying + 1] = {
+          text = prefix, boundary = tonumber(digits),
+          share = share,
+          -- 强档证据须纯模型：前缀族含用户学习增益行（调频融合/个人词
+          -- boost）时降级为普通证据（虎整 base_share ≥ strong 同款约束，
+          -- learned paths must not authorize early commit）。
+          strong = share >= STRONG_SHARE and not prefix_learning[prefix],
         }
       end
     end
   end
-  local sorted_cuts = {}
-  for _, cut in pairs(cuts) do sorted_cuts[#sorted_cuts + 1] = cut end
-  if #sorted_cuts == 0 then return nil end
-  table.sort(sorted_cuts, function(a, b) return a.bytes > b.bytes end)
+  table.sort(qualifying, function(a, b)
+    if a.boundary ~= b.boundary then return a.boundary < b.boundary end
+    return #a.text < #b.text
+  end)
+  return qualifying
+end
 
-  for _, cut in ipairs(sorted_cuts) do
-    local prefix = prefix_by_bytes(cut.sample, cut.bytes)
-    if prefix ~= "" then
-      local prefix_mass = {}
-      for _, row in ipairs(rows) do
-        if row.text:sub(1, #prefix) == prefix then
-          prefix_mass[#prefix_mass + 1] = row.confidence
-        end
+-- 无达标前缀的键：tracker 计 gap 不计证据，超过 MAX_NEUTRAL_GAP 即弃
+-- （低置信闪断不立刻作废已有证据）。
+local function step_gap_trackers()
+  for key, tracker in pairs(early.trackers) do
+    tracker.gap = tracker.gap + 1
+    if tracker.gap > MAX_NEUTRAL_GAP then early.trackers[key] = nil end
+  end
+end
+
+-- 成熟 tracker 提交：证据/强档达标、延伸已提交、边界合法、可见首选
+-- 一致、存活 ≥3 键；多个成熟时取边界最深（相同则文本最长）者。
+local function try_commit_mature(env, full_raw, visible_top)
+  local selected = nil
+  for _, tracker in pairs(early.trackers) do
+    if (tracker.evidence >= REQUIRED_EVIDENCE or tracker.strong >= REQUIRED_STRONG)
+        and tracker.boundary > #early.committed_raw
+        and tracker.boundary <= #full_raw
+        and #tracker.text > #early.committed_text
+        and tracker.text:sub(1, #early.committed_text) == early.committed_text
+        and (visible_top == nil
+             or visible_top:sub(1, #tracker.text) == tracker.text) then
+      if not selected or tracker.boundary > selected.boundary
+          or (tracker.boundary == selected.boundary
+              and #tracker.text > #selected.text) then
+        selected = tracker
       end
-      if #prefix_mass > 0 then
-        local mass = logsumexp(prefix_mass)
-        if math.exp(mass - total) >= threshold then
-          return prefix
-        end
-      end
     end
   end
-  return nil
-end
-
--- 最近 HISTORY_SIZE 次提案的公共文本前缀。只看最近 3 次：若要求全史
--- 一致，模型未收敛期的一条分叉提案（第 5 键 维及 vs 之后稳定的 退化…）
--- 会把公共前缀永久打成空——逐字收缩无从救起，整句零提交。
-local function common_history_prefix(history)
-  if #history == 0 then return "" end
-  local base = math.max(1, #history - HISTORY_SIZE + 1)
-  local common = utf8_chars(history[base].proposal or "")
-  for index = base + 1, #history do
-    local chars = utf8_chars(history[index].proposal or "")
-    local count = math.min(#common, #chars)
-    local matched = 0
-    while matched < count and common[matched + 1] == chars[matched + 1] do
-      matched = matched + 1
-    end
-    while #common > matched do common[#common] = nil end
-    if #common == 0 then return "" end
+  if not selected then return end
+  local context = env.engine.context
+  local commit = selected.text:sub(#early.committed_text + 1)
+  if utf8_length(commit) < 1 or #context.input < MIN_LIVE_KEYS then return end
+  early.committed_text = selected.text
+  early.committed_raw = full_raw:sub(1, selected.boundary)
+  -- 已提交链共享给翻译器：菜单/空格上屏的解码带此左上文（虎整同款
+  -- 设计——committed-prefix state must be visible to both the processor
+  -- and the translator）。落 已上屏后，菜单对尾码的组句竞争才有
+  -- 落云 二元组权重，不再退化为裸尾码视角。
+  if context.set_property then
+    context:set_property("tiger_committed",
+      early.committed_raw .. "\t" .. early.committed_text)
   end
-  return table.concat(common)
+  early.trackers = {}
+  early.last_seen_raw = ""
+  env.engine:commit_text(commit)
+  context:clear()
+  local remaining = full_raw:sub(selected.boundary + 1)
+  if remaining ~= "" then context:push_input(remaining) end
 end
 
--- 公共前缀在最近 HISTORY_SIZE 次提案中的码长边界完全一致才稳定（0=不稳定）。
-local function stable_history_raw_length(history, text)
-  if text == "" or #history < HISTORY_SIZE then return 0 end
-  local stable = 0
-  for index = math.max(1, #history - HISTORY_SIZE + 1), #history do
-    local raw_length = (history[index].lengths or {})[text] or 0
-    if raw_length <= 0 then return 0 end
-    if stable == 0 then
-      stable = raw_length
-    elseif stable ~= raw_length then
-      return 0
-    end
-  end
-  return stable
-end
-
-local function reset_early_state(full)
-  early.history = {}
+local function reset_early_state(full, context)
+  early.trackers = {}
+  early.last_seen_raw = ""
   early.suspended = false
   if full then
     early.committed_text = ""
     early.committed_raw = ""
+    -- 已提交链属性随全量重置清空（整句上屏/清空后菜单不再带前缀）。
+    if context and context.set_property then
+      context:set_property("tiger_committed", "")
+    end
   end
 end
 
@@ -352,7 +275,7 @@ local function record_and_maybe_commit(env)
   local context = env.engine.context
   local live_raw = context.input
   if type(live_raw) ~= "string" or live_raw == "" then
-    reset_early_state(true)
+    reset_early_state(true, context)
     return
   end
   local module = load_engine_module()
@@ -361,17 +284,16 @@ local function record_and_maybe_commit(env)
 
   local full_raw = early.committed_raw .. live_raw
   if #full_raw <= MIN_TOTAL_KEYS then
-    early.history = {}
+    early.trackers = {}
+    early.last_seen_raw = ""
     return
   end
 
   local decoded = module.decode_with_early(full_raw)
   if not decoded then return end
-  -- 置信源：incomplete tail 存在用 early 行，否则终态行；完整视图走
-  -- 前缀质量提案。截断时不再直接放弃：引擎对有界视图给出可见共识
-  -- （全部可见路径的共同文本前缀 + 一致码边界，且已禁止整候选提交），
-  -- visible_consensus=1 时以其为提案——长输入（≥9 键起 items/early 双双
-  -- 触顶）由此恢复提前上屏；无共识才放弃。
+  -- 置信源：incomplete tail 存在用 early 行，否则终态行；截断时合并
+  -- items/early 可见行（有界视图），且证据须达强档（原版 truncated 时
+  -- base_share ≥ 0.999 才计数的对应物）。
   local rows, truncated
   if decoded.uses_incomplete and #(decoded.early or {}) > 0 then
     rows = decoded.early
@@ -380,106 +302,92 @@ local function record_and_maybe_commit(env)
     rows = decoded.items
     truncated = decoded.truncated
   end
-  local proposal, candidates
+  -- 与非截断分支同规：只统计延伸已提交文本的行，否则已提交前缀的
+  -- 兄弟家族（不知首(领) 对 不知道）会分掉前缀质量、证据永远不达标。
+  local candidates = {}
+  local function collect(list)
+    for _, row in ipairs(list or {}) do
+      if early.committed_text == ""
+          or row.text:sub(1, #early.committed_text) == early.committed_text then
+        candidates[#candidates + 1] = row
+      end
+    end
+  end
   if truncated then
-    if not decoded.visible_consensus then
-      early.history = {}
-      return
-    end
-    -- 可见行（items+early 各至多 20）是 200 态束的有界视图：结构共识
-    -- （全部可见路径共同前缀）在长句上常为空（第三字即分叉），退而用
-    -- 可见行前缀质量提案——引擎警告不可把可见交集当完整证据，此处只
-    -- 作提案，仍须通过 3 次单键续打一致边界才算稳定，误判由一致性
-    -- 规则吸收。结构共识非空时优先用它（更便宜且是完备证明）。
-    -- 与非截断分支同规：只统计延伸已提交文本的行，否则已提交前缀的
-    -- 兄弟家族（不知首(领) 对 不知道）会分掉前缀质量、提案永远缩回
-    -- 已提交长度，第二笔提交断流。
-    candidates = {}
-    for _, row in ipairs(decoded.items or {}) do
-      if early.committed_text == ""
-          or row.text:sub(1, #early.committed_text) == early.committed_text then
-        candidates[#candidates + 1] = row
-      end
-    end
-    for _, row in ipairs(decoded.early or {}) do
-      if early.committed_text == ""
-          or row.text:sub(1, #early.committed_text) == early.committed_text then
-        candidates[#candidates + 1] = row
-      end
-    end
-    if (decoded.consensus_text_bytes or 0) > 0 then
-      local sample = decoded.items[1] or decoded.early[1]
-      if sample then
-        proposal = prefix_by_bytes(sample.text, decoded.consensus_text_bytes)
-      end
-    end
-    if not proposal then
-      proposal = confidence_proposal(candidates, #full_raw, env._tiger_threshold)
-    end
-    if not proposal or proposal == "" or #proposal <= #early.committed_text then
-      early.history = {}
-      return
-    end
+    collect(decoded.items)
+    collect(decoded.early)
   else
+    collect(rows)
+  end
+  -- 可见首选：提交增量必须与其前缀一致（重排后菜单错位即放弃）。
+  local visible_top = nil
+  if decoded.items and #decoded.items > 0 then
+    visible_top = decoded.items[1].text
+  elseif decoded.early and #decoded.early > 0 then
+    visible_top = decoded.early[1].text
+  end
+  -- A capped personalized view cannot prove which hidden paths survived
+  -- learning. Verify every truncated generation with an independent search.
+  if truncated then
+    local base = module.decode_static_with_early
+        and module.decode_static_with_early(full_raw) or nil
+    if not base then
+      early.trackers = {}
+      early.last_seen_raw = ""
+      return
+    end
     candidates = {}
-    for _, row in ipairs(rows or {}) do
-      if early.committed_text == ""
-          or row.text:sub(1, #early.committed_text) == early.committed_text then
-        candidates[#candidates + 1] = row
-      end
+    if base.uses_incomplete and #(base.early or {}) > 0 then
+      collect(base.early)
+    else
+      collect(base.items)
     end
   end
-  if #candidates == 0 then
-    early.history = {}
-    return
-  end
 
-  if not proposal then
-    proposal = confidence_proposal(candidates, #full_raw, env._tiger_threshold)
-  end
-  if not proposal or #proposal <= #early.committed_text then
-    early.history = {}
-    return
-  end
-
-  -- 严格单键续打：全串比上一提案恰多 1 键且前缀一致，否则提案史清零。
-  local history = early.history
-  local previous_raw = #history > 0 and history[#history].raw or ""
-  local extends_evidence = previous_raw ~= ""
-      and #full_raw == #previous_raw + 1
-      and full_raw:sub(1, #previous_raw) == previous_raw
+  -- 严格单键续打：全串比上一键恰多 1 键且前缀一致，否则 tracker 清零。
+  local extends_evidence = early.last_seen_raw ~= ""
+      and #full_raw == #early.last_seen_raw + 1
+      and full_raw:sub(1, #early.last_seen_raw) == early.last_seen_raw
   if not extends_evidence then
-    history = {}
+    early.trackers = {}
   end
-  history[#history + 1] = {
-    proposal = proposal,
-    raw = full_raw,
-    lengths = raw_lengths_for_proposal(proposal, candidates),
-  }
-  while #history > MAX_HISTORY_AGE do table.remove(history, 1) end
-  early.history = history
-  if #history < HISTORY_SIZE then return end
+  early.last_seen_raw = full_raw
 
-  local stable_text = common_history_prefix(history)
-  local consumed = stable_history_raw_length(history, stable_text)
-  -- 边界不一致时逐字收缩提案，直到找到一致边界（或放弃）。
-  while #stable_text > #early.committed_text and consumed == 0 do
-    local chars = utf8_chars(stable_text)
-    chars[#chars] = nil
-    stable_text = table.concat(chars)
-    consumed = stable_history_raw_length(history, stable_text)
+  if #candidates > 0 then
+    local qualifying = build_prefix_evidence(candidates, #full_raw, env._tiger_threshold)
+    if truncated and qualifying then
+      local strong_only = {}
+      for _, q in ipairs(qualifying) do
+        if q.strong then strong_only[#strong_only + 1] = q end
+      end
+      qualifying = strong_only
+    end
+    if qualifying and #qualifying > 0 then
+      local next_trackers = {}
+      for _, q in ipairs(qualifying) do
+        if #q.text > #early.committed_text
+            and q.text:sub(1, #early.committed_text) == early.committed_text
+            and q.boundary > #early.committed_raw then
+          local key = q.text .. "\1" .. q.boundary
+          local tracker = early.trackers[key]
+          if not tracker then
+            tracker = { text = q.text, boundary = q.boundary,
+                        evidence = 0, strong = 0, gap = 0 }
+          end
+          tracker.evidence = math.min(REQUIRED_EVIDENCE, tracker.evidence + 1)
+          tracker.strong = q.strong
+              and math.min(REQUIRED_STRONG, tracker.strong + 1) or 0
+          tracker.gap = 0
+          next_trackers[key] = tracker
+        end
+      end
+      early.trackers = next_trackers
+      try_commit_mature(env, full_raw, visible_top)
+      return
+    end
   end
-  if consumed <= #early.committed_raw or consumed > #full_raw then return end
-  local commit = stable_text:sub(#early.committed_text + 1)
-  if utf8_length(commit) < 1 or #live_raw < MIN_LIVE_KEYS then return end
-
-  early.committed_text = stable_text
-  early.committed_raw = full_raw:sub(1, consumed)
-  early.history = {}
-  env.engine:commit_text(commit)
-  context:clear()
-  local remaining = full_raw:sub(consumed + 1)
-  if remaining ~= "" then context:push_input(remaining) end
+  step_gap_trackers()
+  try_commit_mature(env, full_raw, visible_top)
 end
 
 function M.processor.init(env)
@@ -496,11 +404,10 @@ function M.processor.init(env)
     early_option = e_value
   end
   env._tiger_early_option = early_option
-  -- 提前上屏置信门槛（0.5–1.0，默认 0.995 与虎整句原版一致）。调低更
-  -- 激进：实测「不知首领是谁又是谁带他去的」一例，错读「不知道给」族
-  -- 在第 14 键冲到 90.3%、正确族 16 键后才稳定 94.5%——门槛必须落在
-  -- (0.903, 0.945] 才能既不错上又跟上正确族，安全边际极窄，慎调。
-  local threshold = CONFIDENCE_THRESHOLD
+  -- 前缀质量占比门槛（0.5–1.0，默认 0.99 与虎整句原版一致）。达标前缀
+  -- 还须边界封死（0.99999 全票）并连续计票（普通 3 键 / 强档 0.999×2
+  -- 键）才提交；调低更激进但误顶上升，见基准报告安全窗说明。
+  local threshold = DEFAULT_SHARE
   local t_ok, t_value = pcall(cfg.get_string, cfg, "tiger/early_commit_threshold")
   local number = t_ok and tonumber(t_value) or nil
   if number == nil then
@@ -512,16 +419,6 @@ function M.processor.init(env)
     threshold = number
   end
   env._tiger_threshold = threshold
-  -- 顶功式确定性首字上屏（实验，默认关）：tiger/push_commit "true" 开。
-  -- 核心场景已验证（rpl→皮顶上 l 续打、hoij→j 键到达后顶首），但整句
-  -- 流里词表无全码词时保护失灵会逐字顶散、且存在行匹配边角（顶错
-  -- 相邻字），需打磨后再默认开。
-  -- 顶功式确定性首字上屏（默认开）：tiger/push_commit "false" 关。
-  env._tiger_push_commit = true
-  local p_ok, p_value = pcall(cfg.get_string, cfg, "tiger/push_commit")
-  if p_ok and (p_value == "false" or p_value == "0") then
-    env._tiger_push_commit = false
-  end
 end
 
 local BROWSE_KEYS = {
@@ -534,14 +431,15 @@ function M.processor.func(key_event, env)
   local context = env.engine.context
   local raw = context.input
   if type(raw) ~= "string" then raw = "" end
-  if raw == "" then reset_early_state(true) end
+  if raw == "" then reset_early_state(true, context) end
   local repr = key_event:repr()
   if BROWSE_KEYS[repr] and raw ~= "" then
     early.suspended = true
     return kNoop
   end
   if repr == "BackSpace" then
-    early.history = {}
+    early.trackers = {}
+    early.last_seen_raw = ""
     return kNoop
   end
   -- 只收单个直击小写字母；组合键、大写（ascii 转换）交给后续组件。
@@ -556,9 +454,6 @@ function M.processor.func(key_event, env)
   if #raw >= MAX_RAW_LENGTH then return kNoop end
   context:push_input(repr)
   if context.get_option and not context:get_option(env._tiger_early_option) then
-    return kAccepted
-  end
-  if env._tiger_push_commit and push_closed_first_char(module, env) then
     return kAccepted
   end
   record_and_maybe_commit(env)
@@ -577,10 +472,7 @@ M._test = {
     reset_early_state(true)
   end,
   state = early,
-  confidence_proposal = confidence_proposal,
-  raw_lengths_for_proposal = raw_lengths_for_proposal,
-  common_history_prefix = common_history_prefix,
-  stable_history_raw_length = stable_history_raw_length,
+  build_prefix_evidence = build_prefix_evidence,
   utf8_length = utf8_length,
 }
 

@@ -1,0 +1,18 @@
+# Compile-only dependency: builds the pinyin-derive prism over the flypy
+# sentence dictionary. Not a selectable input scheme; see mohu_flypy.schema.yaml.
+# 【全拼反查棱镜垫片（小鹤）】为 mohu_flypy.words 词表编译全拼派生棱镜
+# mohu_flypy_pinyin_lookup；机制同 mohu_pinyin_lookup，规则取小鹤双拼。
+schema:
+  schema_id: mohu_flypy_pinyin_lookup
+  version: '20261027'
+engine:
+  translators:
+    - script_translator
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz
+  algebra:
+    __include: mohu_pinyin_speller:/flypy_derive
+translator:
+  dictionary: mohu_flypy.words
+  prism: mohu_flypy_pinyin_lookup
+  enable_user_dict: false

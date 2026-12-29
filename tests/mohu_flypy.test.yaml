@@ -129,10 +129,18 @@ deploy:
         assert: has_text(cand, '你好')
       - send: xnxb
         assert: has_text(cand, '小心')
-      - send: ohmch
+      # 全拼反查：` 或 ohm 引导无声调全拼；注释来自固顶码表（简码+全码辅码）
+      - send: ohmhuo
         assert: has_text(cand, '火')
-      - send: "`ch"
+      - send: "`huo"
         assert: has_text(cand, '火')
+      # 词全拼可查：整句词表+派生棱镜，逐键增量；注释给出小鹤简码打法
+      - send: "`nih"
+        assert: has_text(cand, '你好')
+      - send: "`nihao"
+        assert: has_text(cand, '你好')
+      - send: "`aerbaniya"
+        assert: has_text(cand, '阿尔巴尼亚')
       - send: yuiv
         assert: cand[1].text == '予'
       - send: jmjq

@@ -203,6 +203,15 @@ int tiger_decode(int handle, const char* raw, int include_early,
                  char* output, int output_capacity, double* elapsed_ms);
 int tiger_decode_full(int handle, const char* raw, int include_early,
                       char* output, int output_capacity);
+/* Search without user n-grams or personal edges; preserves the live decode
+ * workspace and returns the retained beam rather than the display top-20. */
+int tiger_decode_static(int handle, const char* raw, char* output,
+                        int output_capacity, double* elapsed_ms);
+/* Compact static evidence view. The binary payload is consumed by the Lua
+ * bridge; it contains only flags, candidate text, confidence, and raw
+ * boundary pairs. Returns the number of candidates written, or -1. */
+int tiger_decode_static_compact(int handle, const char* raw, char* output,
+                                int output_capacity, double* elapsed_ms);
 int tiger_status(int handle, char* output, int output_capacity);
 const char* tiger_last_error(void);
 

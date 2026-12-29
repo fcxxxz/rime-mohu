@@ -350,6 +350,151 @@ void expect_final_output_limit() {
   tiger_engine_free(handle);
 }
 
+void expect_static_decode_preserves_full_beam_and_order() {
+  // Reuse both fixtures: one proves the >20-row contract, the other proves
+  // that static output still applies final (EOS/isolation) ordering.
+  const std::string models[] = {write_many_candidate_model(), write_final_adjustment_model()};
+  const std::string lexicons[] = {write_many_candidate_lexicon(), write_final_adjustment_lexicon()};
+  const int expected_counts[] = {25, 21};
+  for (int fixture = 0; fixture < 2; ++fixture) {
+    char error[512] = {};
+    const int handle = tiger_engine_create(models[fixture].c_str(), lexicons[fixture].c_str(),
+                                           200, 1, error, sizeof(error));
+    assert(handle >= 0);
+    char ordinary[8192] = {};
+    char output[8192] = {};
+    double elapsed = -1;
+    assert(tiger_decode(handle, "a", 0, ordinary, sizeof(ordinary), &elapsed) == 20);
+    assert(tiger_decode_static(handle, "a", output, sizeof(output), &elapsed) ==
+           expected_counts[fixture]);
+    assert(elapsed >= 0 && elapsed < std::numeric_limits<double>::infinity());
+    int truncated, early_truncated, incomplete, prefers_incomplete, final_count, early_count;
+    assert(std::sscanf(output, "%d %d %d %d %d %d", &truncated, &early_truncated,
+                       &incomplete, &prefers_incomplete, &final_count, &early_count) == 6);
+    assert(truncated == 0 && early_truncated == 0);
+    assert(incomplete == 0 && prefers_incomplete == 0 && early_count == 0);
+    assert(final_count == expected_counts[fixture]);
+    const char* ordinary_rows = std::strchr(ordinary, '\n');
+    const char* static_rows = std::strchr(output, '\n');
+    assert(ordinary_rows != nullptr && static_rows != nullptr);
+    // Compare every column of the ordinary top twenty in the same order.
+    assert(std::strncmp(ordinary_rows + 1, static_rows + 1,
+                        std::strlen(ordinary_rows + 1)) == 0);
+    int rows = 0;
+    for (const char* row = static_rows + 1; *row;) {
+      const char* end = std::strchr(row, '\n');
+      assert(end != nullptr && end > row);
+      ++rows;
+      row = end + 1;
+    }
+    assert(rows == expected_counts[fixture]);
+    if (fixture == 0) {
+      for (int index = 0; index < 25; ++index) {
+        const std::string needle = "\ncandidate" + std::to_string(index) + "\t";
+        assert(std::strstr(output, needle.c_str()) != nullptr);
+      }
+    } else {
+      assert(std::strncmp(static_rows + 1, "Z\t", 2) == 0);
+    }
+    char after[8192] = {};
+    assert(tiger_decode(handle, "a", 0, after, sizeof(after), &elapsed) == 20);
+    assert(std::strcmp(ordinary, after) == 0);
+    tiger_engine_free(handle);
+  }
+}
+
+void expect_static_cache_reuse_matches_cold_oracle() {
+  // Keep a second engine cold so every static result is compared with an
+  // isolated full rebuild, including the retained rows hidden by ordinary's
+  // top-20 ABI view.
+  const std::string model_path = write_many_candidate_model();
+  const std::string lexicon_path = write_many_candidate_lexicon();
+  char error[512] = {};
+  const int warm = tiger_engine_create(model_path.c_str(), lexicon_path.c_str(), 200, 1,
+                                       error, sizeof(error));
+  const int cold = tiger_engine_create(model_path.c_str(), lexicon_path.c_str(), 200, 1,
+                                       error, sizeof(error));
+  assert(warm >= 0 && cold >= 0);
+
+  auto decode_ordinary = [](int handle, const char* raw) {
+    char output[16384] = {};
+    double elapsed = -1;
+    const int count = tiger_decode(handle, raw, 0, output, sizeof(output), &elapsed);
+    assert(count >= 0);
+    return std::string(output);
+  };
+  auto compare_static = [&](const char* raw) {
+    char warm_output[16384] = {};
+    char cold_output[16384] = {};
+    double warm_elapsed = -1;
+    double cold_elapsed = -1;
+    const int warm_count = tiger_decode_static(warm, raw, warm_output, sizeof(warm_output),
+                                               &warm_elapsed);
+    const int cold_count = tiger_decode_static(cold, raw, cold_output, sizeof(cold_output),
+                                               &cold_elapsed);
+    assert(warm_count == cold_count);
+    assert(std::strcmp(warm_output, cold_output) == 0);
+    assert(warm_elapsed >= 0 && warm_elapsed < std::numeric_limits<double>::infinity());
+    assert(cold_elapsed >= 0 && cold_elapsed < std::numeric_limits<double>::infinity());
+    return std::string(warm_output);
+  };
+  auto compare_static_preserves_ordinary = [&](const char* raw) {
+    const std::string before = decode_ordinary(warm, raw);
+    const std::string static_output = compare_static(raw);
+    assert(!static_output.empty());
+    const std::string after = decode_ordinary(warm, raw);
+    assert(before == after);
+    return static_output;
+  };
+
+  // The first ordinary full decode establishes the exact reuse preconditions;
+  // uppercase/whitespace then exercises the normalized-raw cache identity.
+  char warm_full[16384] = {};
+  assert(tiger_decode_full(warm, "a", 0, warm_full, sizeof(warm_full)) >= 0);
+  compare_static_preserves_ordinary(" A \n");
+  const std::string static_a = compare_static_preserves_ordinary("a");
+  assert(static_a.find("\ncandidate24\t") != std::string::npos);
+
+  // Append, revert, repeat, and invalid-to-valid transitions must never leave
+  // a stale frontier.  The fixture has only the one-key code, so "ab" is an
+  // intentionally invalid append that still exercises cache invalidation.
+  const std::string ordinary_a = decode_ordinary(warm, "a");
+  compare_static_preserves_ordinary("ab");
+  compare_static_preserves_ordinary("a");
+  assert(decode_ordinary(warm, "a") == ordinary_a);
+  compare_static_preserves_ordinary("a");
+  compare_static_preserves_ordinary("33");
+  compare_static_preserves_ordinary("a");
+
+  // Context and score setters invalidate the ordinary frontier.  Mirror each
+  // mutation on the cold oracle, then compare the full static serialized view.
+  assert(tiger_engine_set_decode_context(warm, "上下文", 0) == 1);
+  assert(tiger_engine_set_decode_context(cold, "上下文", 0) == 1);
+  assert(tiger_decode_full(warm, "a", 0, warm_full, sizeof(warm_full)) >= 0);
+  compare_static_preserves_ordinary("a");
+  assert(tiger_engine_set_user_model_weight(warm, 1.0) == 1);
+  assert(tiger_engine_set_user_model_weight(cold, 1.0) == 1);
+  assert(tiger_decode_full(warm, "a", 0, warm_full, sizeof(warm_full)) >= 0);
+  compare_static_preserves_ordinary("a");
+
+  // User learning makes the reuse precondition false.  Static output must
+  // still match the cold isolated oracle, while ordinary output survives the
+  // temporary static workspace and remains byte-for-byte stable.
+  assert(tiger_engine_update_user_model(warm, "candidate0") == 1);
+  assert(tiger_decode_full(warm, "a", 0, warm_full, sizeof(warm_full)) >= 0);
+  compare_static_preserves_ordinary("a");
+
+  // Personal mutation likewise forces isolation and must not leak the personal
+  // edge into the static view.  The ordinary result is checked around it.
+  assert(tiger_engine_set_personal_lexicon(warm, "a\tpersonal\t8\n") == 0);
+  assert(tiger_decode_full(warm, "a", 0, warm_full, sizeof(warm_full)) >= 0);
+  const std::string static_after_personal = compare_static_preserves_ordinary("a");
+  assert(static_after_personal.find("personal") == std::string::npos);
+
+  tiger_engine_free(warm);
+  tiger_engine_free(cold);
+}
+
 void expect_final_adjustment_is_applied_before_top20_limit() {
   const std::string model_path = write_final_adjustment_model();
   const std::string lexicon_path = write_final_adjustment_lexicon();
@@ -664,10 +809,14 @@ void expect_final_candidates_include_pathmaps() {
       if (tabs == 6) sixth_tab = cursor;
     }
   }
-  assert(tabs == 6 && fifth_tab != nullptr && sixth_tab != nullptr);
+  // 行格式：text/segmented/score/conf/max_rank/pathmap/personal/learning
+  // （末列学习污染标记，0/1；虎整 learning_affected 对应物）。
+  assert(tabs == 7 && fifth_tab != nullptr && sixth_tab != nullptr);
   assert(fifth_tab + 1 < line_end && fifth_tab[1] != '\t');
   assert(sixth_tab + 1 < line_end &&
          (sixth_tab[1] == '0' || sixth_tab[1] == '1'));
+  assert(line_end - 1 > sixth_tab + 1 &&
+         (line_end[-1] == '0' || line_end[-1] == '1'));
   tiger_engine_free(handle);
 }
 
@@ -690,6 +839,106 @@ std::string write_personal_overlay_lexicon() {
   stream << "zz\t甲戊\t1\t1\n";
   assert(stream);
   return path;
+}
+
+void expect_static_decode_isolates_learning_and_personal_edges() {
+  const std::string model_path = write_many_candidate_model();
+  const std::string lexicon_path = write_personal_overlay_lexicon();
+  {
+    std::ofstream stream(lexicon_path, std::ios::app);
+    assert(stream);
+    stream << "abcd\t甲丁\t1\t1\n";
+    assert(stream);
+  }
+  char error[512] = {};
+  const int handle = tiger_engine_create(model_path.c_str(), lexicon_path.c_str(), 200, 1,
+                                         error, sizeof(error));
+  assert(handle >= 0);
+  assert(tiger_engine_set_user_model_weight(handle, 0.5) == 1);
+  // Check the injected OOV and composed sentence before the boosted whole hit,
+  // so each isolation failure identifies the specific path that leaked.
+  const char* raws[] = {"cdef", "abcdef", "abcd"};
+  std::string baseline[3];
+  char output[8192] = {};
+  double elapsed = -1;
+  for (int index = 0; index < 3; ++index) {
+    assert(tiger_decode_static(handle, raws[index], output, sizeof(output), &elapsed) == 1);
+    baseline[index] = output;
+    assert(tiger_decode(handle, raws[index], 0, output, sizeof(output), &elapsed) == 1);
+    assert(baseline[index] == output);
+  }
+
+  // Learning must have an observable effect in the ordinary path; otherwise
+  // equality with the no-learning static baseline would be a vacuous check.
+  for (int repeat = 0; repeat < 8; ++repeat)
+    assert(tiger_engine_update_user_model(handle, "甲丁戊") == 1);
+  assert(tiger_decode(handle, "abcdef", 0, output, sizeof(output), &elapsed) == 1);
+  assert(baseline[1] != output);
+  for (int index = 0; index < 3; ++index) {
+    assert(tiger_decode_static(handle, raws[index], output, sizeof(output), &elapsed) == 1);
+    assert(baseline[index] == output);
+  }
+
+  // Cover both a static entry whose boost/preedit fields were changed and an
+  // OOV edge that is present only because adjust_personal injected it.
+  assert(tiger_engine_adjust_personal(handle, "abcd", "甲丁", 8) == 1);
+  assert(tiger_engine_adjust_personal(handle, "cdef", "丙丁", 8) == 1);
+  assert(tiger_decode(handle, "cdef", 0, output, sizeof(output), &elapsed) == 2);
+  assert(std::strstr(output, "\n丙丁\t") != nullptr);
+
+  size_t snapshot_size = 0;
+  char* snapshot = tiger_engine_user_model_export(handle, &snapshot_size);
+  assert(snapshot != nullptr && snapshot_size > 0);
+  const std::string user_before(snapshot, snapshot_size);
+  std::free(snapshot);
+  for (int index = 0; index < 3; ++index) {
+    char before[8192] = {};
+    char after[8192] = {};
+    const int count = tiger_decode(handle, raws[index], 0, before, sizeof(before), &elapsed);
+    assert(count >= 1);
+    // The same raw exercises result-cache isolation; another raw exercises
+    // workspace restoration before extending/backspacing the live composition.
+    assert(tiger_decode_static(handle, raws[index], output, sizeof(output), &elapsed) == 1);
+    if (baseline[index] != output)
+      std::fprintf(stderr, "static decode changed after personal learning for %s\nbefore:\n%safter:\n%s",
+                   raws[index], baseline[index].c_str(), output);
+    assert(baseline[index] == output);
+    assert(std::strstr(output, "丙丁") == nullptr);
+    assert(tiger_decode_static(handle, "ab", output, sizeof(output), &elapsed) == 1);
+    assert(tiger_decode(handle, raws[index], 0, after, sizeof(after), &elapsed) == count);
+    assert(std::strcmp(before, after) == 0);
+    // A cache hit alone could hide a leaked static flag or discarded overlay.
+    assert(tiger_decode_full(handle, raws[index], 0, after, sizeof(after)) == count);
+    assert(std::strcmp(before, after) == 0);
+  }
+  snapshot = tiger_engine_user_model_export(handle, &snapshot_size);
+  assert(snapshot != nullptr);
+  assert(user_before == std::string(snapshot, snapshot_size));
+  std::free(snapshot);
+  tiger_engine_free(handle);
+}
+
+void expect_static_decode_rejects_exact_personal_tail() {
+  const std::string model_path = write_many_candidate_model();
+  const std::string lexicon_path = write_personal_overlay_lexicon();
+  {
+    std::ofstream stream(lexicon_path, std::ios::app);
+    stream << "ghijkl\t戊\t1\t1\n";
+    assert(stream);
+  }
+  char error[512] = {};
+  const int handle = tiger_engine_create(model_path.c_str(), lexicon_path.c_str(),
+                                         200, 1, error, sizeof(error));
+  assert(handle >= 0);
+  assert(tiger_engine_adjust_personal(handle, "ghij", "丙丁", 1) == 1);
+  char output[8192] = {};
+  double elapsed = 0;
+  assert(tiger_decode_static(handle, "abghij", output, sizeof(output), &elapsed) == 0);
+  int truncated, early_truncated, uses_incomplete, prefers_incomplete, finals, early;
+  assert(std::sscanf(output, "%d %d %d %d %d %d", &truncated, &early_truncated,
+                     &uses_incomplete, &prefers_incomplete, &finals, &early) == 6);
+  assert(uses_incomplete == 0 && early == 0);
+  tiger_engine_free(handle);
 }
 
 void expect_personal_overlay_replacement_and_internal_edges() {
@@ -761,7 +1010,8 @@ void expect_personal_preedit_has_verified_syllable_boundaries() {
   assert(std::strstr(output, "甲丁\tab cd\t") != nullptr);
   assert(tiger_decode_full(handle, "abcdef", 0, output, sizeof(output)) >= 1);
   assert(std::strstr(output, "甲丁戊\tab cd ef\t") != nullptr);
-  assert(std::strstr(output, "6:4,9:6\t1\n") != nullptr);
+  // personal 行随行带学习污染标记（第 8 列 = 1）。
+  assert(std::strstr(output, "6:4,9:6\t1\t1\n") != nullptr);
   assert(tiger_decode_full(handle, "abcd1", 0, output, sizeof(output)) >= 1);
   assert(std::strstr(output, "甲丁\tab cd1\t") != nullptr);
 
@@ -1165,6 +1415,10 @@ void expect_null_api_rejected() {
 
 int main() {
   expect_final_output_limit();
+  expect_static_decode_preserves_full_beam_and_order();
+  expect_static_cache_reuse_matches_cold_oracle();
+  expect_static_decode_isolates_learning_and_personal_edges();
+  expect_static_decode_rejects_exact_personal_tail();
   expect_final_adjustment_is_applied_before_top20_limit();
   expect_early_output_cap_is_marked_truncated();
   expect_truncated_output_exposes_safe_consensus_summary();

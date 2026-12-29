@@ -21,6 +21,7 @@ COMMON_ROOT_PATHS = (
     "mohu_charset.schema.yaml",
     "mohu_pinyin.dict.yaml",
     "mohu_pinyin.schema.yaml",
+    "mohu_pinyin_speller.yaml",
     "key_bindings.yaml",
     "punctuation.yaml",
     "symbols.yaml",
@@ -133,7 +134,8 @@ def scheme_root_paths(scheme: str) -> tuple[str, ...]:
         raise ValueError(f"unsupported scheme: {scheme}")
     return (f"mohu_{scheme}.schema.yaml", f"mohu_{scheme}_sentence_core.schema.yaml",
             f"mohu_{scheme}.dict.yaml", f"mohu_{scheme}.words.dict.yaml",
-            f"mohu_{scheme}_custom_phrases.txt")
+            f"mohu_{scheme}_custom_phrases.txt",
+            f"mohu_{scheme}_pinyin_lookup.schema.yaml")
 
 
 def build_distribution(scheme: str, destination: Path) -> None:

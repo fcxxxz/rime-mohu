@@ -258,10 +258,18 @@ deploy:
         assert: eq(cand[1].text, '袈')
       - send: S114514
         assert: eq(cand[1].text, '十一万四千五百一十四')
-      - send: ohmch
-        assert: eq(cand[1].text, '火')
-      - send: "`ch"
-        assert: eq(cand[1].text, '火')
+      # 全拼反查：` 或 ohm 引导无声调全拼；注释来自固顶码表（简码+全码辅码）
+      - send: ohmhuo
+        assert: has_text(cand, '火') and has_comment(cand, 'hoc')
+      - send: "`huo"
+        assert: has_text(cand, '火')
+      # 词全拼可查：整句词表+派生棱镜，逐键增量；注释给出简码打法
+      - send: "`nih"
+        assert: has_text(cand, '你好')
+      - send: "`nihao"
+        assert: eq(cand[1].text, '你好') and has_comment(cand, 'nihk')
+      - send: "`aerbaniya"
+        assert: has_text(cand, '阿尔巴尼亚') and has_comment(cand, 'aeby')
       - send: yuviyy
         assert: eq(cand[1].text, '于之莹')
       - send: yursgd

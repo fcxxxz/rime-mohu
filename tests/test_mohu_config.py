@@ -42,9 +42,11 @@ class MohuConfigTest(unittest.TestCase):
                 for namespace in ("translator", "custom_phrase"):
                     with self.subTest(namespace=namespace):
                         self.assertIs(False, schema[namespace].get("enable_completion", True))
-                for namespace in ("reverse_tiger", "reverse_tiger_backtick"):
+                for namespace in ("reverse_pinyin", "reverse_pinyin_backtick"):
                     with self.subTest(namespace=namespace):
-                        self.assertIs(True, schema[namespace].get("enable_completion", True))
+                        # 反查输入表为百万级词码：补全的 ExpandSearch BFS 每键
+                        # 全棱镜扫描会卡顿并翻出生僻前缀词，必须整拼精确命中。
+                        self.assertIs(False, schema[namespace].get("enable_completion", True))
 
     def test_merged_dictionaries_keep_wanxiang_data_without_imports(self):
         for scheme in ("zrm", "flypy"):

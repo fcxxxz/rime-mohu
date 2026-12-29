@@ -1,0 +1,19 @@
+# Compile-only dependency: builds the pinyin-derive prism over the sentence
+# dictionary. Not a selectable input scheme; see mohu_zrm.schema.yaml.
+# 【全拼反查棱镜垫片】为 mohu_zrm.words 词表编译全拼派生棱镜 mohu_zrm_pinyin_lookup：
+# 魔虎双拼方案的 ` / ohm 全拼反查经音节图匹配词表音节序列（字+全部语料词，
+# 逐键增量），不再依赖百万级 mohu_pinyin 大表（ExpandSearch BFS 必卡）。
+schema:
+  schema_id: mohu_zrm_pinyin_lookup
+  version: '20261027'
+engine:
+  translators:
+    - script_translator
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz
+  algebra:
+    __include: mohu_pinyin_speller:/zrm_derive
+translator:
+  dictionary: mohu_zrm.words
+  prism: mohu_zrm_pinyin_lookup
+  enable_user_dict: false

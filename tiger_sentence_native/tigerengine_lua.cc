@@ -12,6 +12,7 @@
 #include "tigerengine.h"
 
 #include <cstdlib>
+#include <cstdint>
 #include <cstring>
 #include <limits>
 #include <mutex>
@@ -31,7 +32,15 @@ int l_create(lua_State* L) {
                        beam_value <= std::numeric_limits<int>::max(),
                 3, "beam width is out of range");
   int beam = (int)beam_value;
-  int all_ranks = luaL_opt(L, lua_toboolean, 4, 1);
+  // 显式判型取 all_ranks：lua_toboolean 会把数字 0 当 true（Lua 只有
+  // false/nil 为假），mohu_tiger_sentence 传数字 0/1 时 0 会被静默放大成
+  // 「全档位竞争」，tiger/all_ranks: "false" 从未生效过。
+  int all_ranks = 1;
+  if (lua_isnumber(L, 4)) {
+    all_ranks = lua_tonumber(L, 4) != 0;
+  } else if (!lua_isnoneornil(L, 4)) {
+    all_ranks = lua_toboolean(L, 4);
+  }
   char err[512] = {0};
   int h;
   {
@@ -59,7 +68,7 @@ int l_free(lua_State* L) {
   return 0;
 }
 
-int l_decode(lua_State* L) {
+int decode_impl(lua_State* L, bool static_only) {
   lua_Integer handle_value = luaL_checkinteger(L, 1);
   luaL_argcheck(L, handle_value >= std::numeric_limits<int>::min() &&
                        handle_value <= std::numeric_limits<int>::max(),
@@ -73,7 +82,8 @@ int l_decode(lua_State* L) {
   std::string output;
   try {
     std::lock_guard<std::mutex> lock(g_lua_binding_mutex);
-    rc = tiger_decode(h, raw, early, g_out, sizeof(g_out), &ms);
+    rc = static_only ? tiger_decode_static(h, raw, g_out, sizeof(g_out), &ms)
+                     : tiger_decode(h, raw, early, g_out, sizeof(g_out), &ms);
     if (rc < 0) {
       snprintf(error, sizeof(error), "%s", tiger_last_error());
     } else {
@@ -92,6 +102,50 @@ int l_decode(lua_State* L) {
   lua_pushnumber(L, ms);
   return 2;
 }
+
+int l_decode(lua_State* L) { return decode_impl(L, false); }
+int l_decode_static(lua_State* L) { return decode_impl(L, true); }
+
+int l_decode_static_compact(lua_State* L) {
+  const lua_Integer handle = luaL_checkinteger(L, 1);
+  luaL_argcheck(L, handle >= std::numeric_limits<int>::min() &&
+                      handle <= std::numeric_limits<int>::max(),
+                1, "engine handle is out of range");
+  const char* raw = luaL_checkstring(L, 2);
+  double ms = 0;
+  int rc;
+  char error[512] = {};
+  std::string output;
+  try {
+    std::lock_guard<std::mutex> lock(g_lua_binding_mutex);
+    rc = tiger_decode_static_compact(static_cast<int>(handle), raw,
+                                    g_out, sizeof(g_out), &ms);
+    if (rc < 0) {
+      snprintf(error, sizeof(error), "%s", tiger_last_error());
+    } else {
+      const auto* bytes = reinterpret_cast<const unsigned char*>(g_out);
+      const uint32_t size = uint32_t(bytes[4]) | (uint32_t(bytes[5]) << 8) |
+                            (uint32_t(bytes[6]) << 16) | (uint32_t(bytes[7]) << 24);
+      if (size < 28 || size > sizeof(g_out)) {
+        rc = -1;
+        snprintf(error, sizeof(error), "invalid compact output size");
+      } else {
+        output.assign(g_out, size);
+      }
+    }
+  } catch (...) {
+    return luaL_error(L, "compact decode allocation failed");
+  }
+  if (rc < 0) {
+    lua_pushnil(L);
+    lua_pushstring(L, error);
+    return 2;
+  }
+  lua_pushlstring(L, output.data(), output.size());
+  lua_pushnumber(L, ms);
+  return 2;
+}
+
 
 int l_set_personal_lexicon(lua_State* L) {
   lua_Integer handle_value = luaL_checkinteger(L, 1);
@@ -779,6 +833,8 @@ int luaopen_tigerengine(lua_State* L) {
       {"create", l_create},
       {"free", l_free},
       {"decode", l_decode},
+      {"decode_static", l_decode_static},
+      {"decode_static_compact", l_decode_static_compact},
       {"set_personal_lexicon", l_set_personal_lexicon},
       {"adjust_personal", l_adjust_personal},
       {"personal_begin", l_personal_begin},

@@ -151,6 +151,12 @@ tiger:
   scheme: tiger
   # 整句开关关时翻译器整体让位（单字模式 table 独占）。
   when_option: sentence
+  # 虎整对齐：多段组句边只取每码 rank 1（卩/钅/釒这类同码 2+ 档的部首
+  # 变形字不再拼进句子，只在裸打整段命中或数字选重时可达）；≤4 键改
+  # 码表序平局+模型分排序（ojjg 首选 几个 而非全码字 矬），整段单字加
+  # 固定奖励保居首。注意字符串 "false"：conf 经 get_string 读布尔 false
+  # 得 nil 会静默回退默认 true。
+  all_ranks: "false"
   # 短码（≤4 键）与单字也由引擎出候选：一简/其余档位与 Rime 表同源同序，
   # uniquifier 去重后引擎排序（含词序先验）主导；引擎缺席时 table 兜底。
   native_short_codes: true
@@ -227,7 +233,10 @@ key_binder:
     - { when: composing, accept: Tab, send: Escape }    # tab 清屏
     - { when: has_menu, accept: minus, send: Page_Up }  # - 向后翻页
     - { when: has_menu, accept: equal, send: Page_Down } # = 向前翻页
-    - { when: composing, accept: "Control+t", toggle: sentence }        # 整句/单字切换
+    # 整句/单字与提前上屏的切换走 Squirrel 输入法菜单（switches 里的
+    # 「单字/整句」「不提前/提前上屏」）。Ctrl+T 是魔虎套件的置顶键
+    # （mohu_pin 处理器首位已接管），绑在这里会在无候选时漏触发、无声
+    # 改变整句模式（2026-10-27 用户实测发现的「突然变 4 码定长」来源）。
     - { when: composing, accept: "Control+y", toggle: early_commit }    # 提前上屏开关
     - { when: composing, accept: "Control+x", toggle: extended_charset }  # 常用字/全字集切换（与魔虎同键）
     - { accept: "Control+j", toggle: chaifen, when: composing }

@@ -15,7 +15,7 @@ else
 TIGER_EXTRA_LDFLAGS = -framework Accelerate
 endif
 
-quick: classics tiger_aux sync_flykey check-code-table chars pinyin_reverse zrmdb chaifen opencc
+quick: classics tiger_aux sync_flykey check-code-table chars pinyin_reverse pinyin_speller zrmdb chaifen opencc
 	uv run tools/build_flypy_assets.py
 	$(MAKE) mohu_lexicons
 
@@ -64,6 +64,7 @@ tiger_rank_output := lua/tiger_rank.txt
 tiger_aux: tools/data/tiger_aux.txt
 chars: tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml
 pinyin_reverse: mohu_pinyin.dict.yaml
+pinyin_speller: mohu_pinyin_speller.yaml
 zrmdb: lua/zrmdb.txt
 chaifen: opencc/mohu_chaifen.txt
 	make -C opencc mohu_chaifen.ocd2
@@ -72,8 +73,10 @@ tools/data/tiger_aux.txt: tiger.dict.yaml tools/data/chars.txt tools/data/chars.
 	uv run tools/gen_tiger_aux.py > $@
 tools/data/lexicon_sources/zrm/mohu_zrm.chars.dict.yaml: mohu_zrm.dict.yaml tiger.dict.yaml tools/data/chars.txt tools/data/chars.dict.yaml tools/data/tiger_aux.txt tools/data/pinyin_simp.txt tools/gen_chars.py tools/modern_readings.py tools/tiger_aux.py tools/tiger_compatibility.py tools/utils.py tools/write_if_changed.py
 	uv run tools/gen_chars.py --simplified | uv run tools/write_if_changed.py $@ --ignore-version
-mohu_pinyin.dict.yaml: tools/data/pinyin_simp.txt tools/build_pinyin_reverse.py
+mohu_pinyin.dict.yaml: tools/data/pinyin_simp.txt tools/build_pinyin_reverse.py tools/zrmify.py mohu_zrm.dict.yaml mohu_zrm.words.dict.yaml
 	uv run tools/build_pinyin_reverse.py > $@
+mohu_pinyin_speller.yaml: tools/build_pinyin_speller.py tools/zrmify.py tools/flypyify.py
+	uv run tools/build_pinyin_speller.py > $@
 lua/zrmdb.txt: tools/data/tiger_aux.txt tools/gen_zrmdb.py tools/utils.py
 	uv run tools/gen_zrmdb.py > $@
 opencc/mohu_chaifen.txt: tools/data/tiger_chaifen.txt tools/data/chars.txt tiger.dict.yaml tools/tiger_aux.py tools/gen_chaifen_filter.py
@@ -171,6 +174,13 @@ tigerengine-lua-safety:
 	else \
 		echo "tigerengine Lua safety tests skipped (Lua 5.4 static library not present)"; \
 	fi
+
+tigerengine-static-compact: tigerengine-native
+	$(MOHU_LUA_BIN) tests/tiger_static_compact_test.lua "$(CURDIR)"
+
+tigerengine-early-learning: tigerengine-native
+	$(MOHU_LUA_BIN) tests/tiger_early_learning_native_test.lua "$(CURDIR)" whole
+	$(MOHU_LUA_BIN) tests/tiger_early_learning_native_test.lua "$(CURDIR)" tail
 
 # 用户调频层引擎测试：真实模型上的翻转/快照回环/权重开关；
 # 模型缺失（未安装或未设 TIGER_NGRAM）时自动跳过。
@@ -306,6 +316,7 @@ check-rootlex-aux:
 test: check-code-table check-rootlex-aux dist-zrm dist-flypy mohu_lexicons
 	$(MAKE) tigerengine-safety
 	$(MAKE) tigerengine-lua-safety
+	$(MAKE) tigerengine-static-compact
 	$(MAKE) tigerengine-learning-context
 	$(MAKE) tigerengine-snapshot-io
 	$(MAKE) tigerengine-user-model
@@ -381,4 +392,4 @@ test: check-code-table check-rootlex-aux dist-zrm dist-flypy mohu_lexicons
 	mira -C /tmp/mira-cache tests/mohu.ijrq.test.yaml
 	rm -rf /tmp/mira-cache
 
-.PHONY: quick all pack dict mohu_lexicons tiger_aux chars pinyin_reverse zrmdb chaifen emoji update-compact-dicts sync-essay dazhu opencc mdict model-dist tigerengine-native tigerengine-safety tigerengine-lua-safety tigerengine-learning-context tigerengine-snapshot-io tigerengine-user-model tigerengine-context tigerengine-word-score tigerengine-word-units tigerengine-aux-words tigerengine-bench tigerengine-mapping tigerengine-mobile tigerengine-windows-memory dist-zrm dist-flypy flykey-check check-rootlex-aux test lint-python
+.PHONY: quick all pack dict mohu_lexicons tiger_aux chars pinyin_reverse pinyin_speller zrmdb chaifen emoji update-compact-dicts sync-essay dazhu opencc mdict model-dist tigerengine-native tigerengine-safety tigerengine-lua-safety tigerengine-static-compact tigerengine-learning-context tigerengine-snapshot-io tigerengine-user-model tigerengine-context tigerengine-word-score tigerengine-word-units tigerengine-aux-words tigerengine-bench tigerengine-mapping tigerengine-mobile tigerengine-windows-memory dist-zrm dist-flypy flykey-check check-rootlex-aux test lint-python

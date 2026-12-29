@@ -2012,6 +2012,12 @@ inline double word_char_reward() {
 }
 const int kIsolationThreshold = 3000;
 const double kIsolationLambda = 2.0;
+// 多段组句里「孤立超生僻字」候选的隐藏阈（字频名次 >kWholeCharFreqCap
+// 且左右均无语料见证二元组，如 idhp 组句里的 乀/攵/攴）：此类短拼装
+// （≤2 字、≥2 段）直接不进终态候选——罚分只能压分、档位序仍让它露脸。
+// 全码整段单字（≥1 段即整段命中）、次常用字（旮旯 4405/4440 类）与
+// 长句不藏。
+const int kHiddenRareCharCount = 2;
 // 用户层路径标记阈值：路径累计的「用户层融合增益」（Σ[log 融合分 −
 // log 静态分]）达到该值时，解码条目按 personal 输出。仅靠调频层顶到
 // 前列的学习词（码表没有的自造词，如 xspizi→熊皮子）由此获得 _personal
@@ -2022,6 +2028,18 @@ const double kUserGainPersonalThreshold = 5.0;
 const int kCandidateLimit = 20;
 const int kEarlyCandidateLimit = 20;
 const size_t kMaxRawLength = 128;
+// ≤4 键「整段单条命中居首」的让位阈：全码单字的字频名次已知且高于
+// 此值（生僻尾段，idhp=㪗 9462）时不再压过多段解析，落回码表序+模型
+// 分同池竞争（对齐虎整句：idhp 首选 部分）。词、未知频（0/20001）与
+// 次常用字（≤6000）保持原确定性居首。
+const int kWholeCharFreqCap = 6000;
+// 虎整对齐（all_ranks=false 模式）：整段单字命中的固定排序奖励（虎整
+// whole_input_single_character_reward=5.0）。≤4 键分数序下保护常用字
+// 全码居首（努力/中心类不被简词拼装翻掉）；只入排序分，不入置信质量
+// （mass/early-commit 保持纯模型证据——虎整同款排除）。简化点：虎整
+// 对常用字的非最优码不给奖励，这里整段单字一律给（常用字容错码场景
+// 期望的正是该字本身，多给无害）。
+const double kWholeInputSingleReward = 5.0;
 
 struct State {
   double score = 0;
@@ -2044,6 +2062,8 @@ struct State {
   uint32_t pw2 = 0, pw1 = 0;   // 词级上下文（0 = <s>）
   int max_rank = 1;
   int edges = 0;  // 消费的词典条目数；≤4 键排序时“整段单条命中”优先
+  // 首边为单字时的字频名次（其余 -1）：≤4 键排序给全码生僻单字让位用。
+  int whole_freq = -1;
   const State* previous = nullptr;
   size_t text_length = 0;   // 字节
   size_t raw_length = 0;
@@ -2121,11 +2141,20 @@ struct Bucket {
 };
 
 struct OutItem {
-  std::string text, segmented, pathmap;
+  std::string text, segmented;
+  std::vector<std::pair<size_t, size_t>> boundaries;
   double score = 0, confidence = 0;
   int max_rank = 1;
   int edges = 0;
+  // edges==1 且首边为单字时的字频名次（词/未知/多段 -1）：≤4 键排序
+  // 时已知生僻（>kWholeCharFreqCap）的全码单字让位于多段解析。
+  int whole_freq = -1;
   bool personal = false;
+  // 学习污染标记（虎整 learning_affected 对应物）：路径分数含用户层
+  // 增益（调频 trigram 融合/个人词 boost）时置位——提前上屏的强档
+  // 证据必须是纯模型的，受学习抬升的行不得冒充（learned paths must
+  // not authorize early commit）。
+  bool learning_affected = false;
 };
 
 struct DecodeResult {
@@ -2387,6 +2416,7 @@ struct Engine {
   UserNgram user;            // 用户调频层（提交文本的 trigram 计数）
   double user_weight = 0.85; // 静态模型（含 blend 后）权重；>=1 等价关闭用户层
   bool learning_context_guard = false;  // C ABI legacy default; Lua explicitly opts in.
+  bool static_evidence = false;
   // 用户层路径累计正增益封顶（nats）：0=关闭。限制历史 trigram 对整条
   // 解码路径的放大，不删除用户计数，也不削弱个人词边；默认由 Lua 设为 6。
   double user_gain_cap = 6.0;
@@ -2527,6 +2557,7 @@ struct Engine {
   std::vector<std::unique_ptr<Bucket>> states;
   std::string cached_raw;
   bool cache_valid = false;
+  bool cached_frontier_full = false;
   DecodeResult cached_result;
   bool cached_with_early = false;
   // A multi-character lexicon entry is allowed only when it consumes the
@@ -2539,6 +2570,9 @@ struct Engine {
   bool has_terminal_phrase_states = false;
 
   std::unordered_map<uint64_t, double> logp_cache;
+  // Character-model probabilities are immutable for an engine lifetime. Keep
+  // them separate from workspace scores, which may contain personal gains.
+  std::unordered_map<uint64_t, double> static_logp_cache;
   // trigram -> 用户层融合增益（log 融合分 − log 静态分）。与 logp_cache
   // 同生命周期（装载/失效处一并清理），仅在用户层参与融合时写入。
   std::unordered_map<uint64_t, double> user_gain_cache;
@@ -2756,6 +2790,9 @@ struct Engine {
   }
 
   double static_logp(uint32_t a, uint32_t b, uint32_t c) {
+    const uint64_t key = ((uint64_t)a << 42) | ((uint64_t)b << 21) | c;
+    const auto cached = static_logp_cache.find(key);
+    if (cached != static_logp_cache.end()) return cached->second;
     double v = model.logp(a, b, c);
     if (!std::isfinite(v)) throw std::runtime_error("invalid n-gram probability");
     if (blend_mode) {
@@ -2768,6 +2805,8 @@ struct Engine {
         throw std::runtime_error("invalid n-gram probability");
       v = std::log(mixed);
     }
+    if (static_logp_cache.size() >= 65536) static_logp_cache.clear();
+    static_logp_cache.emplace(key, v);
     return v;
   }
 
@@ -2776,7 +2815,7 @@ struct Engine {
     auto it = logp_cache.find(key);
     if (it != logp_cache.end()) return it->second;
     double v = static_logp(a, b, c);
-    if (user_weight < 1.0 && !user.empty() &&
+    if (!static_evidence && user_weight < 1.0 && !user.empty() &&
         (!learning_context_guard || user.context_count(a, b) > 0)) {
       const double base = v;  // 融合前的静态分（含 blend）
       double pu = learning_context_guard ? user.contextual_logp(a, b, c) : user.logp(a, b, c);
@@ -2803,18 +2842,19 @@ struct Engine {
   // 读取 trigram 的用户层增益；仅在紧跟 logp(a,b,c) 之后调用才保证已缓存
   //（与 logp_cache 同键写入）。未参与融合（无用户层/已关闭）时为 0。
   double cached_user_gain(uint32_t a, uint32_t b, uint32_t c) {
-    if (user_weight >= 1.0 || user.empty()) return 0.0;
+    if (static_evidence || user_weight >= 1.0 || user.empty()) return 0.0;
     auto it = user_gain_cache.find(((uint64_t)a << 42) | ((uint64_t)b << 21) | c);
     return it == user_gain_cache.end() ? 0.0 : it->second;
   }
 
-  double isolation_penalty(const std::string& text) {
+  // 孤立生僻字计数：字频名次 >threshold 且左右均无语料见证二元组。
+  int isolated_rare_count(const std::string& text, int threshold) {
     if (text.empty()) return 0;
-    double penalty = 0;
+    int count = 0;
     auto chars = utf8_split(text);
     for (size_t i = 0; i < chars.size(); ++i) {
       int rank = lex.rank_of(chars[i]);
-      if (rank > kIsolationThreshold) {
+      if (rank > threshold) {
         bool left = false, right = false;
         uint32_t cp;
         size_t n;
@@ -2829,10 +2869,14 @@ struct Engine {
           utf8_next(chars[i + 1].data(), chars[i + 1].size(), 0, &q, &n);
           right = model.has_observed_bigram(cp, q);
         }
-        if (!left && !right) penalty += kIsolationLambda;
+        if (!left && !right) ++count;
       }
     }
-    return penalty;
+    return count;
+  }
+
+  double isolation_penalty(const std::string& text) {
+    return kIsolationLambda * isolated_rare_count(text, kIsolationThreshold);
   }
 
   static size_t trailing_selector_span(const std::string& raw) {
@@ -3044,9 +3088,13 @@ struct Engine {
         if (!((int64_t)consumed_end > minimum_consumed_end)) continue;
         // 一码简词只允许独立输入；多键整句中的每条边至少消费双拼两键。
         if (length > 1 && consumed_end - pos < 2) continue;
+        // 整段命中边（虎整 whole_input_edge）豁免档位过滤：裸打该码时
+        // 全部档位可见（一简多重/全码多字），多段组句边才限 rank 1——
+        // 否则 all_ranks=false 下裸打 zj 只剩「金」，钅/釒/卩 不可达。
+        const bool edge_whole_input = (pos == 0 && consumed_end == length);
         const std::vector<LexEntry>* chosen = &candidates;
         std::vector<LexEntry> filtered;
-        if (!(selected_rank == 0 && allow_all)) {
+        if (!(selected_rank == 0 && (allow_all || edge_whole_input))) {
           int want = selected_rank > 0 ? selected_rank : 1;
           for (const auto& e : candidates)
             if (e.rank == want) filtered.push_back(e);
@@ -3055,7 +3103,17 @@ struct Engine {
         if (source_truncated && !chosen->empty())
           states[consumed_end]->truncated = true;
         for (State* item : current) {
-          for (const LexEntry& cand : *chosen) {
+          for (const LexEntry& entry : *chosen) {
+            if (static_evidence && !entry.from_static) continue;
+            LexEntry static_entry;
+            if (static_evidence && entry.personal) {
+              static_entry = entry;
+              static_entry.personal = false;
+              static_entry.personal_boost = 0.0;
+              static_entry.personal_static_word = false;
+              static_entry.personal_full_syllables = false;
+            }
+            const LexEntry& cand = static_evidence && entry.personal ? static_entry : entry;
             // 词形短查询（≤5 键＝两音节+一辅助码）禁止罕用读音参与组合：
             // 占比 <20% 的读音（车 jū≈4.3%、万 mò）与魔然对齐——词典里
             // 没有该读音的词，候选就不该出现（结构上不可达）。整段单边
@@ -3071,7 +3129,7 @@ struct Engine {
             const bool abbrev_edge_ok = abbrev_edges_max_rank > 0 && cand.abbrev &&
                                         cand.rank <= abbrev_edges_max_rank &&
                                         (!abbrev_strict || cand.abbrev_exact);
-            const bool whole_input_edge = (pos == 0 && consumed_end == length);
+            const bool whole_input_edge = edge_whole_input;
             // 词边先验：静态多字词可作句中内部边（词模式引擎除外——那边
             // 所有边本就是词，加分会重复计权）。0 = 关闭，逐字节旧行为。
             const bool word_prior_edge = word_edge_weight > 0.0 && !word_mode &&
@@ -3163,7 +3221,7 @@ struct Engine {
                 const auto inside = model.lookup_context(true, pack2(kBOS, first),
                     static_cast<uint32_t>(pack2(kBOS, first)), second);
                 if (crossing.invalid || inside.invalid) throw InvalidPageError();
-                const bool learned_context = user_weight < 1.0 &&
+                const bool learned_context = !static_evidence && user_weight < 1.0 &&
                     user.has_trigram(item->prev1, first, second);
                 if (!crossing.observed && !learned_context && inside.observed) {
                   const double delta = static_logp(kBOS, first, second) -
@@ -3177,6 +3235,14 @@ struct Engine {
             }
             if (selected_rank == 0 && cand.rank > 1)
               score -= kRankPenalty * log(1.0 + (double)(cand.rank - 1));
+            // 虎整对齐（all_ranks=false）：整段单字命中加固定奖励，下方
+            // mass_score 累计时扣除——排序证据不冒充模型置信。
+            double whole_single_reward_added = 0.0;
+            if (!all_ranks_always && whole_input_edge && selected_rank == 0 &&
+                cand.chars.size() == 1) {
+              whole_single_reward_added = kWholeInputSingleReward;
+              score += whole_single_reward_added;
+            }
             // 词边先验：内部静态词条边加一次有界分（整段命中边维持原
             // 语义不另加）；「支持」是词条而「只吃」只是字符拼装时，
             // 这项就是两路径的固定差，用于压住跨词界粘连的反杀。
@@ -3272,7 +3338,8 @@ struct Engine {
             std::string text = item->text + cand.text;
             State* s2 = new_state();
             s2->score = score;
-            s2->mass_score = item->mass_score + (score - item->score);
+            s2->mass_score = item->mass_score + (score - item->score)
+                - whole_single_reward_added;
             s2->text = std::move(text);
             s2->segmented = std::move(segmented);
             s2->prev2 = prev2;
@@ -3281,6 +3348,9 @@ struct Engine {
             s2->pw1 = pw1;
             s2->max_rank = std::max(item->max_rank, cand.rank);
             s2->edges = item->edges + 1;
+            // 首边（根出发）为单字时记录字频名次，供 ≤4 键排序让位判定。
+            s2->whole_freq = item->edges == 0 && cand.chars.size() == 1
+                ? cand.lex_weight_raw : -1;
             s2->previous = item;
             s2->text_length = s2->text.size();
             s2->raw_length = consumed_end;
@@ -3367,8 +3437,11 @@ struct Engine {
     out->confidence = s->mass_score + ending_adjustment + text_bonus;
     out->max_rank = std::max(1, s->max_rank);
     out->edges = s->edges;
+    out->whole_freq = s->whole_freq;
     out->personal = s->personal ||
         s->user_gain >= kUserGainPersonalThreshold;
+    out->learning_affected =
+        s->user_gain != 0.0 || s->bos_gain != 0.0 || s->personal;
   }
 
   void build_pathmap(State* s, OutItem* out) {
@@ -3379,15 +3452,8 @@ struct Engine {
       if (it == lengths.end()) lengths[p->text_length] = p->raw_length;
       p = p->previous;
     }
-    char buf[64];
-    bool first = true;
-    std::vector<std::pair<size_t, size_t>> v(lengths.begin(), lengths.end());
-    std::sort(v.begin(), v.end());
-    for (auto& kv : v) {
-      snprintf(buf, sizeof(buf), "%s%zu:%zu", first ? "" : ",", kv.first, kv.second);
-      out->pathmap += buf;
-      first = false;
-    }
+    out->boundaries.assign(lengths.begin(), lengths.end());
+    std::sort(out->boundaries.begin(), out->boundaries.end());
   }
 
   static bool utf8_continuation(unsigned char value) {
@@ -3496,6 +3562,7 @@ struct Engine {
     for (char c : tail)
       if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) return false;
     if (!lex.proper_prefixes.count(tail)) return false;
+    if (static_evidence && lex.personal_prefix_refs.count(tail)) return false;
     if (tail.size() >= 2 && lex.codes.count(tail)) return false;
     return true;
   }
@@ -3509,6 +3576,7 @@ struct Engine {
         : logp(state->prev2, state->prev1, kEOS);
     return lp - isolation_penalty(state->text);
   }
+
 
   DecodeResult emit(const std::string& raw, bool include_early) {
     DecodeResult result;
@@ -3547,16 +3615,38 @@ struct Engine {
         existing.confidence = confidence;
       }
     }
+    // 多段短拼装里的孤立超生僻字（idhp 的 乀分/部攵 类）不进终态候选：
+    // 罚分只能压分，≤4 键的码表档位序仍让它露脸；全码整段单字（edges==1）
+    // 与 >2 字长句不藏，保持生僻字可达性。
+    final_items.erase(std::remove_if(final_items.begin(), final_items.end(),
+        [this](const OutItem& it) {
+          if (it.edges < 2) return false;
+          if (utf8_split(it.text).size() > (size_t)kHiddenRareCharCount) return false;
+          return isolated_rare_count(it.text, kWholeCharFreqCap) > 0;
+        }), final_items.end());
     // ≤4 键：魔虎“四码简快码”规则——整段单条命中按码表序排最前，
     // 其余多段解析按码表序；>4 键（整句）：语言模型分数优先。
+    // all_ranks=false（虎码·虎整对齐）时不走该规则：≤4 键与 >4 键同为
+    // 码表序平局裁决 + 模型分竞争——整段单字靠 kWholeInputSingleReward
+    // 保居首（ojjg 的 几个 压 矬、idhp 的 部分 压 㪗，均对齐虎整原版）。
+    // 全码生僻单字（字频名次已知且 >kWholeCharFreqCap，如 idhp=㪗 9462）
+    // 让位：视作多段同池按码表序+模型分竞争，不再无条件压过 部分 类
+    // 高频组词（对齐虎整句行为）。注意不能整条拆除：300 常用字全码
+    // 抽测中纯 LM 排序会让 28 字（努力/中心/好牛/号当…）失守居首。
     bool short_input = raw.size() <= 4;
     // Apply EOS/isolation adjustments before exposing the bounded top-20.
     // Truncating the pre-adjustment beam first could hide a candidate whose
     // final score should move it above the twentieth row.
     std::sort(final_items.begin(), final_items.end(),
               [this, short_input](const OutItem& l, const OutItem& r) {
-                if (short_input) {
-                  if (l.edges != r.edges) return l.edges < r.edges;
+                if (short_input && all_ranks_always) {
+                  const int l_edges =
+                      (l.edges == 1 && l.whole_freq > kWholeCharFreqCap &&
+                       l.whole_freq < 20001) ? 2 : l.edges;
+                  const int r_edges =
+                      (r.edges == 1 && r.whole_freq > kWholeCharFreqCap &&
+                       r.whole_freq < 20001) ? 2 : r.edges;
+                  if (l_edges != r_edges) return l_edges < r_edges;
                   if (l.max_rank != r.max_rank) return l.max_rank < r.max_rank;
                 } else if (!all_ranks_always) {
                   if (l.max_rank != r.max_rank) return l.max_rank < r.max_rank;
@@ -3564,7 +3654,7 @@ struct Engine {
                 if (l.score == r.score) return l.text < r.text;
                 return l.score > r.score;
               });
-    if (final_items.size() > static_cast<size_t>(kCandidateLimit)) {
+    if (!static_evidence && final_items.size() > static_cast<size_t>(kCandidateLimit)) {
       // The exposed ABI is itself a bounded view.  Treat rows hidden by that
       // cap as truncated so consumers such as early-commit do not mistake the
       // visible twenty-way intersection for the complete beam.
@@ -3625,12 +3715,20 @@ struct Engine {
         item.confidence = mass_by_text[item.text];
         result.early.push_back(std::move(item));
       }
+      // 与终态同规：多段短拼装里的孤立超生僻字不进 early 行（打字途中
+      // 的可见菜单走 early），置信质量仍由完整束承担。
+      result.early.erase(std::remove_if(result.early.begin(), result.early.end(),
+          [this](const OutItem& it) {
+            if (it.edges < 2) return false;
+            if (utf8_split(it.text).size() > (size_t)kHiddenRareCharCount) return false;
+            return isolated_rare_count(it.text, kWholeCharFreqCap) > 0;
+          }), result.early.end());
       std::sort(result.early.begin(), result.early.end(),
                 [](const OutItem& l, const OutItem& r) {
                   if (l.confidence == r.confidence) return l.text < r.text;
                   return l.confidence > r.confidence;
                 });
-      if (result.early.size() > static_cast<size_t>(kEarlyCandidateLimit)) {
+      if (!static_evidence && result.early.size() > static_cast<size_t>(kEarlyCandidateLimit)) {
         // Lua only consumes a bounded consensus view.  Mark the omission so
         // it will never be treated as complete evidence for early commit.
         result.early_truncated = true;
@@ -3659,6 +3757,7 @@ struct Engine {
   }
 
   void invalidate_overlay_cache() {
+    cached_frontier_full = false;
     pool.clear();
     states.clear();
     cached_raw.clear();
@@ -3672,6 +3771,7 @@ struct Engine {
   // A lazy page failure can occur halfway through beam expansion.  Never keep
   // that partial frontier or a score cache alive for the next composition.
   void abort_decode() {
+    cached_frontier_full = false;
     pool.clear();
     states.clear();
     cached_result = DecodeResult();
@@ -3680,12 +3780,14 @@ struct Engine {
     cached_with_early = false;
     has_terminal_phrase_states = false;
     logp_cache.clear();
+    static_logp_cache.clear();
     user_gain_cache.clear();
     scorer_logp_cache.clear();
     word_ctx_valid = false;
   }
 
   void invalidate_decode_cache(const std::string& raw, bool include_early) {
+    cached_frontier_full = false;
     // A non-letter composition is not a valid native frontier.  Retaining
     // buckets from the previous composition would allow a later letter suffix
     // (for example, "33cd") to reuse states that belong to a different raw
@@ -3697,6 +3799,58 @@ struct Engine {
     cache_valid = true;
     cached_result = DecodeResult();
     cached_with_early = include_early;
+  }
+
+  DecodeResult decode_static(const std::string& raw) {
+    // A freshly rebuilt, unpersonalized graph already is the static search.
+    // Incremental frontiers are deliberately excluded from this equivalence.
+    if (cache_valid && cached_frontier_full && cached_raw == normalize(raw) &&
+        !states.empty() && !word_mode && user.empty() &&
+        lex.personal_boosts.empty() && lex.personal_prefix_refs.empty()) {
+      struct StaticView {
+        Engine& engine;
+        explicit StaticView(Engine& e) : engine(e) { engine.static_evidence = true; }
+        ~StaticView() { engine.static_evidence = false; }
+      } view(*this);
+      return emit(cached_raw, true);
+    }
+    // Static verification must not reuse frontiers selected by user learning.
+    // Restore the live workspace even if model access or allocation fails.
+    struct Workspace {
+      Engine& engine;
+      decltype(pool) pool_saved;
+      decltype(states) states_saved;
+      decltype(logp_cache) logp_saved;
+      decltype(user_gain_cache) gain_saved;
+      std::string raw_saved;
+      DecodeResult result_saved;
+      bool valid, early, terminal, full;
+      explicit Workspace(Engine& e)
+          : engine(e), pool_saved(std::move(e.pool)), states_saved(std::move(e.states)),
+            logp_saved(std::move(e.logp_cache)), gain_saved(std::move(e.user_gain_cache)),
+            raw_saved(std::move(e.cached_raw)), result_saved(std::move(e.cached_result)),
+            valid(e.cache_valid), early(e.cached_with_early),
+            terminal(e.has_terminal_phrase_states), full(e.cached_frontier_full) {
+        e.static_evidence = true;
+        e.cache_valid = false;
+        e.logp_cache.clear();
+        e.user_gain_cache.clear();
+      }
+      ~Workspace() {
+        engine.states = std::move(states_saved);
+        engine.pool = std::move(pool_saved);
+        engine.logp_cache = std::move(logp_saved);
+        engine.user_gain_cache = std::move(gain_saved);
+        engine.cached_raw = std::move(raw_saved);
+        engine.cached_result = std::move(result_saved);
+        engine.cache_valid = valid;
+        engine.cached_with_early = early;
+        engine.has_terminal_phrase_states = terminal;
+        engine.cached_frontier_full = full;
+        engine.static_evidence = false;
+      }
+    } workspace(*this);
+    return decode_full(raw, true);
   }
 
   DecodeResult decode_full(const std::string& raw_code, bool include_early) {
@@ -3736,6 +3890,7 @@ struct Engine {
         cached_with_early == (include_early != 0))
       return cached_result;
 
+    cached_frontier_full = false;
     size_t length = raw.size();
     bool reuse = false;
     if (cache_valid && !cached_raw.empty() && states.size() > 1) {
@@ -3774,6 +3929,7 @@ struct Engine {
   }
 
   void rebuild(const std::string& raw, bool include_early) {
+    cached_frontier_full = false;
     pool.clear();
     states.clear();
     has_terminal_phrase_states = false;
@@ -3791,6 +3947,7 @@ struct Engine {
     states[0]->add(root);
     expand_range(raw, 0, length, -1);
     cached_result = emit(raw, include_early);
+    cached_frontier_full = true;
     cached_raw = raw;
     cache_valid = true;
     cached_with_early = include_early;
@@ -3811,6 +3968,26 @@ struct Engine {
 // turning a stale integer handle into a different engine (ABA).
 std::vector<std::unique_ptr<Engine>> g_engines;
 
+std::string pathmap_for(const OutItem& item) {
+  std::string pathmap;
+  char buf[64];
+  bool first = true;
+  for (const auto& kv : item.boundaries) {
+    snprintf(buf, sizeof(buf), "%s%zu:%zu", first ? "" : ",", kv.first, kv.second);
+    pathmap += buf;
+    first = false;
+  }
+  return pathmap;
+}
+
+double legacy_serialized_number(double value) {
+  char buf[64] = {};
+  snprintf(buf, sizeof(buf), "%.9g", value);
+  char* end = nullptr;
+  const double rounded = std::strtod(buf, &end);
+  return end && end != buf && *end == '\0' ? rounded : value;
+}
+
 bool serialize(const DecodeResult& r, char* out, int outcap) {
   if (!out || outcap <= 0) return false;
   std::string s;
@@ -3826,13 +4003,63 @@ bool serialize(const DecodeResult& r, char* out, int outcap) {
     if (!std::isfinite(it.score) || !std::isfinite(it.confidence)) return false;
     s += it.text; s += '\t'; s += it.segmented; s += '\t';
     snprintf(buf, sizeof(buf), "%.9g\t%.9g\t%d\t", it.score, it.confidence, it.max_rank);
-    s += buf; s += it.pathmap; s += '\t'; s += (it.personal ? '1' : '0'); s += '\n';
+    s += buf; s += pathmap_for(it); s += '\t'; s += (it.personal ? '1' : '0');
+    s += '\t'; s += (it.learning_affected ? '1' : '0'); s += '\n';
     return true;
   };
   for (const auto& it : r.items) if (!write_item(it)) return false;
   for (const auto& it : r.early) if (!write_item(it)) return false;
   if ((int)s.size() + 1 > outcap) return false;
   memcpy(out, s.data(), s.size() + 1);
+  return true;
+}
+
+// Compact wire format v1: little-endian u32 fields and IEEE-754 double.
+// Header: magic, byte size, flags, final count, early count, consensus bytes/raw.
+// Row: text size, boundary count, row flags, rounded confidence, UTF-8 text,
+//      then (text bytes, raw length) u32 pairs. No C++ layout crosses the ABI.
+bool serialize_static_compact(const DecodeResult& r, char* out, int outcap) {
+  if (!out || outcap <= 0) return false;
+  std::string data("TSC1", 4);
+  auto u32 = [&](uint32_t value) {
+    for (int shift = 0; shift < 32; shift += 8)
+      data.push_back(static_cast<char>((value >> shift) & 255));
+  };
+  auto f64 = [&](double value) {
+    uint64_t bits = 0;
+    static_assert(sizeof(value) == sizeof(bits), "64-bit double required");
+    std::memcpy(&bits, &value, sizeof(bits));
+    for (int shift = 0; shift < 64; shift += 8)
+      data.push_back(static_cast<char>((bits >> shift) & 255));
+  };
+  u32(0);  // total byte size, filled after rows
+  u32((r.truncated ? 1u : 0u) | (r.early_truncated ? 2u : 0u) |
+      (r.uses_incomplete ? 4u : 0u) | (r.prefers_incomplete ? 8u : 0u) |
+      (r.consensus_complete ? 16u : 0u) | (r.visible_consensus ? 32u : 0u));
+  u32(static_cast<uint32_t>(r.items.size()));
+  u32(static_cast<uint32_t>(r.early.size()));
+  u32(static_cast<uint32_t>(r.consensus_text_bytes));
+  u32(static_cast<uint32_t>(r.consensus_raw_length));
+  auto row = [&](const OutItem& item) {
+    if (!std::isfinite(item.score) || !std::isfinite(item.confidence)) return false;
+    u32(static_cast<uint32_t>(item.text.size()));
+    u32(static_cast<uint32_t>(item.boundaries.size()));
+    u32((item.personal ? 1u : 0u) | (item.learning_affected ? 2u : 0u));
+    f64(legacy_serialized_number(item.confidence));
+    data += item.text;
+    for (const auto& boundary : item.boundaries) {
+      u32(static_cast<uint32_t>(boundary.first));
+      u32(static_cast<uint32_t>(boundary.second));
+    }
+    return true;
+  };
+  for (const auto& item : r.items) if (!row(item)) return false;
+  for (const auto& item : r.early) if (!row(item)) return false;
+  if (data.size() > static_cast<size_t>(outcap) || data.size() > UINT32_MAX) return false;
+  const uint32_t size = static_cast<uint32_t>(data.size());
+  for (int shift = 0; shift < 32; shift += 8)
+    data[4 + shift / 8] = static_cast<char>((size >> shift) & 255);
+  std::memcpy(out, data.data(), data.size());
   return true;
 }
 
@@ -5029,6 +5256,64 @@ int tiger_decode_full(int handle, const char* raw, int include_early,
   }
 }
 
+int tiger_decode_static(int handle, const char* raw, char* out, int outcap, double* ms) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    if (!raw || !out || outcap <= 0 || !raw_length_within_limit(raw)) {
+      set_error("invalid static decode input or output buffer");
+      return -1;
+    }
+    const auto start = std::chrono::steady_clock::now();
+    DecodeResult result = g_engines[handle]->decode_static(raw);
+    if (ms) *ms = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - start).count();
+    if (!serialize(result, out, outcap)) {
+      set_error("static decode output buffer too small");
+      return -1;
+    }
+    return (int)result.items.size();
+  } catch (const std::exception& error) {
+    set_error("%s", error.what());
+    return -1;
+  } catch (...) {
+    set_error("static decode failed");
+    return -1;
+  }
+}
+
+int tiger_decode_static_compact(int handle, const char* raw, char* out, int outcap, double* ms) {
+  try {
+    std::lock_guard<std::mutex> lock(g_engine_mutex);
+    if (handle < 0 || handle >= (int)g_engines.size() || !g_engines[handle]) {
+      set_error("invalid engine handle");
+      return -1;
+    }
+    if (!raw || !out || outcap <= 0 || !raw_length_within_limit(raw)) {
+      set_error("invalid static decode input or output buffer");
+      return -1;
+    }
+    const auto start = std::chrono::steady_clock::now();
+    DecodeResult result = g_engines[handle]->decode_static(raw);
+    if (ms) *ms = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - start).count();
+    if (!serialize_static_compact(result, out, outcap)) {
+      set_error("compact static decode output buffer too small");
+      return -1;
+    }
+    return static_cast<int>(result.items.size());
+  } catch (const std::exception& error) {
+    set_error("%s", error.what());
+    return -1;
+  } catch (...) {
+    set_error("compact static decode failed");
+    return -1;
+  }
+}
+
 int tiger_status(int handle, char* out, int outcap) {
   try {
     std::lock_guard<std::mutex> lock(g_engine_mutex);
@@ -5047,7 +5332,7 @@ int tiger_status(int handle, char* out, int outcap) {
                                   ? "TCSKNM03" : "TCSKNM02";
     const size_t primary_size = e->word_mode ? e->wm.file.size : e->model.file.size;
     char buf[1024];
-    const int written = snprintf(buf, sizeof(buf), "path=%s\tformat=%s\tbytes=%llu\tcodes=%zu\tbeam=%d\tuser_tri=%zu\tuser_weight=%.3f\tword_scorer=%s\tword_vocab=%zu", primary_path.c_str(), primary_format, (unsigned long long)primary_size, e->lex.codes.size(), e->beam, e->user.tri.size(), e->user_weight, ws_state, ws ? ws->vocab.size() : (size_t)0);
+    const int written = snprintf(buf, sizeof(buf), "path=%s\tformat=%s\tbytes=%llu\tcodes=%zu\tbeam=%d\tall_ranks=%d\tuser_tri=%zu\tuser_weight=%.3f\tword_scorer=%s\tword_vocab=%zu", primary_path.c_str(), primary_format, (unsigned long long)primary_size, e->lex.codes.size(), e->beam, (int)e->all_ranks_always, e->user.tri.size(), e->user_weight, ws_state, ws ? ws->vocab.size() : (size_t)0);
     (void)written;
     if (out && outcap > 0) snprintf(out, outcap, "%s", buf);
     return 0;

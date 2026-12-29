@@ -15,7 +15,8 @@ schema:
     # 依赖该方案的标准翻译器在部署时编译。
     - mohu_zrm_sentence_core
     - mohu_charset
-    - tiger
+    # 全拼反查派生棱镜垫片（编译 mohu_zrm.words + mohu_zrm_pinyin_lookup 棱镜）
+    - mohu_zrm_pinyin_lookup
 
 switches:
   - name: ascii_mode
@@ -79,8 +80,8 @@ engine:
     - lua_translator@*mohu_symbol_hint
     - lua_translator@*mohu_candidate_manager*manager_translator
     - punct_translator
-    - reverse_lookup_translator@reverse_tiger
-    - reverse_lookup_translator@reverse_tiger_backtick
+    - reverse_lookup_translator@reverse_pinyin
+    - reverse_lookup_translator@reverse_pinyin_backtick
     - table_translator@custom_phrase       # 自定义短语
     - lua_translator@*mohu_sentence*translator
     - lua_translator@*mohu_express_translator@with_reorder # 翻译器
@@ -360,36 +361,39 @@ emoji:
   tags: [has_emoji]
 
 reverse_format:
-  target: smart
-  comment_format:
-    - xform/(\w\w);(\w\w)/$1[$2]/
+  # 注释码来源：target 命名空间的 dictionary。指向 translator（固顶码表
+  # mohu_zrm）——单字出简码+全码辅码、>4 字简码词出简码，全拼反查即查打法。
+  target: translator
   preedit_format:
     - xform/^o(lf|bh|cj|vy|hm)//
 
-reverse_tiger:
+reverse_pinyin:
   # 本翻译器响应的输入分段标签；需与分段器识别出的标签对应。
-  tag: reverse_tiger
-  # 系统词典名，对应同名 dict.yaml；空字符串表示不加载系统词典。
-  dictionary: tiger
-  # 是否输出未完成编码的补全候选；true 开启，false 关闭，仅作用于本翻译器。
-  enable_completion: true
+  tag: reverse_pinyin
+  # 反查输入走整句词表 + 全拼派生棱镜（script 语义）：字与全部语料词都可查，
+  # 逐键增量出补全候选；大词码走 mohu_pinyin 表的 ExpandSearch BFS 必卡，
+  # 勿改回。
+  dictionary: mohu_zrm.words
+  prism: mohu_zrm_pinyin_lookup
+  # 关闭 predictive 查询（多音节词必须走音节图路径；增量补全由音节器给出）。
+  enable_completion: false
   # 进入此反查或造词功能的引导字符；不是补全候选的匹配前缀。
   prefix: "ohm"
   # 进入此功能时显示的提示文字。
-  tips: 〔虎〕
+  tips: 〔拼〕
   __include: reverse_format
 
-reverse_tiger_backtick:
+reverse_pinyin_backtick:
   # 本翻译器响应的输入分段标签；需与分段器识别出的标签对应。
-  tag: reverse_tiger_backtick
-  # 系统词典名，对应同名 dict.yaml；空字符串表示不加载系统词典。
-  dictionary: tiger
-  # 是否输出未完成编码的补全候选；true 开启，false 关闭，仅作用于本翻译器。
-  enable_completion: true
+  tag: reverse_pinyin_backtick
+  # 同 reverse_pinyin：整句词表 + 全拼派生棱镜。
+  dictionary: mohu_zrm.words
+  prism: mohu_zrm_pinyin_lookup
+  enable_completion: false
   # 进入此反查或造词功能的引导字符；不是补全候选的匹配前缀。
   prefix: "`"
   # 进入此功能时显示的提示文字。
-  tips: 〔虎〕
+  tips: 〔拼〕
   __include: reverse_format
   # 只调整输入框中编码的显示格式，不修改实际输入或词典编码。
   preedit_format:
@@ -426,9 +430,9 @@ recognizer:
     uppercase: "[A-Z][-_+.'A-Za-z]*$"
     punct: '^/([0-9]0?|[A-Za-z]*)$'
 
-    # 反查
-    reverse_tiger: "^ohm[a-z]+$"
-    reverse_tiger_backtick: "^`[a-z]+$"
+    # 反查（全拼）：` 或 ohm 引导，无声调全拼查魔虎打法；>4 字简码词亦可查
+    reverse_pinyin: "^ohm[a-z]+$"
+    reverse_pinyin_backtick: "^`[a-z]+$"
     # ojp 引导日语输入
 
 recognizer_emoji:

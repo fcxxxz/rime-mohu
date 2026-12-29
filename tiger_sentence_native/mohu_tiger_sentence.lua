@@ -12,7 +12,10 @@
 --   tiger/candidate_type: native 候选类型（默认按 scheme 推导）
 --   tiger/lexicon:    码表路径（默认由 runtime resolver 提供）
 --   tiger/beam:       束宽（默认 200）
---   tiger/all_ranks:  >4 键时是否允许全部档位竞争（默认 true）
+--   tiger/all_ranks:  >4 键时是否允许全部档位竞争（默认 true）。false 为
+--                     虎整对齐模式：多段组句边只取每码 rank 1（整段命中
+--                     边豁免，裸打全档可见），≤4 键改码表序平局+模型分
+--                     排序，整段单字加固定奖励保居首（虎码方案用）。
 --   tiger/initial_quality: 原生候选质量（默认 50）
 --   tiger/personal_lexicon_max_rows: 个人词快照可选行数上限（默认不限制）
 --   tiger/personal_refresh_interval: 提交边界快照刷新防抖秒数（默认 30，0=每次提交刷新）
@@ -59,6 +62,10 @@ end
 
 local function utf8_length(text)
   if type(text) ~= "string" then return nil end
+  if utf8 and type(utf8.len) == "function" then
+    local count = utf8.len(text)
+    return count
+  end
   local count = 0
   local index = 1
   while index <= #text do
@@ -1256,8 +1263,12 @@ local function parse_output(out)
       result.visible_consensus = vc == "1"
       first = false
     else
-      local text, segmented, score, conf, max_rank, pathmap, personal =
-        line:match("^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)\t([01])$")
+      local text, segmented, score, conf, max_rank, pathmap, personal, learn =
+        line:match("^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)\t([01])\t([01])$")
+      if not text then
+        text, segmented, score, conf, max_rank, pathmap, personal =
+          line:match("^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)\t([01])$")
+      end
       if not text then
         text, segmented, score, conf, max_rank, pathmap =
           line:match("^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$")
@@ -1283,6 +1294,7 @@ local function parse_output(out)
         confidence = confidence_number,
         max_rank = rank_number,
         personal = personal == "1",
+        learning_affected = learn == "1",
         raw_lengths = {},
       }
       for tl, rl in (pathmap or ""):gmatch("(%d+):(%d+)") do
@@ -1311,11 +1323,15 @@ local function has_duplicate_candidate_text(candidates)
 end
 
 -- 仅保留前 n_final 个终态候选；include_early 仅为兼容旧 ABI
-local function decode(raw, include_early)
+local function decode(raw, include_early, static_only)
   local h = engine_handle
   if not h or not tigerengine or engine_error then return { items = {}, early = {} } end
-  local ok, out, ms = pcall(tigerengine.decode, h, raw, include_early and true or false)
+  local method = tigerengine.decode
+  if static_only then method = tigerengine.decode_static end
+  if type(method) ~= "function" then return nil end
+  local ok, out, ms = pcall(method, h, raw, include_early and true or false)
   if not ok or type(out) ~= "string" then
+    if static_only then return nil end
     local detail = ok and ms or out
     report_engine_error("decode failed: " .. tostring(detail))
     return { items = {}, early = {} }
@@ -1622,6 +1638,67 @@ function M.decode_with_early(raw)
   return decode(normalize_raw(raw), true)
 end
 
+local function parse_static_compact(out, canonical_raw)
+  if type(out) ~= "string" or #out < 28 or out:sub(1, 4) ~= "TSC1" then
+    return nil
+  end
+  local size, flags, nf, ne, cb, cr, pos = string.unpack("<I4I4I4I4I4I4", out, 5)
+  if size ~= #out or flags > 63 or nf + ne > (#out - 28) / 20 then return nil end
+  if flags & 16 == 0 and (cb ~= 0 or cr ~= 0) then return nil end
+  local result = {
+    items = {}, early = {}, truncated = flags & 1 ~= 0,
+    early_truncated = flags & 2 ~= 0, uses_incomplete = flags & 4 ~= 0,
+    prefers_incomplete = flags & 8 ~= 0, consensus_complete = flags & 16 ~= 0,
+    visible_consensus = flags & 32 ~= 0, consensus_text_bytes = cb,
+    consensus_raw_length = cr, n_final = nf, n_early = ne,
+  }
+  for index = 1, nf + ne do
+    if pos + 19 > #out then return nil end
+    local text_size, cuts, row_flags, confidence
+    text_size, cuts, row_flags, confidence, pos = string.unpack("<I4I4I4d", out, pos)
+    if text_size == 0 or row_flags > 3 or not finite_number(confidence)
+        or text_size > #out - pos + 1 then return nil end
+    local text = out:sub(pos, pos + text_size - 1)
+    if utf8_length(text) == nil or text:find("[%z\1-\12\14-\31]") then
+      return nil
+    end
+    pos = pos + text_size
+    if cuts > (#out - pos + 1) / 8 then return nil end
+    local lengths = {}
+    for _ = 1, cuts do
+      local bytes, raw
+      bytes, raw, pos = string.unpack("<I4I4", out, pos)
+      if bytes > text_size then return nil end
+      lengths[bytes] = raw
+    end
+    local item = { text = text, confidence = confidence, raw_lengths = lengths,
+      personal = row_flags & 1 ~= 0, learning_affected = row_flags & 2 ~= 0 }
+    local list = index <= nf and result.items or result.early
+    list[#list + 1] = item
+  end
+  if pos ~= #out + 1 or has_duplicate_candidate_text(result.items)
+      or has_duplicate_candidate_text(result.early) then return nil end
+  if result.consensus_complete and cb > 0 then
+    local source = result.items[1] or result.early[1]
+    if not source or cb >= #source.text or cr >= #canonical_raw then return nil end
+  end
+  return result
+end
+
+function M.decode_static_with_early(raw)
+  if tigerengine == nil or engine_handle == nil or engine_error then return nil end
+  if type(tigerengine.decode_static_compact) == "function" and string.unpack then
+    local canonical_raw = normalize_raw(raw)
+    local ok, out = pcall(tigerengine.decode_static_compact, engine_handle, canonical_raw)
+    if not ok then return nil end
+    local parsed_ok, parsed = pcall(parse_static_compact, out, canonical_raw)
+    if parsed_ok then return parsed end
+    return nil
+  end
+  if type(tigerengine.decode_static) ~= "function" then return nil end
+  return decode(normalize_raw(raw), true, true)
+end
+
 function M.translator.fini(env)
   fini_personal_lexicon(env)
   fini_user_model(env)
@@ -1800,8 +1877,19 @@ function M.translator.func(input, seg, env)
   -- below the dictionary's learned frequencies.
   -- tiger/native_short_codes（虎码方案开）：短码不再让位 smart——虎码
   -- 词表与 Rime 表同源同序，≤4 键也要出引擎候选（含一简与其余档位）。
+  -- 提前上屏左上文：tiger_mode_proc 提交后经 tiger_committed property
+  -- 共享已提交链（码串\t文本）。菜单解码拼链——已提交字参与 LM 组句
+  -- （落 已上屏后，尾码的 云音形 对 乐上而 类竞争才有 落云 二元组
+  -- 权重），候选回填时裁掉已提交前缀并平移边界，下游段逻辑照旧。
+  local committed_raw, committed_text = "", ""
+  do
+    local prop = type(context.get_property) == "function"
+        and context:get_property("tiger_committed") or ""
+    local cr, ct = tostring(prop):match("^([a-z]+)\t(.+)$")
+    if cr and ct ~= "" then committed_raw, committed_text = cr, ct end
+  end
   local native_short_codes = env._tiger_native_short_codes
-  if not native_short_codes and
+  if not native_short_codes and committed_raw == "" and
       #context_input <= 4 and not context_input:find("'") and
       not (has_history_context and decode_context_takeover(env)) then
     return
@@ -1829,7 +1917,37 @@ function M.translator.func(input, seg, env)
   -- trimmed to the active segment below.
   local raw = context_input
   perf_begin(env)
-  local decoded = decode(raw, false)
+  local decoded
+  if committed_raw == "" then
+    decoded = decode(raw, false)
+  else
+    -- 拼链解码后裁前缀：行须以已提交文本开头且其边界与已提交码长精确
+    -- 对齐（错位行的段内表示不可信，弃）；边界平移到尾码坐标系。
+    decoded = decode(committed_raw .. raw, false)
+    local cb, crl = #committed_text, #committed_raw
+    local kept = {}
+    for _, item in ipairs(decoded.items or {}) do
+      if type(item.text) == "string" and #item.text > cb
+          and item.text:sub(1, cb) == committed_text then
+        local lengths = item.raw_lengths
+        if type(lengths) == "table" and tonumber(lengths[cb]) == crl then
+          local shifted = {}
+          for bytes, raw_len in pairs(lengths) do
+            local b, r = tonumber(bytes), tonumber(raw_len)
+            if b and r and b > cb and r > crl then shifted[b - cb] = r - crl end
+          end
+          kept[#kept + 1] = {
+            text = item.text:sub(cb + 1),
+            segmented = trim_segmented_after_raw_prefix(item.segmented, crl),
+            raw_lengths = shifted,
+            score = item.score,
+            confidence = item.confidence,
+          }
+        end
+      end
+    end
+    decoded.items = kept
+  end
   -- Two-character finals can only consume a two-syllable input; every key
   -- beyond the bare double pinyin is an auxiliary code the user typed to
   -- disambiguate the characters, so the native LM ordering (not raw char

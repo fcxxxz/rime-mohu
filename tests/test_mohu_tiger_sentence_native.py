@@ -44,7 +44,7 @@ class MohuSchemaTest(unittest.TestCase):
                 self.assertIn(NATIVE_TRANSLATOR, schema["engine"]["translators"])
                 self.assertIn("lua_filter@*mohu_reorder_filter", schema["engine"]["filters"])
                 self.assertIn("lua_translator@*mohu_symbol_hint", schema["engine"]["translators"])
-                self.assertIn("reverse_lookup_translator@reverse_tiger", schema["engine"]["translators"])
+                self.assertIn("reverse_lookup_translator@reverse_pinyin", schema["engine"]["translators"])
                 self.assertNotIn("lua_processor@*mohu_tiger_sentence*processor", schema["engine"]["processors"])
                 self.assertNotIn("__include", schema)
                 self.assertNotIn("octagram", str(schema).lower())

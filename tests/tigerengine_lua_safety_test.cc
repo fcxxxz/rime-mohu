@@ -1,5 +1,6 @@
 #include <cassert>
 #include <csignal>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -86,6 +87,86 @@ void expect_valid_decode(lua_State* state, int handle) {
   lua_settop(state, 0);
 }
 
+std::string expect_valid_static_decode(lua_State* state, int handle) {
+  char expected[4096] = {};
+  double elapsed = -1;
+  assert(tiger_decode_static(handle, "a", expected, sizeof(expected), &elapsed) == 1);
+  push_method(state, "decode_static");
+  lua_pushinteger(state, handle);
+  lua_pushliteral(state, "a");
+  // The public static binding takes exactly the two documented arguments.
+  assert(lua_pcall(state, 2, LUA_MULTRET, 0) == LUA_OK);
+  assert(lua_gettop(state) == 2);
+  assert(lua_type(state, -2) == LUA_TSTRING && lua_type(state, -1) == LUA_TNUMBER);
+  size_t length = 0;
+  const char* serialized = lua_tolstring(state, -2, &length);
+  assert(serialized != nullptr && length == std::strlen(expected));
+  assert(std::memcmp(serialized, expected, length) == 0);
+  assert(std::strstr(serialized, "\n候选\t") != nullptr);
+  const double ms = lua_tonumber(state, -1);
+  assert(std::isfinite(ms) && ms >= 0);
+  const std::string result(serialized, length);
+  lua_settop(state, 0);
+  return result;
+}
+
+void expect_static_decode_argument_errors(lua_State* state, int handle) {
+  const std::string baseline = expect_valid_static_decode(state, handle);
+  for (int variant = 0; variant < 8; ++variant) {
+    push_method(state, "decode_static");
+    int argument_count = 2;
+    switch (variant) {
+      case 0:
+        lua_pushliteral(state, "not an integer");
+        lua_pushliteral(state, "a");
+        break;
+      case 1:
+        lua_pushinteger(state, static_cast<lua_Integer>(1) << 40);
+        lua_pushliteral(state, "a");
+        break;
+      case 2:
+        lua_pushnumber(state, 0.5);
+        lua_pushliteral(state, "a");
+        break;
+      case 3:
+        lua_pushnil(state);
+        lua_pushliteral(state, "a");
+        break;
+      case 4:
+        lua_pushinteger(state, handle);
+        lua_pushnil(state);
+        break;
+      case 5:
+        lua_pushinteger(state, handle);
+        lua_newtable(state);
+        break;
+      case 6:
+        lua_pushinteger(state, handle);
+        argument_count = 1;  // missing raw
+        break;
+      default:
+        argument_count = 0;  // missing handle and raw
+        break;
+    }
+    expect_lua_error(state, "decode_static", argument_count);
+    // An argument error must not strand a native lock or damage live state.
+    expect_valid_status(state, handle);
+    expect_valid_decode(state, handle);
+    assert(expect_valid_static_decode(state, handle) == baseline);
+  }
+
+  // Native validation failures keep decode's (nil, error) return convention.
+  push_method(state, "decode_static");
+  lua_pushinteger(state, -1);
+  lua_pushliteral(state, "a");
+  assert(lua_pcall(state, 2, LUA_MULTRET, 0) == LUA_OK);
+  assert(lua_gettop(state) == 2 && lua_isnil(state, -2));
+  assert(lua_type(state, -1) == LUA_TSTRING);
+  assert(std::strstr(lua_tostring(state, -1), "invalid engine handle") != nullptr);
+  lua_settop(state, 0);
+  assert(expect_valid_static_decode(state, handle) == baseline);
+}
+
 }  // namespace
 
 int main() {
@@ -104,6 +185,7 @@ int main() {
   luaL_openlibs(state);
   luaopen_tigerengine(state);
   lua_setglobal(state, "tiger");
+  expect_static_decode_argument_errors(state, handle);
 
   // Character scoring keeps its first return table compatible and publishes
   // dense boolean boundary metadata as its second return value.
@@ -174,6 +256,32 @@ int main() {
   lua_pushstring(state, lexicon_path.c_str());
   lua_pushliteral(state, "not an integer");
   expect_lua_error(state, "create", 3);
+  expect_valid_status(state, handle);
+
+  // all_ranks 判型回归：数字 0 与布尔 false 都必须建成 all_ranks=0 的
+  // 引擎。lua_toboolean 把数字 0 当 true（Lua 仅 false/nil 为假），
+  // tiger/all_ranks: "false" 曾因此从未生效（虎整对齐被静默吞掉）。
+  for (int variant = 0; variant < 2; ++variant) {
+    push_method(state, "create");
+    lua_pushstring(state, model_path.c_str());
+    lua_pushstring(state, lexicon_path.c_str());
+    lua_pushinteger(state, 200);
+    if (variant == 0) lua_pushnumber(state, 0);
+    else lua_pushboolean(state, 0);
+    assert(lua_pcall(state, 4, 1, 0) == LUA_OK);
+    assert(lua_isinteger(state, -1));
+    const lua_Integer probe = lua_tointeger(state, -1);
+    lua_settop(state, 0);
+    push_method(state, "status");
+    lua_pushinteger(state, probe);
+    assert(lua_pcall(state, 1, 1, 0) == LUA_OK);
+    const char* probe_status = lua_tostring(state, -1);
+    assert(probe_status && std::strstr(probe_status, "\tall_ranks=0") != nullptr);
+    lua_settop(state, 0);
+    push_method(state, "free");
+    lua_pushinteger(state, probe);
+    assert(lua_pcall(state, 1, 0, 0) == LUA_OK);
+  }
   expect_valid_status(state, handle);
 
   push_method(state, "status");
